@@ -1017,16 +1017,16 @@ function renderSocialVideos(cfg) {
     if (!info) {
       // Tarjeta de previsualización / muestra estilizada si aún no hay enlace
       return `
-        <div class="glass-panel p-6 rounded-3xl border border-amber-500/20 flex flex-col justify-between hover:border-amber-400/40 transition-all group">
+        <div class="glass-panel p-6 rounded-3xl border theme-border flex flex-col justify-between theme-hover-border transition-all group">
           <div>
             <div class="flex items-center justify-between mb-4">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30 flex items-center gap-1.5">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full theme-badge flex items-center gap-1.5">
                 <span>🎬</span> Ritmo Salsero
               </span>
               <span class="text-xs text-slate-400">En Vivo</span>
             </div>
-            <div class="relative w-full rounded-2xl bg-gradient-to-br from-slate-900 via-slate-950 to-amber-950/40 border border-slate-800 p-8 flex flex-col items-center justify-center text-center overflow-hidden min-h-[300px]">
-              <div class="w-16 h-16 rounded-full bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-amber-300 text-2xl mb-4 group-hover:scale-110 transition-transform shadow-lg shadow-amber-400/10">
+            <div class="relative w-full rounded-2xl bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 border border-slate-800 p-8 flex flex-col items-center justify-center text-center overflow-hidden min-h-[300px]">
+              <div class="w-16 h-16 rounded-full theme-icon-box border-2 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform shadow-lg">
                 ▶
               </div>
               <h3 class="font-serif-title font-bold text-lg text-white mb-2">${item.title}</h3>
@@ -1042,7 +1042,7 @@ function renderSocialVideos(cfg) {
 
     // Tarjeta con reproductor embebido activo (Glassmorphism Luxury & Clean Player)
     return `
-      <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-slate-800/90 hover:border-amber-400/50 transition-all duration-300 flex flex-col justify-between group shadow-2xl bg-gradient-to-b from-slate-900/80 via-slate-950/90 to-slate-900/80 hover:-translate-y-1.5">
+      <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-slate-800/90 theme-hover-border transition-all duration-300 flex flex-col justify-between group shadow-2xl bg-gradient-to-b from-slate-900/80 via-slate-950/90 to-slate-900/80 hover:-translate-y-1.5">
         <div>
           <div class="flex items-center justify-between mb-3.5">
             <span class="text-[11px] font-bold px-3 py-1 rounded-full border ${info.badgeClass} flex items-center gap-1.5 shadow-sm">
@@ -1052,11 +1052,11 @@ function renderSocialVideos(cfg) {
               <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> Clase en Acción
             </span>
           </div>
-          <h3 class="font-serif-title font-bold text-lg text-white mb-1.5 group-hover:text-amber-300 transition-colors">${item.title}</h3>
+          <h3 class="font-serif-title font-bold text-lg text-white mb-1.5 theme-hover-accent transition-colors">${item.title}</h3>
           ${item.desc ? `<p class="text-xs text-slate-400 mb-3.5 line-clamp-2 leading-relaxed">${item.desc}</p>` : ''}
           
           <!-- Contenedor de Video (Clean Viewport) -->
-          <div class="relative w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800/80 group-hover:border-amber-500/30 flex items-center justify-center mx-auto shadow-2xl transition-all" style="height: 520px; min-height: 480px;">
+          <div class="relative w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800/80 theme-hover-border flex items-center justify-center mx-auto shadow-2xl transition-all" style="height: 520px; min-height: 480px;">
             ${info.isInstagram ? `
               <!-- Máscara Clean Viewport para Instagram: Oculta cabecera externa y comentarios, dejando el video limpio -->
               <div class="w-full h-full overflow-hidden relative flex items-center justify-center bg-black">
@@ -1129,7 +1129,7 @@ function renderRitmosSection(cfg) {
     if (pointsEl && cfg[`ritmo${i}Points`]) {
       const lines = cfg[`ritmo${i}Points`].split("\n").map(l => l.trim()).filter(Boolean);
       if (lines.length > 0) {
-        const bgCircle = i === 1 ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : (i === 2 ? "bg-blue-500/20 text-blue-400 border-blue-500/40" : (i === 3 ? "bg-rose-500/20 text-rose-400 border-rose-500/40" : "bg-amber-500/20 text-amber-400 border-amber-500/40"));
+        const bgCircle = i === 1 ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : (i === 2 ? "bg-blue-500/20 text-blue-400 border-blue-500/40" : (i === 3 ? "bg-rose-500/20 text-rose-400 border-rose-500/40" : "theme-badge"));
         pointsEl.innerHTML = lines.map(line => `
           <li class="flex items-start gap-2.5">
             <span class="w-4 h-4 rounded-full border ${bgCircle} flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>

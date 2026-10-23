@@ -395,11 +395,11 @@ function renderScheduleTable() {
     html += `
       <tr class="hover:bg-slate-900/40 transition-colors">
         <!-- Columna Hora (Fijada a la izquierda en scroll horizontal móvil) -->
-        <td class="p-4 sm:p-5 align-middle sticky left-0 z-10 bg-[#081024] border-r border-amber-500/20 shadow-md">
-          <div class="font-serif-title font-bold text-amber-300 text-sm sm:text-base">${slot.label}</div>
+        <td class="p-4 sm:p-5 align-middle sticky left-0 z-10 bg-[#081024] border-r theme-border shadow-md">
+          <div class="font-serif-title font-bold theme-accent-text text-sm sm:text-base">${slot.label}</div>
           <div class="text-[11px] text-slate-400 uppercase tracking-widest">${slot.sublabel}</div>
-          <div class="mt-2 inline-flex items-center gap-1 text-[10px] text-amber-400/90 font-medium">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> ${slot.duration}
+          <div class="mt-2 inline-flex items-center gap-1 text-[10px] theme-accent-text font-medium">
+            <span class="w-1.5 h-1.5 rounded-full theme-accent-bg"></span> ${slot.duration}
           </div>
         </td>
     `;
@@ -450,7 +450,7 @@ function renderScheduleTable() {
 
                 <div class="mt-2.5 pt-2 border-t ${theme.borderTop} flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-300 min-h-[24px]">
                   <span class="font-medium whitespace-nowrap">${dayData.name}</span>
-                  <span class="text-amber-400 font-semibold group-hover:text-white transition-colors whitespace-nowrap">Más detalles →</span>
+                  <span class="theme-accent-text font-semibold group-hover:text-white transition-colors whitespace-nowrap">Más detalles →</span>
                 </div>
               </div>
             </td>
@@ -496,7 +496,7 @@ function renderMobileDayCards(dayKey) {
     const theme = THEME_STYLES[c.theme] || THEME_STYLES.blue;
 
     return `
-      <div class="mobile-class-card glass-panel p-6 rounded-2xl border ${theme.border} ${theme.bg} flex flex-col justify-between hover:border-amber-400 transition-all relative group" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
+      <div class="mobile-class-card glass-panel p-6 rounded-2xl border ${theme.border} ${theme.bg} flex flex-col justify-between theme-hover-border transition-all relative group" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
         <div>
           <div class="flex items-center justify-between mb-3">
             <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded border ${theme.badgeBg}">
@@ -505,16 +505,16 @@ function renderMobileDayCards(dayKey) {
             <span class="text-2xl">${c.icon || "💃"}</span>
           </div>
           <h4 class="font-serif-title font-bold text-xl text-white">${c.title}</h4>
-          <p class="text-amber-300 font-semibold text-xs mt-1">⏰ ${slot.time}</p>
+          <p class="theme-accent-text font-semibold text-xs mt-1">⏰ ${slot.time}</p>
           <p class="text-slate-300 text-xs sm:text-sm mt-3">
             ${c.focus ? `<strong>Enfoque:</strong> ${c.focus}. ` : ""}${c.desc || ""}
           </p>
           <div class="mt-3 space-y-1">
-            ${(c.points || []).map(p => `<div class="text-xs text-slate-300 flex items-center gap-1.5"><span class="text-amber-400">•</span> <span>${p}</span></div>`).join('')}
+            ${(c.points || []).map(p => `<div class="text-xs text-slate-300 flex items-center gap-1.5"><span class="theme-accent-text">•</span> <span>${p}</span></div>`).join('')}
           </div>
         </div>
         <div class="pt-5 mt-5 border-t border-slate-800 flex items-center justify-between">
-          <button onclick="openClassDetailModalDynamic(${dayIndex}, ${c.slotIndex})" class="text-xs font-bold text-amber-400 hover:text-white flex items-center gap-1.5">
+          <button onclick="openClassDetailModalDynamic(${dayIndex}, ${c.slotIndex})" class="text-xs font-bold theme-accent-text hover:text-white flex items-center gap-1.5">
             <span>Más detalles →</span>
           </button>
           <span class="text-xs text-slate-400">${dayData.name}</span>
@@ -1362,7 +1362,7 @@ function showToastNotification(msg) {
   if (!toast) {
     toast = document.createElement("div");
     toast.id = "ritmo-schedule-toast";
-    toast.className = "fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl bg-amber-400 text-slate-950 font-bold text-xs shadow-2xl transition-all transform duration-300 translate-y-20 opacity-0 flex items-center gap-2 border border-amber-300";
+    toast.className = "fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl theme-accent-bg font-bold text-xs shadow-2xl transition-all transform duration-300 translate-y-20 opacity-0 flex items-center gap-2 border theme-accent-border";
     document.body.appendChild(toast);
   }
   toast.innerHTML = `<span>✨</span><span>${msg}</span>`;
@@ -2105,7 +2105,7 @@ function applyScheduleLevelFilter(key) {
   document.querySelectorAll(".schedule-filter-btn, .filter-btn").forEach(btn => {
     const btnKey = btn.getAttribute("data-filter") || "";
     if (btnKey === currentKey || (currentKey === "all" && btnKey === "all")) {
-      btn.className = "schedule-filter-btn active text-xs font-semibold px-3 py-1.5 rounded-lg border border-amber-400/80 bg-amber-400 text-slate-950 whitespace-nowrap transition-colors shadow-sm cursor-pointer";
+      btn.className = "schedule-filter-btn active text-xs font-semibold px-3 py-1.5 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors shadow-sm cursor-pointer";
     } else {
       btn.className = "schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer";
     }
@@ -2219,7 +2219,7 @@ function applyScheduleLevelFilter(key) {
     if (!emptyFilterMsg) {
       const msgEl = document.createElement("div");
       msgEl.id = "day-cards-filter-empty";
-      msgEl.className = "col-span-full p-6 text-center rounded-2xl border border-amber-500/30 bg-slate-900/80 shadow-lg";
+      msgEl.className = "col-span-full p-6 text-center rounded-2xl border theme-border bg-slate-900/80 shadow-lg";
       msgEl.innerHTML = `
         <span class="text-3xl block mb-2">🔍</span>
         <h4 class="font-bold text-white text-base">No hay clases de este nivel el día seleccionado</h4>
@@ -2267,7 +2267,7 @@ function renderAllScheduleComponents() {
     const rawName = btn.getAttribute("data-original-name") || btn.innerText.replace("★", "").replace("Hoy", "").trim();
     btn.setAttribute("data-original-name", rawName);
     if (dKey === dayKeys[todayNum]) {
-      btn.innerHTML = `<span>★ ${rawName}</span> <span class="text-[9px] uppercase font-black px-1.5 py-0.5 rounded-full bg-amber-950/80 text-amber-300 border border-amber-400/40 ml-1">Hoy</span>`;
+      btn.innerHTML = `<span>★ ${rawName}</span> <span class="text-[9px] uppercase font-black px-1.5 py-0.5 rounded-full theme-badge ml-1">Hoy</span>`;
     } else {
       btn.innerHTML = `<span>${rawName}</span>`;
     }
