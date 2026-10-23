@@ -199,60 +199,60 @@ const DEFAULT_SCHEDULE_CONFIG = {
 
 const THEME_STYLES = {
   blue: {
-    border: "border-blue-500/40",
-    bg: "bg-gradient-to-br from-blue-950/60 to-slate-900/80",
-    badgeBg: "bg-blue-500/20 text-blue-300 border-blue-500/30",
-    accentText: "text-blue-200",
-    borderTop: "border-blue-500/20"
+    border: "border-white/[0.08] hover:border-blue-400/50",
+    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
+    badgeBg: "bg-blue-500/10 text-blue-300 border-blue-500/20",
+    accentText: "text-slate-300",
+    borderTop: "border-white/[0.06]"
   },
   emerald: {
-    border: "border-emerald-500/40",
-    bg: "bg-gradient-to-br from-emerald-950/60 to-slate-900/80",
-    badgeBg: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
-    accentText: "text-emerald-200",
-    borderTop: "border-emerald-500/20"
+    border: "border-white/[0.08] hover:border-emerald-400/50",
+    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
+    badgeBg: "bg-emerald-500/10 text-emerald-300 border-emerald-500/20",
+    accentText: "text-slate-300",
+    borderTop: "border-white/[0.06]"
   },
   amber: {
-    border: "border-amber-500/40",
-    bg: "bg-gradient-to-br from-amber-950/50 via-slate-900/80 to-slate-950",
-    badgeBg: "bg-amber-500/20 text-amber-300 border-amber-500/30",
-    accentText: "text-amber-200",
-    borderTop: "border-amber-500/20"
+    border: "border-white/[0.08] hover:border-amber-400/50",
+    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
+    badgeBg: "bg-amber-500/10 text-amber-300 border-amber-500/20",
+    accentText: "text-slate-300",
+    borderTop: "border-white/[0.06]"
   },
   rose: {
-    border: "border-rose-500/40",
-    bg: "bg-gradient-to-br from-rose-950/60 to-slate-900/80",
-    badgeBg: "bg-rose-500/20 text-rose-300 border-rose-500/30",
-    accentText: "text-rose-200",
-    borderTop: "border-rose-500/20"
+    border: "border-white/[0.08] hover:border-rose-400/50",
+    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
+    badgeBg: "bg-rose-500/10 text-rose-300 border-rose-500/20",
+    accentText: "text-slate-300",
+    borderTop: "border-white/[0.06]"
   },
   purple: {
-    border: "border-purple-500/40",
-    bg: "bg-gradient-to-br from-purple-950/60 to-slate-900/80",
-    badgeBg: "bg-purple-500/20 text-purple-300 border-purple-500/30",
-    accentText: "text-purple-200",
-    borderTop: "border-purple-500/20"
+    border: "border-white/[0.08] hover:border-purple-400/50",
+    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
+    badgeBg: "bg-purple-500/10 text-purple-300 border-purple-500/20",
+    accentText: "text-slate-300",
+    borderTop: "border-white/[0.06]"
   },
   orange: {
-    border: "border-orange-500/40",
-    bg: "bg-gradient-to-br from-orange-950/60 to-slate-900/80",
-    badgeBg: "bg-orange-500/20 text-orange-300 border-orange-500/30",
-    accentText: "text-orange-200",
-    borderTop: "border-orange-500/20"
+    border: "border-white/[0.08] hover:border-orange-400/50",
+    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
+    badgeBg: "bg-orange-500/10 text-orange-300 border-orange-500/20",
+    accentText: "text-slate-300",
+    borderTop: "border-white/[0.06]"
   },
   cyan: {
-    border: "border-cyan-500/40",
-    bg: "bg-gradient-to-br from-cyan-950/60 to-slate-900/80",
-    badgeBg: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
-    accentText: "text-cyan-200",
-    borderTop: "border-cyan-500/20"
+    border: "border-white/[0.08] hover:border-cyan-400/50",
+    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
+    badgeBg: "bg-cyan-500/10 text-cyan-300 border-cyan-500/20",
+    accentText: "text-slate-300",
+    borderTop: "border-white/[0.06]"
   },
   slate: {
-    border: "border-dashed border-slate-800",
+    border: "border-dashed border-white/[0.06]",
     bg: "bg-slate-950/20",
-    badgeBg: "bg-slate-800/40 text-slate-400 border-slate-700",
+    badgeBg: "bg-white/[0.03] text-slate-400 border-white/[0.06]",
     accentText: "text-slate-400",
-    borderTop: "border-slate-800"
+    borderTop: "border-white/[0.06]"
   }
 };
 
@@ -2105,13 +2105,9 @@ function applyScheduleLevelFilter(key) {
   document.querySelectorAll(".schedule-filter-btn, .filter-btn").forEach(btn => {
     const btnKey = btn.getAttribute("data-filter") || "";
     if (btnKey === currentKey || (currentKey === "all" && btnKey === "all")) {
-      btn.className = "schedule-filter-btn active text-xs font-bold px-3.5 py-1.5 rounded-xl border border-amber-400 bg-amber-400 text-slate-950 whitespace-nowrap transition-all shadow-md scale-105 cursor-pointer";
+      btn.className = "schedule-filter-btn active text-xs font-semibold px-3 py-1.5 rounded-lg border border-amber-400/80 bg-amber-400 text-slate-950 whitespace-nowrap transition-colors shadow-sm cursor-pointer";
     } else {
-      let customTheme = "border-slate-700 bg-slate-800/60 text-slate-300 hover:border-amber-400/40 hover:text-white";
-      if (btnKey === "principiante") customTheme = "border-emerald-500/40 bg-emerald-950/40 text-emerald-300 hover:bg-emerald-500/20 hover:border-emerald-400";
-      if (btnKey === "intermedio") customTheme = "border-blue-500/40 bg-blue-950/40 text-blue-300 hover:bg-blue-500/20 hover:border-blue-400";
-      if (btnKey === "multinivel") customTheme = "border-amber-500/40 bg-amber-950/40 text-amber-300 hover:bg-amber-500/20 hover:border-amber-400";
-      btn.className = `schedule-filter-btn text-xs font-semibold px-3 py-1.5 rounded-xl border ${customTheme} whitespace-nowrap transition-all cursor-pointer hover:scale-105 active:scale-95`;
+      btn.className = "schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer";
     }
   });
 
