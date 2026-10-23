@@ -10,16 +10,59 @@ En esta guía encontrarás las mejores opciones para poner tu página en línea:
 
 Al ser una página web moderna, ligera y optimizada (HTML5 + CSS + JavaScript puro), **NO necesitas pagar hosting caro ni bases de datos mensuales**. Puedes usar plataformas Jamstack de clase mundial:
 
-| Plataforma | Costo Mensual | Nivel de Dificultad | Ventajas Clave |
-| :--- | :--- | :--- | :--- |
-| **🥇 Netlify (Recomendada)** | **$0 USD (100% Gratis)** | ⭐ Muy Fácil (Arrastrar y soltar) | No requiere código ni terminal. Subes la carpeta y en 15 segundos tu web está en vivo con HTTPS/SSL gratis. |
-| **🥈 Cloudflare Pages** | **$0 USD (100% Gratis)** | ⭐⭐ Fácil | Ancho de banda ilimitado, velocidad extrema y protección contra caídas y ataques. |
-| **🥉 Vercel** | **$0 USD (100% Gratis)** | ⭐⭐ Fácil | Ideal si manejas GitHub. Servidores CDN globales ultra veloces. |
-| **GitHub Pages** | **$0 USD (100% Gratis)** | ⭐⭐ Fácil | Excelente si usas control de versiones Git/GitHub. |
+| Plataforma | Costo Mensual | Nivel de Dificultad | Dominio / Enlace Incluido | Ventajas Clave |
+| :--- | :--- | :--- | :--- | :--- |
+| **🥇 Google Firebase Hosting** | **$0 USD (100% Gratis)** | ⭐⭐ Fácil (1 comando) | `ritmo-salsero.web.app`<br>`ritmo-salsero.firebaseapp.com` | CDN global de Google, SSL automático, integración directa con Firestore en tiempo real y pruebas locales idénticas. |
+| **🥈 Netlify** | **$0 USD (100% Gratis)** | ⭐ Muy Fácil (Arrastrar y soltar) | `tu-sitio.netlify.app` | No requiere terminal. Subes la carpeta arrastrándola y en 15 segundos está en vivo con HTTPS/SSL gratis. |
+| **🥉 Cloudflare Pages** | **$0 USD (100% Gratis)** | ⭐⭐ Fácil | `tu-sitio.pages.dev` | Ancho de banda ilimitado, velocidad extrema y protección contra caídas y ataques. |
+| **GitHub Pages** | **$0 USD (100% Gratis)** | ⭐⭐ Fácil | `usuario.github.io/ritmo-salsero` | Excelente si usas control de versiones Git/GitHub. |
 
 ---
 
-## 🥇 Opción Recomendada: Netlify (Método "Arrastrar y Soltar" en 2 Minutos)
+## 🥇 Opción Recomendada: Google Firebase Hosting (`web.app`)
+
+Tu proyecto ya cuenta con los archivos de configuración oficiales de Google (`firebase.json` y `.firebaserc`) vinculados al proyecto **`ritmo-salsero`**.
+
+### 1. Probar en Local Primero (Sin subir a Internet)
+Antes de publicar nada a internet, puedes probar toda la web y el panel de administración en tu computadora:
+
+```bash
+# Opción A: Con Python (sencillo y rápido, no requiere instalar nada extra)
+cd ritmo-salsero
+python3 -m http.server 8080
+```
+Luego abre en tu navegador:
+👉 **http://localhost:8080** (página principal)  
+👉 **http://localhost:8080/admin.html** (panel de administración)
+
+```bash
+# Opción B: Con el emulador oficial de Firebase
+firebase emulators:start --only hosting
+```
+Luego abre: **http://localhost:5000**
+
+---
+
+### 2. Publicar a Google Firebase Hosting (1 Solo Comando)
+Cuando estés listo para que tus alumnos y clientes vean los cambios en internet, solo requieres ejecutar:
+
+```bash
+# Iniciar sesión con tu cuenta de Google (solo la primera vez)
+firebase login
+
+# Desplegar hosting a los servidores de Google
+firebase deploy --only hosting
+```
+
+En menos de 30 segundos tu sitio estará activo en:
+- 🌐 **https://ritmo-salsero.web.app**
+- 🌐 **https://ritmo-salsero.firebaseapp.com**
+
+Ambas direcciones incluyen certificado SSL (HTTPS) de Google gratuito, compresión Brotli/Gzip automática, y encabezados de seguridad modernos (`X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, y caché inmutable de 1 año para imágenes y scripts).
+
+---
+
+## 🥈 Opción Alternativa: Netlify (Método "Arrastrar y Soltar" en 2 Minutos)
 
 Netlify te ofrece un plan gratuito permanente que incluye:
 - Certificado de seguridad **SSL (HTTPS)** gratuito (el candadito verde en el navegador).

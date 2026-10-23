@@ -1,10 +1,64 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth bg-[#040711]">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ritmo Salsero | Escuela de Baile - Salsa y Cumbia en San Martín de las Pirámides</title>
   <meta name="description" content="Aprende a bailar Salsa y Cumbia en San Martín de las Pirámides. Clases para principiantes, intermedios y avanzados en Casa de Cultura Neteotiloyan. ¡Vive el ritmo!">
+  
+  <!-- Favicon y Branding Móvil / PWA Profesional (iOS y Android) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/pwa-app-icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="/apple-touch-icon-180x180-precomposed.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon-precomposed.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#060A18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ritmo Salsero">
+  <link rel="apple-touch-startup-image" href="/apple-touch-icon-180x180.png">
+
+  <!-- Inyección Inmediata de Tema Guardado (Zero FOUC) -->
+  <script>
+    (function() {
+      try {
+        var raw = localStorage.getItem('ritmo_salsero_site_config');
+        if (raw) {
+          var cfg = JSON.parse(raw);
+          var themes = {
+            obsidian: { '--bg-dark': '#070B19', '--bg-page': '#040711', '--gold-primary': '#E5B84B', '--border-glow': 'rgba(229, 184, 75, 0.25)' },
+            havana: { '--bg-dark': '#140A0A', '--bg-page': '#0D0606', '--gold-primary': '#F59E0B', '--border-glow': 'rgba(245, 158, 11, 0.25)' },
+            prehispanico: { '--bg-dark': '#061317', '--bg-page': '#030A0D', '--gold-primary': '#14B8A6', '--border-glow': 'rgba(20, 184, 166, 0.25)' },
+            neon: { '--bg-dark': '#0C0C1F', '--bg-page': '#070714', '--gold-primary': '#D946EF', '--border-glow': 'rgba(217, 70, 239, 0.25)' },
+            emerald: { '--bg-dark': '#05140E', '--bg-page': '#020B07', '--gold-primary': '#10B981', '--border-glow': 'rgba(16, 185, 129, 0.25)' }
+          };
+          var t = themes[cfg.activeTheme || 'obsidian'] || themes.obsidian;
+          for (var k in t) document.documentElement.style.setProperty(k, t[k]);
+          if (t['--bg-page']) document.documentElement.style.backgroundColor = t['--bg-page'];
+        }
+      } catch(e) {}
+    })();
+  </script>
+
+  <!-- Open Graph / Redes Sociales (WhatsApp, Facebook, iMessage) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ritmo Salsero">
+  <meta property="og:title" content="Ritmo Salsero | Escuela de Baile - Salsa & Cumbia">
+  <meta property="og:description" content="Aprende a bailar Salsa y Cumbia en San Martín de las Pirámides. Clases para todos los niveles en Casa de Cultura Neteotiloyan. ¡Vive la pasión del baile!">
+  <meta property="og:image" content="./assets/pwa-app-icon-512.png">
+  <meta property="og:locale" content="es_MX">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ritmo Salsero | Escuela de Baile">
+  <meta name="twitter:description" content="Aprende a bailar Salsa y Cumbia en San Martín de las Pirámides. Clases para principiantes, intermedios y avanzados.">
+  <meta name="twitter:image" content="./assets/pwa-app-icon-512.png">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,10 +82,52 @@
       --border-glow: rgba(229, 184, 75, 0.25);
     }
 
+    html {
+      background-color: #040711 !important;
+      color-scheme: dark;
+    }
+    body {
+      background-color: #040711 !important;
+      color: #F8FAFC;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    /* Accesibilidad: Respeto a usuarios con sensibilidad al movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Barra de scroll personalizada estilo obsidiana dorada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 4px;
+      border: 1px solid rgba(229, 184, 75, 0.2);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E5B84B;
+    }
+
+    /* Foco visible accesible */
+    :focus-visible {
+      outline: 2px solid #E5B84B !important;
+      outline-offset: 2px !important;
     }
 
     body {
@@ -70,7 +166,7 @@
       50% { opacity: 1; transform: scale(1.3); filter: drop-shadow(0 0 4px #F7E08B); }
     }
 
-    /* Efectos de brillo dorado y neón */
+    /* Efectos de acento de marca y contraste */
     .gold-gradient-text {
       background: linear-gradient(135deg, #FFF1B8 0%, #E5B84B 50%, #B38626 100%);
       -webkit-background-clip: text;
@@ -78,92 +174,102 @@
     }
 
     .gold-glow {
-      box-shadow: 0 0 25px rgba(229, 184, 75, 0.35);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
     }
 
     .gold-border {
-      border: 1px solid rgba(229, 184, 75, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .gold-border-highlight {
-      border: 2px solid #E5B84B;
-      box-shadow: 0 0 15px rgba(229, 184, 75, 0.4);
+      border: 1.5px solid #E5B84B;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
     }
 
-    /* Glassmorphism */
+    /* Glassmorphism Editorial */
     .glass-panel {
       background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
     }
 
     .glass-panel-gold {
       background: linear-gradient(135deg, rgba(22, 35, 72, 0.8) 0%, rgba(10, 17, 38, 0.85) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border-glow);
       border-radius: 16px;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
     }
 
     /* Badges de Ritmos */
     .badge-salsa {
-      background: linear-gradient(135deg, rgba(225, 29, 72, 0.25) 0%, rgba(159, 18, 57, 0.4) 100%);
-      border: 1px solid rgba(225, 29, 72, 0.6);
+      background: rgba(225, 29, 72, 0.15);
+      border: 1px solid rgba(225, 29, 72, 0.4);
       color: #FECDD3;
     }
 
     .badge-cumbia {
-      background: linear-gradient(135deg, rgba(5, 150, 105, 0.25) 0%, rgba(4, 120, 87, 0.4) 100%);
-      border: 1px solid rgba(5, 150, 105, 0.6);
+      background: rgba(5, 150, 105, 0.15);
+      border: 1px solid rgba(5, 150, 105, 0.4);
       color: #A7F3D0;
     }
 
     .badge-descanso {
-      background: rgba(148, 163, 184, 0.1);
-      border: 1px dashed rgba(148, 163, 184, 0.3);
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px dashed rgba(148, 163, 184, 0.25);
       color: #94A3B8;
     }
 
     /* Transición suave para cards de clase */
     .class-card {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     }
 
     .class-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold-primary);
-      box-shadow: 0 10px 25px -5px rgba(229, 184, 75, 0.25);
+      transform: translateY(-2px);
+      border-color: rgba(229, 184, 75, 0.45);
+      box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.6);
     }
 
-    /* Botones */
+    /* Botones Satinados de Alta Gama (Sin neón artificial) */
     .btn-gold {
-      background: linear-gradient(135deg, #F7E08B 0%, #E5B84B 50%, #C99728 100%);
-      color: #0B1120;
+      background: #E5B84B;
+      color: #0A0E17;
       font-weight: 700;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 0.75rem 1.75rem;
       border-radius: 9999px;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       text-decoration: none;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 15px rgba(229, 184, 75, 0.35);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.01em;
     }
 
     .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 25px rgba(229, 184, 75, 0.55);
-      background: linear-gradient(135deg, #FFF1B8 0%, #F0C45B 50%, #D8A232 100%);
+      transform: translateY(-1px);
+      background: #F2C758;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-gold:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     }
 
     .btn-outline-gold {
-      background: transparent;
-      color: var(--gold-light);
-      border: 1.5px solid var(--gold-primary);
+      background: rgba(255, 255, 255, 0.03);
+      color: #F8FAFC;
+      border: 1px solid rgba(229, 184, 75, 0.4);
       padding: 0.75rem 1.75rem;
       border-radius: 9999px;
       font-weight: 600;
@@ -171,14 +277,22 @@
       align-items: center;
       gap: 0.5rem;
       text-decoration: none;
-      transition: all 0.25s ease;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
     }
 
     .btn-outline-gold:hover {
-      background: rgba(229, 184, 75, 0.15);
-      color: #FFF;
-      border-color: #FFF;
-      transform: translateY(-2px);
+      background: rgba(229, 184, 75, 0.12);
+      color: #FFFFFF;
+      border-color: #E5B84B;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-outline-gold:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
     }
 
     /* Animaciones */
@@ -189,6 +303,30 @@
 
     .animate-pulse-subtle {
       animation: pulse-subtle 3s infinite ease-in-out;
+    }
+
+    /* Optimización de Carga: content-visibility para secciones debajo del pliegue */
+    .cv-auto {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 750px;
+    }
+
+    /* Scrollspy Nav Highlight */
+    .nav-link.active-nav {
+      color: var(--gold-primary) !important;
+      font-weight: 700;
+      position: relative;
+    }
+    .nav-link.active-nav::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 10%;
+      width: 80%;
+      height: 2px;
+      background: linear-gradient(90deg, #F7E08B, #E5B84B, #B38626);
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(229, 184, 75, 0.7);
     }
 
     /* Modal Styles */
@@ -217,33 +355,21 @@
       background: #E5B84B;
     }
 
-    @keyframes spin-halo {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .conic-halo {
-      background: conic-gradient(from 0deg, transparent 0deg, rgba(229, 184, 75, 0.85) 60deg, transparent 120deg, rgba(56, 189, 248, 0.6) 180deg, transparent 240deg, rgba(229, 184, 75, 0.85) 300deg, transparent 360deg);
-      animation: spin-halo 15s linear infinite;
-    }
-    .conic-halo-flame {
-      background: conic-gradient(from 0deg, transparent 0deg, rgba(244, 63, 94, 0.85) 60deg, transparent 120deg, rgba(245, 158, 11, 0.9) 180deg, transparent 240deg, rgba(244, 63, 94, 0.85) 300deg, transparent 360deg);
-      animation: spin-halo 8s linear infinite;
-    }
-    .conic-halo-cyan {
-      background: conic-gradient(from 0deg, transparent 0deg, rgba(56, 189, 248, 0.85) 90deg, transparent 180deg, rgba(229, 184, 75, 0.85) 270deg, transparent 360deg);
-      animation: spin-halo 12s linear infinite reverse;
+    /* Viñeta de Iluminación de Estudio para el Medallón Hero */
+    .hero-studio-glow {
+      background: radial-gradient(circle, rgba(229, 184, 75, 0.16) 0%, rgba(229, 184, 75, 0.04) 50%, transparent 72%);
     }
   </style>
 
   <!-- Firebase SDK (v10 compat) para sincronización en tiempo real en la nube -->
-  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
-  <script src="./assets/firebase_config.js"></script>
-  <script src="./assets/schedule_manager.js"></script>
-  <script src="./assets/site_config_loader.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+  <script defer src="./assets/firebase_config.js"></script>
+  <script defer src="./assets/schedule_manager.js"></script>
+  <script defer src="./assets/site_config_loader.js"></script>
 </head>
 
-<body class="stars-bg min-h-screen flex flex-col">
+<body class="stars-bg min-h-screen flex flex-col bg-[#040711]">
   <!-- Dynamic Starlight Canvas Background -->
   <div id="stars-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
 
@@ -280,37 +406,40 @@
   <!-- HEADER / NAVBAR -->
   <header class="sticky top-0 z-40 bg-[#070B19]/85 backdrop-blur-md border-b border-amber-500/20 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Brand & Logo -->
-      <a href="#inicio" class="flex items-center gap-3.5 group text-decoration-none">
-        <div class="relative w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 via-amber-200 to-amber-600 shadow-md group-hover:scale-105 transition-transform duration-300">
-          <img id="nav-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Ritmo Salsero" class="w-full h-full object-contain rounded-full">
+      <!-- Brand & Logo (Sin círculo dorado para que el logo luzca mucho más grande) -->
+      <a href="#inicio" class="flex items-center gap-3 group text-decoration-none py-1">
+        <div class="relative flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+          <picture>
+            <source srcset="./assets/logo_opcion_4_transparente.webp" type="image/webp">
+            <img id="nav-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Ritmo Salsero" width="65" height="65" fetchpriority="high" class="h-14 sm:h-16 w-auto max-w-[65px] sm:max-w-[75px] object-contain filter drop-shadow-[0_4px_16px_rgba(245,158,11,0.45)]">
+          </picture>
         </div>
         <div>
-          <span class="block font-serif-title font-extrabold text-xl tracking-wider text-white group-hover:text-amber-400 transition-colors">
+          <span class="block font-serif-title font-extrabold text-xl sm:text-2xl tracking-wider text-white group-hover:text-amber-400 transition-colors">
             RITMO <span class="gold-gradient-text">SALSERO</span>
           </span>
-          <span class="block text-[11px] font-medium tracking-widest uppercase text-amber-300/80 -mt-1">
+          <span class="block text-[11px] sm:text-xs font-medium tracking-widest uppercase text-amber-300/85 -mt-0.5">
             San Martín de las Pirámides
           </span>
         </div>
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-8">
-        <a href="#inicio" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Inicio</a>
-        <a href="#horarios" class="text-sm font-semibold text-amber-400 flex items-center gap-1.5 transition-colors">
-          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-          Horarios Pro
-        </a>
-        <a href="#ritmos" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Ritmos y Niveles</a>
-        <a href="#videos" class="nav-link-videos text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Videos</a>
-        <a href="#promociones" class="nav-link-planes text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Planes</a>
-        
-        <a href="#ubicacion" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Ubicación</a>
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-7">
+        <a href="#inicio" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Inicio</a>
+        <a href="#horarios" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Horarios</a>
+        <a href="#ritmos" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Ritmos y Niveles</a>
+        <a href="#videos" class="nav-link nav-link-videos text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Videos</a>
+        <a href="#promociones" class="nav-link nav-link-planes text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Planes</a>
+        <a href="#ubicacion" class="nav-link text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Ubicación</a>
       </nav>
 
-      <!-- CTA Button -->
-      <div class="hidden sm:flex items-center gap-3">
+      <!-- CTA Button & Install App Pill -->
+      <div class="hidden sm:flex items-center gap-2.5">
+        <button id="pwa-install-btn-nav" type="button" onclick="triggerPwaInstall()" class="px-3.5 py-2 rounded-full bg-slate-900/90 border border-amber-400/50 text-amber-300 hover:text-white hover:border-amber-300 hover:bg-slate-800 text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm hover:scale-105 active:scale-95 cursor-pointer" title="Instala la app en tu dispositivo para tener los horarios siempre a mano">
+          <span>📲</span>
+          <span>Instalar App</span>
+        </button>
         <button onclick="openBookingModal('General')" class="btn-gold text-xs uppercase tracking-wider py-2.5 px-5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -335,7 +464,11 @@
       <a href="#videos" onclick="toggleMobileMenu()" class="nav-link-videos block py-2 text-slate-200 hover:text-amber-400 font-medium">Videos de Clases</a>
       <a href="#promociones" onclick="toggleMobileMenu()" class="nav-link-planes block py-2 text-slate-200 hover:text-amber-400 font-medium">Planes y Precios</a>
       <a href="#ubicacion" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 hover:text-amber-400 font-medium">Ubicación (Casa de Cultura)</a>
-      <div class="pt-2">
+      <div class="pt-2 space-y-2.5">
+        <button id="pwa-install-btn-mobile" type="button" onclick="triggerPwaInstall(); toggleMobileMenu();" class="w-full py-2.5 rounded-xl bg-slate-900 border border-amber-400/50 text-amber-300 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md">
+          <span>📲</span>
+          <span>Instalar App en Celular</span>
+        </button>
         <button onclick="openBookingModal('General'); toggleMobileMenu()" class="btn-gold w-full justify-center text-xs uppercase tracking-wider py-3">
           <span id="mobile-sample-class-btn-text">¡Apartar Clase Muestra!</span>
         </button>
@@ -347,26 +480,23 @@
   <main class="flex-grow z-10">
 
     <!-- HERO SECTION -->
-    <section id="inicio" class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
+    <section id="inicio" class="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           <!-- Hero Graphic: Emblem Integrated with Solar Animation (Primero en Móvil, Segundo en Desktop) -->
           <div class="order-1 lg:order-2 lg:col-span-5 flex flex-col items-center justify-center mb-2 lg:mb-0">
             <div class="relative w-56 sm:w-72 md:w-84 lg:w-96 aspect-square flex items-center justify-center group">
-              <!-- Animated Solar Conic Halo (Spins directly behind the sun rays) -->
-              <div id="hero-logo-halo" class="conic-halo absolute -inset-2 sm:-inset-4 rounded-full blur-xl opacity-90 transition-opacity duration-700 pointer-events-none"></div>
+              <!-- Iluminación de Estudio Ambiental Detrás del Medallón -->
+              <div id="hero-logo-halo" class="hero-studio-glow absolute -inset-4 sm:-inset-8 rounded-full blur-2xl opacity-75 pointer-events-none"></div>
               
-              <!-- Ambient Core Glow -->
-              <div id="hero-logo-glow" class="absolute inset-2 sm:inset-4 rounded-full bg-gradient-to-tr from-amber-500/40 via-amber-300/30 to-amber-600/40 blur-2xl transition-all duration-700 animate-pulse-subtle pointer-events-none"></div>
-              
-              <!-- Main Sun Logo Image (Scaled to blend seamlessly into the sun animation) -->
+              <!-- Imagen del Logotipo Oficial con Sombra Natural Elegante -->
               <div class="relative w-full h-full flex items-center justify-center p-2 z-10">
-                <img id="hero-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Oficial Ritmo Salsero" class="w-full h-full object-contain scale-110 sm:scale-120 group-hover:scale-125 transition-transform duration-700 filter drop-shadow-[0_10px_35px_rgba(245,158,11,0.6)]">
+                <img id="hero-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Oficial Ritmo Salsero" class="w-full h-full object-contain scale-110 sm:scale-120 group-hover:scale-125 transition-transform duration-700 filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.55)]">
               </div>
 
-              <!-- Decorative Badge Orbit (Salsa & Cumbia) -->
-              <div class="absolute -top-1 sm:-top-2 -right-1 z-20 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-slate-950 text-[10px] sm:text-xs font-black uppercase tracking-wider px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full shadow-xl border border-amber-300 transform rotate-6 hover:rotate-0 transition-transform">
+              <!-- Insignia Distintiva (Salsa & Cumbia) -->
+              <div class="absolute -top-1 sm:-top-2 -right-1 z-20 bg-[#E5B84B] text-slate-950 text-[10px] sm:text-xs font-black uppercase tracking-wider px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full shadow-lg border border-white/25 transform rotate-6 hover:rotate-0 transition-transform">
                 Salsa & Cumbia
               </div>
             </div>
@@ -374,8 +504,8 @@
 
           <!-- Text Content (Segundo en Móvil, Primero en Desktop) -->
           <div class="order-2 lg:order-1 lg:col-span-7 text-center lg:text-left space-y-6">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-wider">
-              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-amber-400/30 text-amber-300 text-xs font-semibold uppercase tracking-wider shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
               <span id="hero-badge-text">Sede Oficial: Casa de Cultura Neteotiloyan</span>
             </div>
 
@@ -485,22 +615,22 @@
 
     <!-- LIVE "CLASE DE HOY" DYNAMIC NOTIFICATION BAR -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-12">
-      <div id="live-today-banner" class="glass-panel-gold p-4 sm:p-5 flex items-center gap-4 shadow-xl">
-        <div class="w-10 h-10 rounded-full bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-400 font-bold text-lg flex-shrink-0">
+      <div id="live-today-banner" class="p-4 sm:p-5 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-slate-900/80 to-amber-500/10 shadow-2xl backdrop-blur-xl flex items-center gap-4">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-xl flex-shrink-0 shadow-[0_0_15px_rgba(245,158,11,0.25)]">
           📅
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span id="live-day-tag" class="text-xs font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">HOY</span>
-            <span id="live-day-name" class="font-serif-title font-bold text-amber-200 text-base">Cargando horario de hoy...</span>
+            <span id="live-day-tag" class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 shadow-sm">HOY</span>
+            <span id="live-day-name" class="font-serif-title font-bold text-amber-200 text-base sm:text-lg">Cargando horario de hoy...</span>
           </div>
-          <p id="live-day-classes" class="text-xs sm:text-sm text-slate-300 mt-0.5">Identificando clases programadas para esta noche en Casa de Cultura...</p>
+          <p id="live-day-classes" class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed">Identificando clases programadas para esta noche en Casa de Cultura...</p>
         </div>
       </div>
     </section>
 
     <!-- SECTION: REDISEÑO DE HORARIOS PROFESIONAL -->
-    <section id="horarios" class="py-12 sm:py-16 relative">
+    <section id="horarios" class="py-12 sm:py-16 relative scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Section Header -->
@@ -628,14 +758,14 @@
 
                 <!-- Lunes 7:00 PM: Salsa Intermedio -->
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-intermedio" data-title="Salsa Cubana" data-level="Nivel Intermedio" data-badge="Nivel Intermedio">
-                  <div onclick="openClassDetailModal('salsa-intermedio', 'Lunes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-blue-500/40 bg-gradient-to-br from-blue-950/60 to-slate-900/80 text-left">
+                  <div onclick="openClassDetailModal('salsa-intermedio', 'Lunes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 hover:border-blue-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">Nivel Intermedio</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Intermedio</span>
                       <span class="text-sm">⚡</span>
                     </div>
                     <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-blue-200 font-medium">Figuras, vueltas y ritmo</p>
-                    <div class="mt-2.5 pt-2 border-t border-blue-500/20 flex items-center justify-between text-[11px] text-slate-300">
+                    <p class="text-xs text-slate-300 font-medium">Figuras, vueltas y ritmo</p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Lunes</span>
                       <span class="text-amber-400 font-semibold group-hover:underline">Más detalles →</span>
                     </div>
@@ -644,14 +774,14 @@
 
                 <!-- Martes 7:00 PM: Salsa Principiante -->
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa Cubana" data-level="Nivel Básico" data-badge="¡Desde Cero!">
-                  <div onclick="openClassDetailModal('salsa-principiante', 'Martes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-emerald-500/40 bg-gradient-to-br from-emerald-950/60 to-slate-900/80 text-left">
+                  <div onclick="openClassDetailModal('salsa-principiante', 'Martes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1E19]/90 hover:border-emerald-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">¡Desde Cero!</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">¡Desde Cero!</span>
                       <span class="text-sm">🌱</span>
                     </div>
                     <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-emerald-200 font-medium">Principiantes sin experiencia</p>
-                    <div class="mt-2.5 pt-2 border-t border-emerald-500/20 flex items-center justify-between text-[11px] text-slate-300">
+                    <p class="text-xs text-slate-300 font-medium">Principiantes sin experiencia</p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Martes</span>
                       <span class="text-amber-400 font-semibold">Más detalles →</span>
                     </div>
@@ -669,14 +799,14 @@
 
                 <!-- Jueves 7:00 PM: Salsa Intermedio -->
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-intermedio" data-title="Salsa Cubana" data-level="Nivel Intermedio" data-badge="Nivel Intermedio">
-                  <div onclick="openClassDetailModal('salsa-intermedio', 'Jueves', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-blue-500/40 bg-gradient-to-br from-blue-950/60 to-slate-900/80 text-left">
+                  <div onclick="openClassDetailModal('salsa-intermedio', 'Jueves', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 hover:border-blue-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">Nivel Intermedio</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Intermedio</span>
                       <span class="text-sm">⚡</span>
                     </div>
                     <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-blue-200 font-medium">Conducción y fluidez</p>
-                    <div class="mt-2.5 pt-2 border-t border-blue-500/20 flex items-center justify-between text-[11px] text-slate-300">
+                    <p class="text-xs text-slate-300 font-medium">Conducción y fluidez</p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Jueves</span>
                       <span class="text-amber-400 font-semibold">Más detalles →</span>
                     </div>
@@ -685,14 +815,14 @@
 
                 <!-- Viernes 7:00 PM: Salsa Principiante -->
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa Cubana" data-level="Nivel Básico" data-badge="¡Desde Cero!">
-                  <div onclick="openClassDetailModal('salsa-principiante', 'Viernes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-emerald-500/40 bg-gradient-to-br from-emerald-950/60 to-slate-900/80 text-left">
+                  <div onclick="openClassDetailModal('salsa-principiante', 'Viernes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1E19]/90 hover:border-emerald-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">¡Desde Cero!</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">¡Desde Cero!</span>
                       <span class="text-sm">🌱</span>
                     </div>
                     <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-emerald-200 font-medium">Técnica y paso básico</p>
-                    <div class="mt-2.5 pt-2 border-t border-emerald-500/20 flex items-center justify-between text-[11px] text-slate-300">
+                    <p class="text-xs text-slate-300 font-medium">Técnica y paso básico</p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Viernes</span>
                       <span class="text-amber-400 font-semibold">Más detalles →</span>
                     </div>
@@ -713,14 +843,14 @@
 
                 <!-- Lunes 8:00 PM: Cumbia Intermedio -->
                 <td class="p-3 align-middle schedule-cell" data-class="cumbia" data-title="Cumbia" data-level="Todos los Niveles" data-badge="Todos los Niveles">
-                  <div onclick="openClassDetailModal('cumbia', 'Lunes', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-amber-500/40 bg-gradient-to-br from-amber-950/50 via-slate-900/80 to-slate-950 text-left">
+                  <div onclick="openClassDetailModal('cumbia', 'Lunes', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1D1408]/90 hover:border-amber-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Cumbia Sabrosa</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Cumbia Sabrosa</span>
                       <span class="text-sm">🥁</span>
                     </div>
                     <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Cumbia</h3>
-                    <p class="text-xs text-amber-200 font-medium">Nivel Intermedio</p>
-                    <div class="mt-2.5 pt-2 border-t border-amber-500/20 flex items-center justify-between text-[11px] text-slate-300">
+                    <p class="text-xs text-slate-300 font-medium">Nivel Intermedio</p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Lunes</span>
                       <span class="text-amber-400 font-semibold">Más detalles →</span>
                     </div>
@@ -729,14 +859,14 @@
 
                 <!-- Martes 8:00 PM: Salsa Avanzado -->
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa en Línea" data-level="Nivel Principiante" data-badge="Principiante">
-                  <div onclick="openClassDetailModal('salsa-avanzado', 'Martes', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-rose-500/40 bg-gradient-to-br from-rose-950/60 to-slate-900/80 text-left">
+                  <div onclick="openClassDetailModal('salsa-avanzado', 'Martes', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1F0E13]/90 hover:border-rose-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">Nivel Avanzado</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">Nivel Avanzado</span>
                       <span class="text-sm">🔥</span>
                     </div>
                     <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-rose-200 font-medium">Shines, giros y estilo</p>
-                    <div class="mt-2.5 pt-2 border-t border-rose-500/20 flex items-center justify-between text-[11px] text-slate-300">
+                    <p class="text-xs text-slate-300 font-medium">Shines, giros y estilo</p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Martes</span>
                       <span class="text-amber-400 font-semibold">Más detalles →</span>
                     </div>
@@ -754,14 +884,14 @@
 
                 <!-- Jueves 8:00 PM: Salsa Avanzado -->
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa en Línea" data-level="Nivel Principiante" data-badge="Principiante">
-                  <div onclick="openClassDetailModal('salsa-avanzado', 'Jueves', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-rose-500/40 bg-gradient-to-br from-rose-950/60 to-slate-900/80 text-left">
+                  <div onclick="openClassDetailModal('salsa-avanzado', 'Jueves', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1F0E13]/90 hover:border-rose-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">Nivel Avanzado</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">Nivel Avanzado</span>
                       <span class="text-sm">🔥</span>
                     </div>
                     <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-rose-200 font-medium">Velocidad y técnica máster</p>
-                    <div class="mt-2.5 pt-2 border-t border-rose-500/20 flex items-center justify-between text-[11px] text-slate-300">
+                    <p class="text-xs text-slate-300 font-medium">Velocidad y técnica máster</p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Jueves</span>
                       <span class="text-amber-400 font-semibold">Más detalles →</span>
                     </div>
@@ -770,14 +900,14 @@
 
                 <!-- Viernes 8:00 PM: Cumbia Intermedio -->
                 <td class="p-3 align-middle schedule-cell" data-class="cumbia" data-title="Cumbia" data-level="Todos los Niveles" data-badge="Todos los Niveles">
-                  <div onclick="openClassDetailModal('cumbia', 'Viernes', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-amber-500/40 bg-gradient-to-br from-amber-950/50 via-slate-900/80 to-slate-950 text-left">
+                  <div onclick="openClassDetailModal('cumbia', 'Viernes', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1D1408]/90 hover:border-amber-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Cumbia Sabrosa</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Cumbia Sabrosa</span>
                       <span class="text-sm">🥁</span>
                     </div>
                     <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Cumbia</h3>
-                    <p class="text-xs text-amber-200 font-medium">Nivel Intermedio</p>
-                    <div class="mt-2.5 pt-2 border-t border-amber-500/20 flex items-center justify-between text-[11px] text-slate-300">
+                    <p class="text-xs text-slate-300 font-medium">Nivel Intermedio</p>
+                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Viernes</span>
                       <span class="text-amber-400 font-semibold">Más detalles →</span>
                     </div>
@@ -823,7 +953,7 @@
 
     
     <!-- SECTION: RITMOS Y NIVELES DETALLADOS -->
-    <section id="ritmos" class="py-16 bg-[#060A17] relative">
+    <section id="ritmos" class="py-16 bg-[#060A17] relative scroll-mt-24 cv-auto">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
@@ -840,82 +970,126 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
-          <!-- Card 1: Salsa Principiante -->
-          <div class="glass-panel p-6 rounded-2xl border border-emerald-500/30 flex flex-col justify-between hover:border-emerald-400 transition-all group">
+          <!-- Card 1: Salsa Principiante (Emerald Glow) -->
+          <div class="glass-panel p-6 sm:p-7 rounded-3xl border border-emerald-500/30 flex flex-col justify-between hover:border-emerald-400/80 hover:shadow-[0_20px_45px_-10px_rgba(16,185,129,0.22)] hover:-translate-y-2 transition-all duration-300 group bg-gradient-to-b from-slate-900/70 via-slate-950/80 to-slate-900/70 shadow-xl">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span id="ritmo-1-icon" class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xl">🌱</span>
-                <span id="ritmo-1-tag" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Mar y Vie • 7 PM</span>
+                <div class="relative w-13 h-13 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-2xl shadow-[inset_0_0_15px_rgba(16,185,129,0.2)] group-hover:scale-110 transition-transform">
+                  <span id="ritmo-1-icon">🌱</span>
+                </div>
+                <span id="ritmo-1-tag" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 shadow-sm">Mar y Vie • 7 PM</span>
               </div>
               <h3 id="ritmo-1-title" class="font-serif-title font-bold text-xl text-white group-hover:text-emerald-300 transition-colors">Salsa Principiantes</h3>
               <p id="ritmo-1-subtitle" class="text-xs text-emerald-400 font-semibold mt-1">¡Aprende desde cero!</p>
               <p id="ritmo-1-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">
                 Dominarás el tiempo musical (1-2-3, 5-6-7), postura, giros básicos y soltura corporal. Cero estrés y sin necesidad de llevar pareja.
               </p>
-              <ul id="ritmo-1-points" class="mt-4 space-y-1.5 text-xs text-slate-400">
-                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Paso básico, lateral y cruzado</li>
-                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Escucha rítmica y tiempo musical</li>
-                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> Giros sencillos individuales y en pareja</li>
+              <ul id="ritmo-1-points" class="mt-5 space-y-2 text-xs text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Paso básico, lateral y cruzado</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Escucha rítmica y tiempo musical</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Giros sencillos individuales y en pareja</span>
+                </li>
               </ul>
             </div>
           </div>
 
-          <!-- Card 2: Salsa Intermedio -->
-          <div class="glass-panel p-6 rounded-2xl border border-blue-500/30 flex flex-col justify-between hover:border-blue-400 transition-all group">
+          <!-- Card 2: Salsa Intermedio (Sapphire Glow) -->
+          <div class="glass-panel p-6 sm:p-7 rounded-3xl border border-blue-500/30 flex flex-col justify-between hover:border-blue-400/80 hover:shadow-[0_20px_45px_-10px_rgba(59,130,246,0.22)] hover:-translate-y-2 transition-all duration-300 group bg-gradient-to-b from-slate-900/70 via-slate-950/80 to-slate-900/70 shadow-xl">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span id="ritmo-2-icon" class="w-12 h-12 rounded-xl bg-blue-500/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xl">⚡</span>
-                <span id="ritmo-2-tag" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300">Lun y Jue • 7 PM</span>
+                <div class="relative w-13 h-13 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-2xl shadow-[inset_0_0_15px_rgba(59,130,246,0.2)] group-hover:scale-110 transition-transform">
+                  <span id="ritmo-2-icon">⚡</span>
+                </div>
+                <span id="ritmo-2-tag" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300 shadow-sm">Lun y Jue • 7 PM</span>
               </div>
               <h3 id="ritmo-2-title" class="font-serif-title font-bold text-xl text-white group-hover:text-blue-300 transition-colors">Salsa Intermedios</h3>
               <p id="ritmo-2-subtitle" class="text-xs text-blue-400 font-semibold mt-1">Figuras y Dinamismo</p>
               <p id="ritmo-2-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">
                 Aumenta tu repertorio de figuras en pista social, giros dobles, cross body lead, cambio de manos y conexión en pareja.
               </p>
-              <ul id="ritmo-2-points" class="mt-4 space-y-1.5 text-xs text-slate-400">
-                <li class="flex items-center gap-2"><span class="text-blue-400 font-bold">✓</span> Enchufe, vacila y combinaciones fluidas</li>
-                <li class="flex items-center gap-2"><span class="text-blue-400 font-bold">✓</span> Técnica de conducción y seguimiento</li>
-                <li class="flex items-center gap-2"><span class="text-blue-400 font-bold">✓</span> Shines y estilo de brazos</li>
+              <ul id="ritmo-2-points" class="mt-5 space-y-2 text-xs text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-blue-500/20 border border-blue-500/40 text-blue-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Enchufe, vacila y combinaciones fluidas</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-blue-500/20 border border-blue-500/40 text-blue-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Técnica de conducción y seguimiento</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-blue-500/20 border border-blue-500/40 text-blue-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Shines y estilo de brazos</span>
+                </li>
               </ul>
             </div>
           </div>
 
-          <!-- Card 3: Salsa Avanzado -->
-          <div class="glass-panel p-6 rounded-2xl border border-rose-500/30 flex flex-col justify-between hover:border-rose-400 transition-all group">
+          <!-- Card 3: Salsa Avanzado (Ruby Passion Glow) -->
+          <div class="glass-panel p-6 sm:p-7 rounded-3xl border border-rose-500/30 flex flex-col justify-between hover:border-rose-400/80 hover:shadow-[0_20px_45px_-10px_rgba(244,63,94,0.22)] hover:-translate-y-2 transition-all duration-300 group bg-gradient-to-b from-slate-900/70 via-slate-950/80 to-slate-900/70 shadow-xl">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span id="ritmo-3-icon" class="w-12 h-12 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center text-xl">🔥</span>
-                <span id="ritmo-3-tag" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300">Mar y Jue • 8 PM</span>
+                <div class="relative w-13 h-13 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-2xl shadow-[inset_0_0_15px_rgba(244,63,94,0.2)] group-hover:scale-110 transition-transform">
+                  <span id="ritmo-3-icon">🔥</span>
+                </div>
+                <span id="ritmo-3-tag" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 shadow-sm">Mar y Jue • 8 PM</span>
               </div>
               <h3 id="ritmo-3-title" class="font-serif-title font-bold text-xl text-white group-hover:text-rose-300 transition-colors">Salsa Avanzados</h3>
               <p id="ritmo-3-subtitle" class="text-xs text-rose-400 font-semibold mt-1">Velocidad, Shines y Estilo</p>
               <p id="ritmo-3-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">
                 Técnica de alto nivel para bailar con precisión a velocidades rápidas, giros múltiples limpios y expresión escénica.
               </p>
-              <ul id="ritmo-3-points" class="mt-4 space-y-1.5 text-xs text-slate-400">
-                <li class="flex items-center gap-2"><span class="text-rose-400 font-bold">✓</span> Figuras complejas y sincronización fina</li>
-                <li class="flex items-center gap-2"><span class="text-rose-400 font-bold">✓</span> Giros múltiples y equilibrio</li>
-                <li class="flex items-center gap-2"><span class="text-rose-400 font-bold">✓</span> Estilo personal y presencia en pista</li>
+              <ul id="ritmo-3-points" class="mt-5 space-y-2 text-xs text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Figuras complejas y sincronización fina</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Giros múltiples y equilibrio</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Estilo personal y presencia en pista</span>
+                </li>
               </ul>
             </div>
           </div>
 
-          <!-- Card 4: Cumbia Intermedio -->
-          <div class="glass-panel p-6 rounded-2xl border border-amber-500/30 flex flex-col justify-between hover:border-amber-400 transition-all group">
+          <!-- Card 4: Cumbia Intermedio (Amber Gold Glow) -->
+          <div class="glass-panel p-6 sm:p-7 rounded-3xl border border-amber-500/30 flex flex-col justify-between hover:border-amber-400/80 hover:shadow-[0_20px_45px_-10px_rgba(245,158,11,0.22)] hover:-translate-y-2 transition-all duration-300 group bg-gradient-to-b from-slate-900/70 via-slate-950/80 to-slate-900/70 shadow-xl">
             <div>
               <div class="flex items-center justify-between mb-4">
-                <span id="ritmo-4-icon" class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xl">🥁</span>
-                <span id="ritmo-4-tag" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">Lun y Vie • 8 PM</span>
+                <div class="relative w-13 h-13 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-2xl shadow-[inset_0_0_15px_rgba(245,158,11,0.2)] group-hover:scale-110 transition-transform">
+                  <span id="ritmo-4-icon">🥁</span>
+                </div>
+                <span id="ritmo-4-tag" class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 shadow-sm">Lun y Vie • 8 PM</span>
               </div>
               <h3 id="ritmo-4-title" class="font-serif-title font-bold text-xl text-white group-hover:text-amber-300 transition-colors">Cumbia Intermedio</h3>
               <p id="ritmo-4-subtitle" class="text-xs text-amber-400 font-semibold mt-1">Sabor, Cadencia y Vueltas</p>
               <p id="ritmo-4-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">
                 Aprende la cadencia latina, estilo sonidero y figuras tradicionales para disfrutar en cualquier fiesta o evento social.
               </p>
-              <ul id="ritmo-4-points" class="mt-4 space-y-1.5 text-xs text-slate-400">
-                <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Vueltas continuas y cambios de frente</li>
-                <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Cadencia y movimiento de cadera</li>
-                <li class="flex items-center gap-2"><span class="text-amber-400 font-bold">✓</span> Figuras de nudo y juego de brazos</li>
+              <ul id="ritmo-4-points" class="mt-5 space-y-2 text-xs text-slate-300">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Vueltas continuas y cambios de frente</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Cadencia y movimiento de cadera</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Figuras de nudo y juego de brazos</span>
+                </li>
               </ul>
             </div>
           </div>
@@ -925,16 +1099,16 @@
     </section>
  
     <!-- SECTION: VIDEOS & REDES SOCIALES EN ACCION -->
-    <section id="videos" class="py-16 bg-[#070D1F] relative border-t border-b border-amber-500/10">
+    <section id="videos" class="py-16 bg-[#070D1F] relative border-t border-b border-amber-500/10 scroll-mt-24 cv-auto">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header -->
         <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-bold uppercase tracking-widest">
-            <span>🎬</span> <span id="videos-badge-text">Pasión en la Pista</span>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold uppercase tracking-widest shadow-sm">
+            <span id="videos-badge-text">🎬 Pasión en la Pista</span>
           </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-extrabold text-white">
-            <span id="videos-title-text">Nuestras Clases en</span> <span class="gold-gradient-text" id="videos-title-highlight">Acción</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-extrabold text-white" id="videos-title-container">
+            Nuestras Clases en <span class="gold-gradient-text">Acción</span>
           </h2>
           <p id="videos-subtitle-text" class="text-slate-300 text-sm sm:text-base">
             Descubre el ambiente, la energía y el progreso de nuestros alumnos en Casa de Cultura. ¡Siente el ritmo de nuestra comunidad!
@@ -974,7 +1148,7 @@
     </section>
 
     <!-- SECTION: PLANES Y MENSUALIDADES -->
-    <section id="promociones" class="py-16 relative">
+    <section id="promociones" class="py-16 relative scroll-mt-24 cv-auto">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
@@ -992,39 +1166,44 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
           
           <!-- Plan 1: Clase Suelta / Muestra -->
-          <div class="glass-panel p-7 rounded-3xl border border-slate-800 flex flex-col justify-between hover:border-slate-600 transition-all">
+          <div class="glass-panel p-7 sm:p-8 rounded-3xl border border-slate-800/80 hover:border-slate-600 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between bg-gradient-to-b from-slate-900/60 via-slate-950/80 to-slate-900/60 shadow-xl">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Flexibilidad Total</span>
               <h3 id="pricing-p1-name" class="font-serif-title text-2xl font-bold text-white mt-1">Clase Individual</h3>
               <p id="pricing-p1-desc" class="text-slate-400 text-xs mt-1">Ideal para probar o asistir ocasionalmente</p>
               
               <div class="mt-6 mb-6">
-                <span id="pricing-p1-price" class="text-4xl font-extrabold text-white">$80</span>
+                <span id="pricing-p1-price" class="text-4xl sm:text-5xl font-black text-white tracking-tight">$80</span>
                 <span id="pricing-p1-period" class="text-slate-400 text-sm"> / clase</span>
-                <p id="pricing-p1-sample-badge" class="text-xs text-emerald-400 font-semibold mt-1">¡Clase muestra sin compromiso!</p>
+                <p id="pricing-p1-sample-badge" class="text-xs text-emerald-400 font-semibold mt-2 flex items-center gap-1.5">
+                  <span>✨</span> ¡Clase muestra sin compromiso!
+                </p>
               </div>
 
               <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
-                <li class="flex items-center gap-2">
-                  <span class="text-amber-400">✓</span> Acceso a 1 sesión de 60 min
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Acceso a 1 sesión de 60 min</span>
                 </li>
-                <li class="flex items-center gap-2">
-                  <span class="text-amber-400">✓</span> Elige Salsa o Cumbia
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Elige Salsa o Cumbia</span>
                 </li>
-                <li class="flex items-center gap-2">
-                  <span class="text-amber-400">✓</span> No requieres inscripción
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-400 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">No requieres inscripción previa</span>
                 </li>
               </ul>
             </div>
 
-            <button id="pricing-p1-btn" onclick="openBookingModal('Clase Individual')" class="mt-8 btn-outline-gold w-full justify-center text-xs uppercase py-3">
+            <button id="pricing-p1-btn" onclick="openBookingModal('Clase Individual')" class="mt-8 btn-outline-gold w-full justify-center text-xs uppercase py-3 shadow-md">
               Tomar Clase
             </button>
           </div>
 
-          <!-- Plan 2: Mensualidad 1 Ritmo (RECOMENDADO) -->
-          <div class="glass-panel-gold p-8 rounded-3xl border-2 border-amber-400 flex flex-col justify-between relative transform md:-translate-y-2 shadow-2xl">
-            <div id="pricing-p2-badge" class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-amber-600 text-slate-950 text-[11px] font-black uppercase tracking-wider py-1 px-4 rounded-full shadow-lg">
+          <!-- Plan 2: Mensualidad 1 Ritmo (RECOMENDADO / MÁS POPULAR) -->
+          <div class="glass-panel-gold p-8 sm:p-9 rounded-3xl border-2 border-amber-400 flex flex-col justify-between relative transform md:-translate-y-3 shadow-2xl bg-gradient-to-b from-amber-950/30 via-slate-900/90 to-slate-950 shadow-amber-500/20 hover:shadow-amber-500/30 transition-all duration-300">
+            <div id="pricing-p2-badge" class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-slate-950 text-[11px] font-black uppercase tracking-wider py-1.5 px-5 rounded-full shadow-xl border border-amber-200">
               ★ Más Popular
             </div>
 
@@ -1034,59 +1213,66 @@
               <p id="pricing-p2-desc" class="text-slate-300 text-xs mt-1">2 clases por semana (8 clases al mes)</p>
               
               <div class="mt-6 mb-6">
-                <span id="pricing-p2-price" class="text-4xl font-extrabold text-amber-300">$450</span>
+                <span id="pricing-p2-price" class="text-4xl sm:text-5xl font-black text-amber-300 tracking-tight">$450</span>
                 <span id="pricing-p2-period" class="text-slate-400 text-sm"> / mes</span>
-                <p class="text-xs text-amber-200 font-medium mt-1">Salsa (Princ/Inter/Avanz) o Cumbia</p>
+                <p class="text-xs text-amber-200 font-medium mt-2">Salsa (Princ/Inter/Avanz) o Cumbia</p>
               </div>
 
               <ul class="space-y-3 text-xs sm:text-sm text-slate-200">
-                <li class="flex items-center gap-2">
-                  <span class="text-amber-400 font-bold">✓</span> 8 clases al mes (2 semanales)
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-amber-400/25 border border-amber-400 text-amber-300 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug font-medium">8 clases al mes (2 semanales)</span>
                 </li>
-                <li class="flex items-center gap-2">
-                  <span class="text-amber-400 font-bold">✓</span> Corrección de postura personalizada
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-amber-400/25 border border-amber-400 text-amber-300 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Corrección de postura personalizada</span>
                 </li>
-                <li class="flex items-center gap-2">
-                  <span class="text-amber-400 font-bold">✓</span> Descuento especial si vienes en pareja
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-amber-400/25 border border-amber-400 text-amber-300 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Descuento especial si vienes en pareja</span>
                 </li>
-                <li class="flex items-center gap-2">
-                  <span class="text-amber-400 font-bold">✓</span> Acceso a prácticas sociales
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-amber-400/25 border border-amber-400 text-amber-300 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Acceso a prácticas sociales</span>
                 </li>
               </ul>
             </div>
 
-            <button id="pricing-p2-btn" onclick="openBookingModal('Plan Mensual 1 Ritmo')" class="mt-8 btn-gold w-full justify-center text-xs uppercase py-3.5 shadow-lg">
+            <button id="pricing-p2-btn" onclick="openBookingModal('Plan Mensual 1 Ritmo')" class="mt-8 btn-gold w-full justify-center text-xs uppercase py-3.5 shadow-xl hover:scale-105 active:scale-95 transition-all">
               Elegir Plan Mensual
             </button>
           </div>
 
           <!-- Plan 3: Full Pass Ritmo Salsero -->
-          <div class="glass-panel p-7 rounded-3xl border border-slate-800 flex flex-col justify-between hover:border-slate-600 transition-all">
+          <div class="glass-panel p-7 sm:p-8 rounded-3xl border border-purple-500/30 hover:border-purple-400/70 hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between bg-gradient-to-b from-purple-950/20 via-slate-900/60 to-slate-950/80 shadow-xl">
             <div>
               <span id="pricing-p3-badge" class="text-xs font-bold uppercase tracking-wider text-purple-400">Experiencia Completa</span>
               <h3 id="pricing-p3-name" class="font-serif-title text-2xl font-bold text-white mt-1">Full Pass Total</h3>
               <p id="pricing-p3-desc" class="text-slate-400 text-xs mt-1">Salsa + Cumbia (Hasta 4 clases por semana)</p>
               
               <div class="mt-6 mb-6">
-                <span id="pricing-p3-price" class="text-4xl font-extrabold text-white">$750</span>
+                <span id="pricing-p3-price" class="text-4xl sm:text-5xl font-black text-purple-300 tracking-tight">$750</span>
                 <span id="pricing-p3-period" class="text-slate-400 text-sm"> / mes</span>
-                <p class="text-xs text-purple-300 font-medium mt-1">Aprende ambos ritmos al máximo</p>
+                <p class="text-xs text-purple-300 font-medium mt-2">Aprende ambos ritmos al máximo</p>
               </div>
 
               <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
-                <li class="flex items-center gap-2">
-                  <span class="text-amber-400">✓</span> Hasta 16 clases al mes
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Hasta 16 clases al mes</span>
                 </li>
-                <li class="flex items-center gap-2">
-                  <span class="text-amber-400">✓</span> Salsa y Cumbia sin límites
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Salsa y Cumbia sin límites</span>
                 </li>
-                <li class="flex items-center gap-2">
-                  <span class="text-amber-400">✓</span> Mayor avance y destreza en pista
+                <li class="flex items-start gap-2.5">
+                  <span class="w-4 h-4 rounded-full bg-purple-500/20 border border-purple-500/40 text-purple-300 flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+                  <span class="leading-snug">Mayor avance y destreza en pista</span>
                 </li>
               </ul>
             </div>
 
-            <button id="pricing-p3-btn" onclick="openBookingModal('Full Pass Total')" class="mt-8 btn-outline-gold w-full justify-center text-xs uppercase py-3">
+            <button id="pricing-p3-btn" onclick="openBookingModal('Full Pass Total')" class="mt-8 btn-outline-gold w-full justify-center text-xs uppercase py-3 shadow-md">
               Apartar Full Pass
             </button>
           </div>
@@ -1096,7 +1282,7 @@
     </section>
 
     <!-- SECTION: UBICACIÓN Y CASA DE CULTURA -->
-    <section id="ubicacion" class="py-16 bg-[#060A17] relative">
+    <section id="ubicacion" class="py-16 bg-[#060A17] relative scroll-mt-24 cv-auto">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -1210,7 +1396,7 @@
     </section>
 
     <!-- SECTION: PREGUNTAS FRECUENTES (FAQ) -->
-    <section class="py-16">
+    <section class="py-16 cv-auto">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center space-y-3 mb-10">
@@ -1305,20 +1491,29 @@
         </div>
 
         
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 to-amber-600">
-            <img id="footer-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo" class="w-full h-full object-contain rounded-full">
+        <div class="flex items-center gap-4">
+          <div class="relative flex items-center justify-center">
+            <picture>
+              <source srcset="./assets/logo_opcion_4_transparente.webp" type="image/webp">
+              <img id="footer-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Ritmo Salsero" width="65" height="65" loading="lazy" class="h-14 sm:h-16 w-auto max-w-[65px] sm:max-w-[75px] object-contain filter drop-shadow-[0_4px_16px_rgba(245,158,11,0.45)]">
+            </picture>
           </div>
           <div>
-            <span class="font-serif-title font-bold text-white text-lg tracking-wider">RITMO SALSERO</span>
-            <p class="text-xs text-slate-400">Escuela de Salsa & Cumbia • San Martín de las Pirámides</p>
+            <span class="font-serif-title font-bold text-white text-lg sm:text-xl tracking-wider">RITMO <span class="gold-gradient-text">SALSERO</span></span>
+            <p class="text-xs text-slate-400 mt-0.5">Escuela de Salsa & Cumbia • San Martín de las Pirámides</p>
           </div>
         </div>
 
         <div class="text-center md:text-right text-xs text-slate-400 space-y-1">
           <p>© <span id="footer-copyright-year">2026</span> Ritmo Salsero. Todos los derechos reservados.</p>
           <p id="footer-venue-quote" class="text-amber-400/80">Sede: Casa de Cultura Neteotiloyan • "Son los mejores"</p>
-          <p class="pt-1.5"><a href="admin.html" class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 hover:text-amber-400 transition-colors"><span>⚙️</span> Acceso a Administración</a></p>
+          <p class="pt-1.5 flex items-center justify-center md:justify-end gap-3 flex-wrap">
+            <button type="button" onclick="openPrivacyModal()" class="text-[11px] text-slate-400 hover:text-amber-400 underline underline-offset-2 transition-colors cursor-pointer">
+              Aviso de Privacidad
+            </button>
+            <span class="text-slate-600">•</span>
+            <a href="admin.html" class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 hover:text-amber-400 transition-colors"><span>⚙️</span> Administración</a>
+          </p>
         </div>
 
       </div>
@@ -1715,11 +1910,14 @@
 
       const message = `¡Hola Ritmo Salsero! 💃🕺\nMi nombre es *${name}*.\nQuiero apartar mi lugar para la clase: *${chosenClass}*.\nAsistencia: *${companion}*.\nMi teléfono: ${phone}.\n¿Podrían confirmarme la disponibilidad en Casa de Cultura Neteotiloyan? ¡Muchas gracias!`;
       
-      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+      const targetPhone = (window.SITE_CONFIG && window.SITE_CONFIG.whatsappNumber ? window.SITE_CONFIG.whatsappNumber : "525512345678").replace(/\D/g, "");
+      const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, '_blank');
       
-      alert(`¡Muchas gracias, ${name}! Tu solicitud se ha generado con éxito. Te redirigiremos a WhatsApp para enviar el mensaje de confirmación al instructor.`);
       closeBookingModal();
+      if (typeof showToastNotification === "function") {
+        showToastNotification(`¡Muchas gracias, ${name}! Te hemos conectado con WhatsApp para confirmar tu lugar.`);
+      }
     }
 
     // 8. Mobile Menu
@@ -1727,7 +1925,329 @@
       const menu = document.getElementById("mobile-menu");
       if (menu) menu.classList.toggle("hidden");
     }
+
+    // 9. Cierre accesible con tecla Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeClassModal();
+        closeBookingModal();
+        closeIosPwaModal();
+        const menu = document.getElementById("mobile-menu");
+        if (menu && !menu.classList.contains("hidden")) menu.classList.add("hidden");
+      }
+    });
+
+    // 10. Progressive Web App (PWA) e Instalación en Celulares
+    let deferredPwaPrompt = null;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(() => {
+          console.log('[PWA] Service Worker registrado exitosamente.');
+        }).catch((err) => {
+          console.warn('[PWA] Error registrando Service Worker:', err);
+        });
+      });
+    }
+
+    function checkAndShowPwaBanner() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        const navBtn = document.getElementById('pwa-install-btn-nav');
+        const mobileBtn = document.getElementById('pwa-install-btn-mobile');
+        if (navBtn) navBtn.style.display = 'none';
+        if (mobileBtn) mobileBtn.style.display = 'none';
+        return;
+      }
+      if (sessionStorage.getItem('pwa_banner_dismissed')) return;
+      showPwaFloatingBanner();
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      checkAndShowPwaBanner();
+    });
+
+    // En iOS Safari y navegadores móviles, mostramos el aviso tras 2.2 segundos
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        checkAndShowPwaBanner();
+      }, 2200);
+    });
+
+    function showPwaFloatingBanner() {
+      const banner = document.getElementById('pwa-floating-banner');
+      if (banner) {
+        banner.classList.remove('translate-y-36', 'opacity-0', 'pointer-events-none');
+        banner.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      }
+    }
+
+    function dismissPwaBanner() {
+      const banner = document.getElementById('pwa-floating-banner');
+      if (banner) {
+        banner.classList.add('translate-y-36', 'opacity-0', 'pointer-events-none');
+        banner.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+      }
+      try {
+        sessionStorage.setItem('pwa_banner_dismissed', 'true');
+      } catch (e) {}
+    }
+
+    function triggerPwaInstall() {
+      const isIos = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      if (isStandalone) {
+        if (typeof showToastNotification === 'function') {
+          showToastNotification('✨ La App de Ritmo Salsero ya está instalada en tu dispositivo.');
+        }
+        return;
+      }
+
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        deferredPwaPrompt.userChoice.then((choiceResult) => {
+          if (choiceResult.outcome === 'accepted') {
+            if (typeof showToastNotification === 'function') {
+              showToastNotification('🎉 ¡App instalada con éxito! Revisa tu pantalla de inicio.');
+            }
+            dismissPwaBanner();
+          }
+          deferredPwaPrompt = null;
+        });
+      } else if (isIos) {
+        openIosPwaModal();
+      } else {
+        if (typeof showToastNotification === 'function') {
+          showToastNotification('📲 Para instalar: abre el menú de tu navegador (tres puntos ⋮ o compartir) y toca "Instalar aplicación" o "Agregar a la pantalla principal".');
+        }
+      }
+    }
+
+    function openIosPwaModal() {
+      const modal = document.getElementById('pwa-ios-modal');
+      if (modal) {
+        modal.style.display = 'flex';
+        modal.classList.remove('hidden');
+      }
+    }
+
+    function closeIosPwaModal() {
+      const modal = document.getElementById('pwa-ios-modal');
+      if (modal) {
+        modal.style.display = 'none';
+        modal.classList.add('hidden');
+      }
+    }
+
+    // Modal de Aviso de Privacidad
+    function openPrivacyModal() {
+      const m = document.getElementById('privacy-modal');
+      if (m) {
+        m.style.display = 'flex';
+        m.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closePrivacyModal() {
+      const m = document.getElementById('privacy-modal');
+      if (m) {
+        m.style.display = 'none';
+        m.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Scrollspy Navigation & Botón Volver Arriba
+    document.addEventListener('DOMContentLoaded', () => {
+      const backToTopBtn = document.getElementById('back-to-top-btn');
+      window.addEventListener('scroll', () => {
+        if (backToTopBtn) {
+          if (window.scrollY > 400) {
+            backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+            backToTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+          } else {
+            backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+            backToTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+          }
+        }
+      }, { passive: true });
+
+      // IntersectionObserver para iluminar sección activa en desktop nav
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('#desktop-nav a.nav-link');
+      if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const currentId = entry.target.getAttribute('id');
+              navLinks.forEach((link) => {
+                if (link.getAttribute('href') === `#${currentId}`) {
+                  link.classList.add('active-nav');
+                } else {
+                  link.classList.remove('active-nav');
+                }
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -60% 0px' });
+        sections.forEach((s) => observer.observe(s));
+      }
+    });
   </script>
+
+  <!-- ELEMENTO EMERGENTE DISCRETO PARA INSTALAR LA APP (UBICADO A LA IZQUIERDA PARA NO CHOCAR CON WHATSAPP) -->
+  <div id="pwa-floating-banner" class="fixed bottom-6 left-3 sm:left-6 max-w-[320px] w-auto z-40 p-2.5 sm:p-3 rounded-2xl bg-[#080E22]/95 backdrop-blur-2xl border border-amber-400/40 shadow-2xl transition-all duration-300 transform translate-y-36 opacity-0 pointer-events-none flex items-center justify-between gap-2.5">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-[#080E24] border border-amber-400/30 flex items-center justify-center shrink-0 p-0.5 shadow-[0_0_15px_rgba(245,158,11,0.3)]">
+        <img src="./assets/pwa-app-icon-192.png" alt="App Icon" class="w-full h-full object-contain rounded-lg">
+      </div>
+      <div class="min-w-0">
+        <p class="font-serif-title font-bold text-white text-xs truncate">App Ritmo Salsero</p>
+        <p class="text-[10px] text-amber-300/90 leading-tight truncate">Horarios en tu pantalla de inicio</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button type="button" onclick="triggerPwaInstall()" class="btn-gold text-[10px] font-extrabold px-3 py-1.5 rounded-xl shadow-md whitespace-nowrap cursor-pointer hover:scale-105 active:scale-95">
+        Instalar
+      </button>
+      <button type="button" onclick="dismissPwaBanner()" class="text-slate-400 hover:text-white p-1.5 rounded-lg text-xs hover:bg-slate-800 transition-colors" title="Cerrar aviso" aria-label="Cerrar">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL INSTRUCCIONES IPHONE / IPAD (iOS SAFARI) -->
+  <div id="pwa-ios-modal" style="display: none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4" onclick="if(event.target===this) closeIosPwaModal();">
+    <div class="bg-[#0B1226] border border-amber-400/40 rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl relative">
+      <button onclick="closeIosPwaModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm p-1 rounded-full hover:bg-slate-800 transition-colors">✕</button>
+      <div class="w-16 h-16 rounded-2xl p-1 bg-[#080E24] border border-amber-400/40 flex items-center justify-center mx-auto shadow-[0_0_25px_rgba(245,158,11,0.35)]">
+        <img src="./assets/pwa-app-icon-180.png" alt="App Icon" class="w-full h-full object-contain rounded-xl">
+      </div>
+      <h3 class="font-serif-title font-bold text-lg text-white">Instalar en tu iPhone o iPad</h3>
+      <p class="text-xs text-slate-300 leading-relaxed text-left">
+        En Safari de Apple no necesitas descargarla de la App Store; agrégala a tu pantalla de inicio en 2 sencillos pasos:
+      </p>
+      <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs text-left space-y-2.5 text-slate-200">
+        <div class="flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">1</span>
+          <span>Toca el botón <strong>Compartir</strong> en la barra inferior de Safari <span class="text-amber-300 font-bold">(el icono cuadrado con flecha hacia arriba)</span>.</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-bold flex items-center justify-center text-xs shrink-0 mt-0.5">2</span>
+          <span>Desliza hacia abajo en el menú y selecciona <strong class="text-amber-300">"Agregar a inicio ➕"</strong>.</span>
+        </div>
+      </div>
+      <p class="text-[11px] text-emerald-400 font-semibold">¡Listo! Tendrás el icono de Ritmo Salsero en tu celular para consultar tus horarios al instante.</p>
+      <button type="button" onclick="closeIosPwaModal()" class="btn-gold w-full text-xs font-bold uppercase py-2.5 rounded-xl">
+        ¡Entendido!
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: AVISO DE PRIVACIDAD (INAI / LFPDPPP) -->
+  <div id="privacy-modal" style="display: none;" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4" onclick="if (event.target === this) closePrivacyModal();">
+    <div class="bg-[#0B1226] border border-amber-400/40 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] flex flex-col">
+      
+      <!-- Close Button -->
+      <button onclick="closePrivacyModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2 rounded-full hover:bg-slate-800 transition-colors" aria-label="Cerrar aviso de privacidad">
+        ✕
+      </button>
+
+      <!-- Modal Header -->
+      <div class="flex items-center gap-3.5 mb-4 shrink-0">
+        <span class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl">🔒</span>
+        <div>
+          <h3 class="font-serif-title font-bold text-xl text-white">Aviso de Privacidad</h3>
+          <p class="text-xs text-amber-300/90 font-medium">Ritmo Salsero • San Martín de las Pirámides, Estado de México</p>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="overflow-y-auto pr-2 space-y-4 text-xs text-slate-300 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-slate-900/80 border border-slate-800">
+          <p class="text-[11px] text-slate-400">
+            En cumplimiento con la <strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</strong> de los Estados Unidos Mexicanos, se expide el presente Aviso de Privacidad.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-serif-title font-bold text-white text-sm mb-1 text-amber-200">1. Identidad y Domicilio del Responsable</h4>
+          <p>
+            <strong>Ritmo Salsero</strong>, con sede en las instalaciones de la <em>Casa de Cultura Neteotiloyan</em>, ubicada en San Martín de las Pirámides, Estado de México, es responsable de resguardar y tratar de manera lícita, confidencial y segura los datos personales que proporciones de forma voluntaria.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-serif-title font-bold text-white text-sm mb-1 text-amber-200">2. Datos Personales que Recabamos</h4>
+          <p>
+            Al solicitar informes, apartar una clase muestra o inscribirte a través de nuestros enlaces oficiales de WhatsApp o formularios, podemos recabar:
+          </p>
+          <ul class="list-disc list-inside mt-1.5 space-y-1 text-slate-400">
+            <li>Nombre o alias de contacto.</li>
+            <li>Número telefónico móvil (WhatsApp).</li>
+            <li>Ritmo y nivel de baile de tu interés.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif-title font-bold text-white text-sm mb-1 text-amber-200">3. Finalidades del Tratamiento de Datos</h4>
+          <p>Tus datos son utilizados exclusivamente para:</p>
+          <ul class="list-disc list-inside mt-1.5 space-y-1 text-slate-400">
+            <li>Brindarte atención personalizada sobre horarios, mensualidades y ubicación de clases.</li>
+            <li>Confirmar tu lugar en clases muestra sin compromiso y formalizar tu registro.</li>
+            <li>Notificar avisos oficiales importantes (días de descanso, ensayos y eventos sociales).</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif-title font-bold text-white text-sm mb-1 text-amber-200">4. Grabaciones y Fotografías en Clase</h4>
+          <p>
+            Con fines didácticos, de motivación y de difusión cultural comunitaria, se pueden registrar fragmentos breves de video y fotografías grupales durante las sesiones en Casa de Cultura. Si en cualquier momento deseas no aparecer en publicaciones oficiales, puedes manifestarlo al instructor o por WhatsApp para omitir o retirar el material de inmediato.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-serif-title font-bold text-white text-sm mb-1 text-amber-200">5. No Transferencia a Terceros</h4>
+          <p>
+            Tus datos personales <strong>nunca</strong> son vendidos, transferidos ni compartidos con empresas publicitarias, comerciales o terceros ajenos a la academia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-serif-title font-bold text-white text-sm mb-1 text-amber-200">6. Derechos ARCO y Revocación</h4>
+          <p>
+            Tienes derecho en todo momento a Acceder, Rectificar, Cancelar u Oponerte al tratamiento de tus datos personales (Derechos ARCO). Para ejercerlos o solicitar la eliminación total de tu contacto, envía un mensaje a nuestro WhatsApp oficial con tu solicitud.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-serif-title font-bold text-white text-sm mb-1 text-amber-200">7. Almacenamiento Local (PWA y Caché)</h4>
+          <p>
+            Este sitio web utiliza almacenamiento técnico local (<code>localStorage</code> y <code>Service Worker</code>) únicamente para recordar tus preferencias de visualización y permitir que la app funcione de forma ágil y offline en tu celular.
+          </p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="mt-5 pt-3 border-t border-slate-800 flex items-center justify-end shrink-0">
+        <button type="button" onclick="closePrivacyModal()" class="btn-gold text-xs uppercase font-bold py-2.5 px-6 rounded-xl">
+          Entendido y Aceptar
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTÓN FLOTANTE "VOLVER ARRIBA" (MEJORA DE NAVEGACIÓN, SOBRE EL BOTÓN DE WHATSAPP) -->
+  <button id="back-to-top-btn" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-24 right-6 z-40 p-3 rounded-2xl bg-[#080E22]/90 backdrop-blur-xl border border-amber-400/40 text-amber-300 shadow-2xl transition-all duration-300 opacity-0 pointer-events-none hover:scale-110 active:scale-95 hover:text-white hover:bg-slate-900 group" aria-label="Volver arriba" title="Volver al inicio">
+    <svg class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path>
+    </svg>
+  </button>
 
   <!-- REDES SOCIALES FLOTANTES / BOTÓN DE WHATSAPP -->
   <a href="https://wa.me/525512345678" target="_blank" id="floating-wa-btn" class="dynamic-wa-link fixed bottom-6 right-6 z-50 p-3.5 sm:p-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl transition-all hover:scale-110 active:scale-95 flex items-center justify-center group" aria-label="Contactar por WhatsApp">

@@ -5,20 +5,22 @@ service cloud.firestore {
     // ===============================================================
     // Reglas de Seguridad para Ritmo Salsero
     // ===============================================================
-    // Permite lectura pública para que cualquier alumno o visitante desde
-    // su teléfono o computadora reciba en tiempo real los avisos, precios y horarios.
-    // Permite escritura en la colección ritmo_salsero para el panel de administración.
+    // 1. Permite lectura pública para que cualquier alumno o visitante
+    //    reciba en tiempo real los avisos, precios y horarios.
+    // 2. Permite escritura únicamente a los documentos oficiales del sitio
+    //    y limita el tamaño a menos de 100 KB para prevenir abusos.
     // ===============================================================
 
-    match /ritmo_salsero/{document=**} {
-      // Lectura pública de horarios, avisos, precios y configuración del sitio
+    match /ritmo_salsero/{docId} {
+      // Lectura pública de configuración y horarios
       allow read: if true;
 
-      // Escritura permitida para guardar desde el panel de control administrativo
-      allow write: if true;
+      // Escritura protegida por nombre de documento y tamaño
+      allow write: if docId in ['site_config', 'schedule', 'custom_classes', 'config']
+                   && request.resource.data.size() < 100000;
     }
 
-    // Regla de denegación por defecto para cualquier otra colección no autorizada
+    // Regla de denegación por defecto para cualquier otra colección
     match /{document=**} {
       allow read, write: if false;
     }

@@ -12,6 +12,7 @@ const DEFAULT_SITE_CONFIG = {
   venueQuote: "Son los mejores",
   copyrightYear: "2026",
   activeLogoKey: "opcion4", // Por defecto: Opción 4: Sol (Oro)
+  activeTheme: "obsidian", // Por defecto: 1. Obsidian & Gold (Clásico de Gala)
 
   // 2. Banner de Avisos & Clase Muestra
   bannerEnabled: true,
@@ -90,21 +91,21 @@ const DEFAULT_SITE_CONFIG = {
   videoSectionBadge: "🎬 Pasión en la Pista",
   videoSectionTitle: "Nuestras Clases en Acción",
   videoSectionSubtitle: "Descubre el ambiente, la energía y el progreso de nuestros alumnos en Casa de Cultura. ¡Siente el ritmo de nuestra comunidad!",
-  video1Type: "instagram",
+  video1Type: "facebook",
   video1Enabled: true,
-  video1Title: "Salsa Cubana - Vueltas y Coordinación",
-  video1Desc: "Práctica de técnica y vueltas en nuestras clases de Casa de Cultura.",
-  video1Url: "https://www.instagram.com/reel/DZ9eJ2LTJ2a/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==",
-  video2Type: "instagram",
+  video1Title: "Cumbia y Cadencia Sonidera",
+  video1Desc: "Aprende el paso básico, cadencia y vueltas clásicas con alegría.",
+  video1Url: "https://www.facebook.com/reel/783802687558063/",
+  video2Type: "facebook",
   video2Enabled: true,
-  video2Title: "Cumbia y Ritmo en Pista",
-  video2Desc: "Aprende el paso básico, cadencia y vueltas con alegría en pareja.",
-  video2Url: "https://www.instagram.com/reel/DaevwnWTAdk/?utm_source=ig_web_copy_link&stkn=MzRlODBiNWFlZA==",
+  video2Title: "Salsa Cubana - Vueltas y Figuras",
+  video2Desc: "Práctica de técnica y coordinación de vueltas en Casa de Cultura.",
+  video2Url: "https://www.facebook.com/reel/3895288920775495/",
   video3Type: "facebook",
   video3Enabled: true,
-  video3Title: "Ambiente y Pasión Salsera",
+  video3Title: "Ambiente Social y Convivencia",
   video3Desc: "Nuestra comunidad bailando y disfrutando cada semana en Casa de Cultura.",
-  video3Url: "https://www.facebook.com/reel/3895288920775495/",
+  video3Url: "https://www.facebook.com/reel/885043197238912/",
   video4Type: "instagram",
   video4Enabled: false,
   video4Title: "Coreografía y Pasos Libres",
@@ -147,6 +148,19 @@ const DEFAULT_SITE_CONFIG = {
 
 const SITE_CONFIG_STORAGE_KEY = "ritmo_salsero_site_config";
 
+/**
+ * Sanitiza cadenas de texto para prevenir inyecciones XSS en el DOM
+ */
+function sanitizeHtml(str) {
+  if (typeof str !== "string") return "";
+  return str
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
+    .replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, "")
+    .replace(/\bon\w+\s*=\s*["'][^"']*["']/gi, "")
+    .replace(/\bon\w+\s*=\s*[^>\s]+/gi, "")
+    .replace(/javascript:/gi, "");
+}
+
 const LOGO_VARIANTS_MAP = {
   'opcion4': { img: './assets/logo_opcion_4_transparente.png', label: 'Opción 4: Sol (Oro Imperial)' },
   'opcion4A': { img: './assets/logo_opcion_4A_transparente.png', label: 'Opción 4A: Esmeralda Tropical' },
@@ -166,6 +180,116 @@ const LOGO_VARIANTS_MAP = {
   'opcion2': { img: './assets/logo_opcion_2_transparente.png', label: 'Opción 2: Clave Sol & Pasión' },
   'opcion3': { img: './assets/logo_opcion_3_transparente.png', label: 'Opción 3: Escudo Tradicional' }
 };
+
+const SITE_THEMES = {
+  obsidian: {
+    id: "obsidian",
+    name: "Obsidian & Gold",
+    subtitle: "Noche Imperial • Estilo Elegante de Gala",
+    icon: "💎",
+    swatches: ["#060A18", "#E5B84B", "#E11D48", "#10B981"],
+    vars: {
+      "--bg-dark": "#070B19",
+      "--bg-page": "#040711",
+      "--bg-card": "rgba(14, 23, 49, 0.75)",
+      "--bg-card-hover": "rgba(22, 36, 74, 0.85)",
+      "--gold-primary": "#E5B84B",
+      "--gold-light": "#F7E08B",
+      "--gold-dark": "#B38626",
+      "--border-glow": "rgba(229, 184, 75, 0.25)",
+      "--theme-accent": "#E5B84B",
+      "--theme-btn-bg": "#E5B84B",
+      "--theme-btn-hover": "#F2C758",
+      "--theme-btn-text": "#0B1120"
+    }
+  },
+  havana: {
+    id: "havana",
+    name: "Sunset Havana",
+    subtitle: "Cálida • Pasión & Ron Añejo",
+    icon: "🌅",
+    swatches: ["#0E0707", "#F59E0B", "#E11D48", "#EA580C"],
+    vars: {
+      "--bg-dark": "#140A0A",
+      "--bg-page": "#0D0606",
+      "--bg-card": "rgba(36, 19, 19, 0.75)",
+      "--bg-card-hover": "rgba(48, 25, 25, 0.85)",
+      "--gold-primary": "#F59E0B",
+      "--gold-light": "#FDE68A",
+      "--gold-dark": "#D97706",
+      "--border-glow": "rgba(245, 158, 11, 0.25)",
+      "--theme-accent": "#F59E0B",
+      "--theme-btn-bg": "#F59E0B",
+      "--theme-btn-hover": "#FBBF24",
+      "--theme-btn-text": "#0E0707"
+    }
+  },
+  prehispanico: {
+    id: "prehispanico",
+    name: "Turquesa & Jade Prehispánico",
+    subtitle: "Teotihuacán Imperial • Jade & Oro Solar",
+    icon: "🏛️",
+    swatches: ["#040C0E", "#0D9488", "#EAB308", "#F43F5E"],
+    vars: {
+      "--bg-dark": "#061317",
+      "--bg-page": "#030A0D",
+      "--bg-card": "rgba(12, 35, 41, 0.75)",
+      "--bg-card-hover": "rgba(18, 48, 56, 0.85)",
+      "--gold-primary": "#14B8A6",
+      "--gold-light": "#5EEAD4",
+      "--gold-dark": "#0D9488",
+      "--border-glow": "rgba(20, 184, 166, 0.25)",
+      "--theme-accent": "#14B8A6",
+      "--theme-btn-bg": "#14B8A6",
+      "--theme-btn-hover": "#2DD4BF",
+      "--theme-btn-text": "#040C0E"
+    }
+  },
+  neon: {
+    id: "neon",
+    name: "Neon Latin Club",
+    subtitle: "Social Night • Pista & Reflejos Magenta",
+    icon: "🪩",
+    swatches: ["#080816", "#D946EF", "#FBBF24", "#06B6D4"],
+    vars: {
+      "--bg-dark": "#0C0C1F",
+      "--bg-page": "#070714",
+      "--bg-card": "rgba(24, 24, 63, 0.75)",
+      "--bg-card-hover": "rgba(34, 34, 85, 0.85)",
+      "--gold-primary": "#D946EF",
+      "--gold-light": "#F0ABFC",
+      "--gold-dark": "#A21CAF",
+      "--border-glow": "rgba(217, 70, 239, 0.25)",
+      "--theme-accent": "#D946EF",
+      "--theme-btn-bg": "#D946EF",
+      "--theme-btn-hover": "#E879F9",
+      "--theme-btn-text": "#FFFFFF"
+    }
+  },
+  emerald: {
+    id: "emerald",
+    name: "Emerald Luxury",
+    subtitle: "Selva Tropical & Oro 24K",
+    icon: "🌿",
+    swatches: ["#030C08", "#059669", "#E5B84B", "#F97316"],
+    vars: {
+      "--bg-dark": "#05140E",
+      "--bg-page": "#020B07",
+      "--bg-card": "rgba(11, 38, 26, 0.75)",
+      "--bg-card-hover": "rgba(16, 54, 37, 0.85)",
+      "--gold-primary": "#10B981",
+      "--gold-light": "#6EE7B7",
+      "--gold-dark": "#059669",
+      "--border-glow": "rgba(16, 185, 129, 0.25)",
+      "--theme-accent": "#10B981",
+      "--theme-btn-bg": "#10B981",
+      "--theme-btn-hover": "#34D399",
+      "--theme-btn-text": "#020B07"
+    }
+  }
+};
+
+window.SITE_THEMES = SITE_THEMES;
 
 /**
  * Obtiene la configuración actual del sitio
@@ -237,6 +361,19 @@ function applySiteConfigToDOM(config = null) {
   const cfg = config || getSiteConfig();
   window.SITE_CONFIG = cfg;
 
+  // 0. Aplicar Paleta de Color / Tema Activo
+  const activeThemeKey = cfg.activeTheme || "obsidian";
+  const activeTheme = (typeof SITE_THEMES !== "undefined" && SITE_THEMES[activeThemeKey]) ? SITE_THEMES[activeThemeKey] : (window.SITE_THEMES && window.SITE_THEMES[activeThemeKey]);
+  if (activeTheme && activeTheme.vars) {
+    const root = document.documentElement;
+    for (const [varName, varVal] of Object.entries(activeTheme.vars)) {
+      root.style.setProperty(varName, varVal);
+    }
+    if (document.body && activeTheme.vars["--bg-page"]) {
+      document.body.style.backgroundColor = activeTheme.vars["--bg-page"];
+    }
+  }
+
   // 1. Banner de Anuncios & Promoción de Clase Muestra
   const banner = document.getElementById("promo-banner");
   const bannerText = document.getElementById("promo-banner-text");
@@ -258,7 +395,7 @@ function applySiteConfigToDOM(config = null) {
         activeBannerText = cfg.bannerTextWithoutSample || "🎉 ¡Inscripciones abiertas este mes! Consulta horarios e inscríbete por WhatsApp.";
       }
 
-      if (bannerText) bannerText.innerHTML = activeBannerText;
+      if (bannerText) bannerText.innerHTML = sanitizeHtml(activeBannerText);
       if (bannerBtn) {
         bannerBtn.textContent = cfg.bannerBtnText || (hasFreeSample ? "¡Apartar Clase Muestra!" : "¡Pedir Informes!");
         bannerBtn.href = cfg.bannerBtnUrl || "#horarios";
@@ -485,9 +622,31 @@ function applySiteConfigToDOM(config = null) {
   const footerLogo = document.getElementById("footer-logo");
   const heroLabel = document.getElementById("hero-logo-label");
 
-  if (navLogo && activeLogo) navLogo.src = activeLogo.img;
+  if (navLogo && activeLogo) {
+    navLogo.src = activeLogo.img;
+    const parentPic = navLogo.closest("picture");
+    if (parentPic) {
+      const srcEl = parentPic.querySelector("source");
+      if (srcEl) {
+        srcEl.srcset = activeLogo.img.endsWith("logo_opcion_4_transparente.png")
+          ? "./assets/logo_opcion_4_transparente.webp"
+          : activeLogo.img;
+      }
+    }
+  }
   if (heroLogo && activeLogo) heroLogo.src = activeLogo.img;
-  if (footerLogo && activeLogo) footerLogo.src = activeLogo.img;
+  if (footerLogo && activeLogo) {
+    footerLogo.src = activeLogo.img;
+    const parentPic = footerLogo.closest("picture");
+    if (parentPic) {
+      const srcEl = parentPic.querySelector("source");
+      if (srcEl) {
+        srcEl.srcset = activeLogo.img.endsWith("logo_opcion_4_transparente.png")
+          ? "./assets/logo_opcion_4_transparente.webp"
+          : activeLogo.img;
+      }
+    }
+  }
   if (heroLabel && activeLogo) heroLabel.textContent = activeLogo.label;
 
   // 8. Precios & Planes (Habilitar / Deshabilitar sección completa y actualizar contenido)
@@ -662,14 +821,15 @@ function parseVideoEmbedInfo(input, forcedType = "auto") {
       platformName: "Instagram Reel",
       icon: "📸",
       badgeClass: "bg-pink-500/20 text-pink-300 border-pink-500/30",
-      btnClass: "bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white hover:opacity-95",
+      btnClass: "bg-gradient-to-r from-[#833AB4] via-[#FD1D1D] to-[#F77737] text-white hover:opacity-95 shadow-md shadow-rose-900/30",
       btnText: "Ver Reel en Instagram ↗",
       watchUrl: cleanWatch,
-      iframeSrc: embedSrc
+      iframeSrc: embedSrc,
+      isInstagram: true
     };
   }
 
-  // 2. FACEBOOK (Videos y Reels)
+  // 2. FACEBOOK (Videos y Reels - Reproductor 100% Limpio sin texto ni comentarios)
   if (platform === "facebook") {
     let cleanWatch = effectiveUrl;
     // Si viene de un plugin de facebook con href=...
@@ -685,17 +845,27 @@ function parseVideoEmbedInfo(input, forcedType = "auto") {
     let embedSrc = effectiveUrl;
     if (!effectiveUrl.includes("plugins/video.php")) {
       embedSrc = `https://www.facebook.com/plugins/video.php?height=476&href=${encodeURIComponent(cleanWatch)}&show_text=false&show_captions=false&width=267&t=0`;
+    } else {
+      // Asegurar parámetros limpios si ya venía como plugin
+      if (!embedSrc.includes("show_text=false")) {
+        embedSrc = embedSrc.replace(/show_text=(?:true|1)/gi, "show_text=false");
+        if (!embedSrc.includes("show_text=")) embedSrc += "&show_text=false";
+      }
+      if (!embedSrc.includes("show_captions=false")) {
+        embedSrc += "&show_captions=false";
+      }
     }
 
     return {
       platform: "facebook",
-      platformName: "Facebook Video",
+      platformName: "Facebook Reel",
       icon: "📘",
       badgeClass: "bg-blue-500/20 text-blue-300 border-blue-500/30",
-      btnClass: "bg-[#1877F2] hover:bg-[#166fe5] text-white",
+      btnClass: "bg-[#1877F2] hover:bg-[#166fe5] text-white shadow-md shadow-blue-900/30",
       btnText: "Ver en Facebook ↗",
       watchUrl: cleanWatch,
-      iframeSrc: embedSrc
+      iframeSrc: embedSrc,
+      isFacebook: true
     };
   }
 
@@ -789,15 +959,35 @@ function renderSocialVideos(cfg) {
 
   if (!isVideoEnabled) return;
 
-  // Actualizar textos del encabezado
+  // Actualizar textos del encabezado sin duplicaciones
   const badgeEl = document.getElementById("videos-badge-text");
-  if (badgeEl && cfg.videoSectionBadge) badgeEl.textContent = cfg.videoSectionBadge;
+  if (badgeEl && cfg.videoSectionBadge) {
+    let cleanBadge = cfg.videoSectionBadge.trim();
+    if (!cleanBadge.startsWith("🎬")) cleanBadge = "🎬 " + cleanBadge;
+    badgeEl.textContent = cleanBadge;
+  }
 
-  const titleEl = document.getElementById("videos-title-text");
-  if (titleEl && cfg.videoSectionTitle) titleEl.textContent = cfg.videoSectionTitle;
+  const titleContainer = document.getElementById("videos-title-container");
+  if (titleContainer) {
+    const rawTitle = (cfg.videoSectionTitle || "Nuestras Clases en Acción").trim();
+    if (/acci[oó]n$/i.test(rawTitle)) {
+      const base = rawTitle.replace(/acci[oó]n$/i, "").trim();
+      titleContainer.innerHTML = sanitizeHtml(base) + ' <span class="gold-gradient-text">Acción</span>';
+    } else {
+      const parts = rawTitle.split(/\s+/);
+      if (parts.length > 1) {
+        const lastWord = parts.pop();
+        titleContainer.innerHTML = sanitizeHtml(parts.join(" ")) + ' <span class="gold-gradient-text">' + sanitizeHtml(lastWord) + '</span>';
+      } else {
+        titleContainer.textContent = rawTitle;
+      }
+    }
+  }
 
   const subtitleEl = document.getElementById("videos-subtitle-text");
-  if (subtitleEl && cfg.videoSectionSubtitle) subtitleEl.textContent = cfg.videoSectionSubtitle;
+  if (subtitleEl && cfg.videoSectionSubtitle) {
+    subtitleEl.textContent = cfg.videoSectionSubtitle;
+  }
 
   const container = document.getElementById("videos-grid-container");
   if (!container) return;
@@ -848,28 +1038,40 @@ function renderSocialVideos(cfg) {
       `;
     }
 
-    // Tarjeta con reproductor embebido activo
+    // Tarjeta con reproductor embebido activo (Glassmorphism Luxury & Clean Player)
     return `
-      <div class="glass-panel p-5 rounded-3xl border border-slate-800 hover:border-amber-500/40 transition-all flex flex-col justify-between group shadow-xl">
+      <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-slate-800/90 hover:border-amber-400/50 transition-all duration-300 flex flex-col justify-between group shadow-2xl bg-gradient-to-b from-slate-900/80 via-slate-950/90 to-slate-900/80 hover:-translate-y-1.5">
         <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${info.badgeClass} flex items-center gap-1.5 shadow-sm">
+          <div class="flex items-center justify-between mb-3.5">
+            <span class="text-[11px] font-bold px-3 py-1 rounded-full border ${info.badgeClass} flex items-center gap-1.5 shadow-sm">
               <span>${info.icon}</span> ${info.platformName}
             </span>
-            <span class="text-[10px] uppercase font-bold tracking-wider text-amber-400/80">Clase en Vivo</span>
+            <span class="inline-flex items-center gap-1.5 text-[10px] uppercase font-black tracking-wider px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> Clase en Acción
+            </span>
           </div>
-          <h3 class="font-serif-title font-bold text-base text-white mb-1">${item.title}</h3>
-          ${item.desc ? `<p class="text-xs text-slate-400 mb-3 line-clamp-2">${item.desc}</p>` : ''}
-          <div class="relative w-full rounded-2xl overflow-hidden bg-slate-950/90 border border-slate-800 flex items-center justify-center mx-auto shadow-inner" style="min-height: 480px; max-height: 520px; height: 500px;">
-            ${info.isVideoFile ? `
+          <h3 class="font-serif-title font-bold text-lg text-white mb-1.5 group-hover:text-amber-300 transition-colors">${item.title}</h3>
+          ${item.desc ? `<p class="text-xs text-slate-400 mb-3.5 line-clamp-2 leading-relaxed">${item.desc}</p>` : ''}
+          
+          <!-- Contenedor de Video (Clean Viewport) -->
+          <div class="relative w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800/80 group-hover:border-amber-500/30 flex items-center justify-center mx-auto shadow-2xl transition-all" style="height: 520px; min-height: 480px;">
+            ${info.isInstagram ? `
+              <!-- Máscara Clean Viewport para Instagram: Oculta cabecera externa y comentarios, dejando el video limpio -->
+              <div class="w-full h-full overflow-hidden relative flex items-center justify-center bg-black">
+                <iframe src="${info.iframeSrc}" class="w-full border-0 absolute" style="top: -50px; height: calc(100% + 105px); min-height: 580px; width: 100%; pointer-events: auto;" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
+              </div>
+            ` : (info.isVideoFile ? `
               <video src="${info.videoSrc}" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
             ` : `
-              <iframe src="${info.iframeSrc}" class="w-full h-full border-0" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            `}
+              <!-- Reproductor Limpio Facebook / YouTube (show_text=false sin comentarios) -->
+              <div class="w-full h-full overflow-hidden relative flex items-center justify-center bg-black">
+                <iframe src="${info.iframeSrc}" class="w-full h-full border-0" frameborder="0" scrolling="no" allowtransparency="true" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
+              </div>
+            `)}
           </div>
         </div>
         ${info.watchUrl ? `
-          <a href="${info.watchUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-2.5 rounded-xl ${info.btnClass} text-xs font-bold tracking-wider flex items-center justify-center gap-2 shadow-md transition-all hover:scale-[1.02]">
+          <a href="${info.watchUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-2.5 rounded-xl ${info.btnClass} text-xs font-bold tracking-wider flex items-center justify-center gap-2 shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98]">
             <span>${info.btnText}</span>
           </a>
         ` : ''}
@@ -925,9 +1127,12 @@ function renderRitmosSection(cfg) {
     if (pointsEl && cfg[`ritmo${i}Points`]) {
       const lines = cfg[`ritmo${i}Points`].split("\n").map(l => l.trim()).filter(Boolean);
       if (lines.length > 0) {
-        const checkColor = i === 1 ? "text-emerald-400" : (i === 2 ? "text-blue-400" : (i === 3 ? "text-rose-400" : "text-amber-400"));
+        const bgCircle = i === 1 ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40" : (i === 2 ? "bg-blue-500/20 text-blue-400 border-blue-500/40" : (i === 3 ? "bg-rose-500/20 text-rose-400 border-rose-500/40" : "bg-amber-500/20 text-amber-400 border-amber-500/40"));
         pointsEl.innerHTML = lines.map(line => `
-          <li class="flex items-center gap-2"><span class="${checkColor} font-bold">✓</span> ${line}</li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-4 h-4 rounded-full border ${bgCircle} flex items-center justify-center shrink-0 mt-0.5 text-[10px] font-bold shadow-sm">✓</span>
+            <span class="text-slate-300 leading-snug">${line}</span>
+          </li>
         `).join("");
       }
     }

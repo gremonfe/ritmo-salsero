@@ -1,0 +1,50 @@
+{
+  "id": "ritmo-salsero-app",
+  "name": "Ritmo Salsero • Horarios y Clases",
+  "short_name": "Ritmo Salsero",
+  "description": "Consulta los horarios semanales de Salsa y Cumbia de Ritmo Salsero en Casa de Cultura Neteotiloyan.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060A18",
+  "theme_color": "#060A18",
+  "lang": "es-MX",
+  "categories": ["lifestyle", "entertainment", "education"],
+  "icons": [
+    {
+      "src": "./assets/pwa-app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/pwa-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/pwa-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Horarios Semanales",
+      "short_name": "Horarios",
+      "description": "Ver horarios de clases de Salsa y Cumbia",
+      "url": "./index.html#horarios",
+      "icons": [{ "src": "./assets/pwa-app-icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Nuestros Ritmos",
+      "short_name": "Ritmos",
+      "description": "Ver niveles de Salsa y Cumbia",
+      "url": "./index.html#ritmos",
+      "icons": [{ "src": "./assets/pwa-app-icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

@@ -185,6 +185,9 @@
             <button onclick="switchTab('logos')" id="tab-btn-logos" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
               <span class="text-base">🎨</span> Logotipo & Diseños
             </button>
+            <button onclick="switchTab('theme')" id="tab-btn-theme" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
+              <span class="text-base">🌈</span> Tema & Paleta de Color
+            </button>
             <button onclick="switchTab('schedule')" id="tab-btn-schedule" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
               <span class="text-base">📅</span> Horarios & Niveles
             </button>
@@ -511,6 +514,137 @@
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 3B: TEMA & PALETA DE COLOR EN VIVO     -->
+        <!-- ========================================== -->
+        <section id="tab-theme" class="tab-content hidden space-y-6">
+          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-black uppercase tracking-wider text-amber-400">Atmósfera & Estilo Visual</span>
+                  <span id="admin-theme-active-tag" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">Obsidian & Gold</span>
+                </div>
+                <h2 class="text-xl font-serif-title font-bold text-white mt-1">Tema y Paleta de Colores de la Escuela</h2>
+                <p class="text-xs text-slate-400">Elige la atmósfera cromática para Ritmo Salsero. Cambia al instante la iluminación, botones y tarjetas en web y celulares.</p>
+              </div>
+              <button type="button" onclick="saveAllConfigAndPublish()" class="btn-gold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider font-extrabold flex items-center gap-2 shadow-lg shadow-amber-500/20 self-start sm:self-auto cursor-pointer">
+                <span>💾</span> Guardar Tema
+              </button>
+            </div>
+
+            <!-- Grid de Selección de los 5 Temas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              
+              <!-- 1. Obsidian & Gold -->
+              <div onclick="selectThemeInAdmin('obsidian')" id="theme-card-obsidian" class="theme-select-card p-5 rounded-2xl border-2 border-amber-400 bg-slate-900/80 cursor-pointer transition-all hover:scale-[1.02] relative group">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">💎</span>
+                    <span class="font-bold text-sm text-white">1. Obsidian & Gold</span>
+                  </div>
+                  <span id="theme-badge-obsidian" class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold">Activo</span>
+                </div>
+                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Noche imperial con negro obsidiana profundo, oro satinado y acentos discretos rubí y esmeralda. Clásico, sobrio y de alta distinción.</p>
+                <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-[#060A18] border border-white/20 shadow-sm" title="Fondo Obsidiana"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#E5B84B] border border-white/20 shadow-sm" title="Oro Satinado"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#E11D48] border border-white/20 shadow-sm" title="Rubí Salsa"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#10B981] border border-white/20 shadow-sm" title="Esmeralda Cumbia"></span>
+                </div>
+              </div>
+
+              <!-- 2. Sunset Havana -->
+              <div onclick="selectThemeInAdmin('havana')" id="theme-card-havana" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">🌅</span>
+                    <span class="font-bold text-sm text-white">2. Sunset Havana</span>
+                  </div>
+                  <span id="theme-badge-havana" class="hidden text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold">Activo</span>
+                </div>
+                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Cálida, pasional y envolvente. Fondo chocolate profundo con oro ámbar brillante, mandarina y rubí. Evoca el fuego y la calidez del son cubano.</p>
+                <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-[#0E0707] border border-white/20 shadow-sm" title="Fondo Habana"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#F59E0B] border border-white/20 shadow-sm" title="Oro Ámbar"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#E11D48] border border-white/20 shadow-sm" title="Rubí Pasión"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#EA580C] border border-white/20 shadow-sm" title="Mandarina"></span>
+                </div>
+              </div>
+
+              <!-- 3. Turquesa & Jade Prehispánico -->
+              <div onclick="selectThemeInAdmin('prehispanico')" id="theme-card-prehispanico" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">🏛️</span>
+                    <span class="font-bold text-sm text-white">3. Turquesa Prehispánico</span>
+                  </div>
+                  <span id="theme-badge-prehispanico" class="hidden text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-teal-400 text-slate-950 font-bold">Activo</span>
+                </div>
+                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Mística y majestuosa. Homenaje a la tierra de Teotihuacán con matices de jade, turquesa imperial y toques de oro solar. Identidad cultural única.</p>
+                <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-[#040C0E] border border-white/20 shadow-sm" title="Fondo Teotihuacán"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#0D9488] border border-white/20 shadow-sm" title="Jade Místico"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#EAB308] border border-white/20 shadow-sm" title="Oro Solar"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#F43F5E] border border-white/20 shadow-sm" title="Coral"></span>
+                </div>
+              </div>
+
+              <!-- 4. Neon Latin Club -->
+              <div onclick="selectThemeInAdmin('neon')" id="theme-card-neon" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">🪩</span>
+                    <span class="font-bold text-sm text-white">4. Neon Latin Club</span>
+                  </div>
+                  <span id="theme-badge-neon" class="hidden text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-fuchsia-400 text-slate-950 font-bold">Activo</span>
+                </div>
+                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Moderna, fiestera y electrizante. La vibra de un club latino en noche social con reflejos magenta, destellos dorados y violeta profundo.</p>
+                <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-[#080816] border border-white/20 shadow-sm" title="Fondo Social Night"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#D946EF] border border-white/20 shadow-sm" title="Magenta Pista"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#FBBF24] border border-white/20 shadow-sm" title="Dorado Eléctrico"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#06B6D4] border border-white/20 shadow-sm" title="Cian"></span>
+                </div>
+              </div>
+
+              <!-- 5. Emerald Luxury -->
+              <div onclick="selectThemeInAdmin('emerald')" id="theme-card-emerald" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xl">🌿</span>
+                    <span class="font-bold text-sm text-white">5. Emerald Luxury</span>
+                  </div>
+                  <span id="theme-badge-emerald" class="hidden text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-400 text-slate-950 font-bold">Activo</span>
+                </div>
+                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Frescura botánica, soltura y alta distinción. Verde esmeralda selva con detalles en oro puro de 24 quilates. Muy fresco y equilibrado.</p>
+                <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
+                  <span class="w-5 h-5 rounded-full bg-[#030C08] border border-white/20 shadow-sm" title="Fondo Esmeralda"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#059669] border border-white/20 shadow-sm" title="Esmeralda 24K"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#E5B84B] border border-white/20 shadow-sm" title="Oro Puro"></span>
+                  <span class="w-5 h-5 rounded-full bg-[#F97316] border border-white/20 shadow-sm" title="Naranja Tropical"></span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Acceso al estudio interactivo de paletas -->
+            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">✨</span>
+                <div>
+                  <h4 class="text-xs font-bold text-white">¿Quieres ver la demostración interactiva completa?</h4>
+                  <p class="text-[11px] text-slate-400">Prueba cómo se ven los horarios, botones e insignias con cada paleta en vivo.</p>
+                </div>
+              </div>
+              <a href="paletas.html" target="_blank" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-white border border-slate-700 text-xs font-bold transition-all whitespace-nowrap">
+                🎨 Abrir Estudio Interactivo
+              </a>
+            </div>
+
           </div>
         </section>
 
@@ -1676,6 +1810,7 @@
         dashboard.classList.remove("hidden");
         loadFormFieldsFromConfig();
         highlightActiveLogoButton();
+        highlightActiveThemeCard();
         if (typeof updateCloudUIStatus === "function") updateCloudUIStatus();
         if (typeof syncCloudDataToAdminIfNewer === "function") syncCloudDataToAdminIfNewer();
       } else {
@@ -1774,6 +1909,54 @@
       if (topLogo && LOGO_VARIANTS_MAP[selectedLogoKey]) {
         topLogo.src = LOGO_VARIANTS_MAP[selectedLogoKey].img;
       }
+    }
+
+    // Theme Manager en Admin
+    let selectedThemeKey = "obsidian";
+
+    function selectThemeInAdmin(key, autoSave = false) {
+      selectedThemeKey = key;
+      const themes = (typeof SITE_THEMES !== "undefined" && SITE_THEMES) ? SITE_THEMES : (window.SITE_THEMES || {});
+      const themeData = themes[key] || { name: key };
+
+      // Actualizar tag de encabezado
+      const tagEl = document.getElementById("admin-theme-active-tag");
+      if (tagEl) {
+        tagEl.textContent = themeData.name || key;
+      }
+
+      // Actualizar tarjetas de tema
+      const allThemeKeys = ["obsidian", "havana", "prehispanico", "neon", "emerald"];
+      allThemeKeys.forEach(k => {
+        const card = document.getElementById(`theme-card-${k}`);
+        const badge = document.getElementById(`theme-badge-${k}`);
+        if (card) {
+          if (k === key) {
+            card.classList.remove("border-slate-800", "bg-slate-900/60");
+            card.classList.add("border-amber-400", "border-2", "bg-slate-900/90", "ring-1", "ring-amber-400/40");
+          } else {
+            card.classList.remove("border-amber-400", "border-2", "bg-slate-900/90", "ring-1", "ring-amber-400/40");
+            card.classList.add("border-slate-800", "bg-slate-900/60");
+          }
+        }
+        if (badge) {
+          if (k === key) {
+            badge.classList.remove("hidden");
+          } else {
+            badge.classList.add("hidden");
+          }
+        }
+      });
+
+      if (autoSave) {
+        saveAllConfigAndPublish();
+      }
+    }
+
+    function highlightActiveThemeCard() {
+      const cfg = getSiteConfig();
+      selectedThemeKey = cfg.activeTheme || "obsidian";
+      selectThemeInAdmin(selectedThemeKey, false);
     }
 
     // Cargar valores del config en los inputs del formulario
@@ -2016,8 +2199,9 @@
         ritmo4Desc: getVal("cfg-ritmo4Desc", "Aprende la cadencia latina, estilo sonidero y figuras tradicionales para disfrutar en cualquier fiesta o evento social."),
         ritmo4Points: getVal("cfg-ritmo4Points", "Vueltas continuas y cambios de frente\nCadencia y movimiento de cadera\nFiguras de nudo y juego de brazos"),
 
-        // Logotipo Oficial
+        // Logotipo Oficial y Tema
         activeLogoKey: selectedLogoKey,
+        activeTheme: selectedThemeKey,
 
         // Precios
         pricingSectionEnabled: document.getElementById("cfg-pricingSectionEnabled") ? document.getElementById("cfg-pricingSectionEnabled").checked : true,
@@ -2186,6 +2370,7 @@
           saveSiteConfig(imported);
           loadFormFieldsFromConfig();
           highlightActiveLogoButton();
+          highlightActiveThemeCard();
           showAdminToast("¡Configuración importada y aplicada con éxito!", "✨");
         } catch (err) {
           alert("El archivo seleccionado no es un JSON válido.");
@@ -2200,6 +2385,7 @@
         localStorage.removeItem(SITE_CONFIG_STORAGE_KEY);
         loadFormFieldsFromConfig();
         highlightActiveLogoButton();
+        highlightActiveThemeCard();
         showAdminToast("Valores restablecidos a los de fábrica.", "🔄");
       }
     }
@@ -2538,6 +2724,7 @@
           saveSiteConfig(cloudCfg);
           loadFormFieldsFromConfig();
           highlightActiveLogoButton();
+          highlightActiveThemeCard();
         }
 
         const cloudSched = await window.RitmoFirebase.fetchScheduleOnce();
@@ -2728,6 +2915,7 @@
             saveSiteConfig(cloudCfg);
             loadFormFieldsFromConfig();
             highlightActiveLogoButton();
+            highlightActiveThemeCard();
           }
         } else if (!cloudCfg) {
           // Primera vez que se conecta a Firestore: Subir automáticamente la configuración local actual
