@@ -362,7 +362,9 @@ function applySiteConfigToDOM(config = null) {
   window.SITE_CONFIG = cfg;
 
   // 0. Aplicar Paleta de Color / Tema Activo
-  const activeThemeKey = cfg.activeTheme || "obsidian";
+  const activeThemeKey = (cfg.activeTheme && cfg.activeTheme.trim()) ? cfg.activeTheme.trim() : "obsidian";
+  document.documentElement.setAttribute("data-theme", activeThemeKey);
+
   const activeTheme = (typeof SITE_THEMES !== "undefined" && SITE_THEMES[activeThemeKey]) ? SITE_THEMES[activeThemeKey] : (window.SITE_THEMES && window.SITE_THEMES[activeThemeKey]);
   if (activeTheme && activeTheme.vars) {
     const root = document.documentElement;

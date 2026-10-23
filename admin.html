@@ -540,7 +540,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               
               <!-- 1. Obsidian & Gold -->
-              <div onclick="selectThemeInAdmin('obsidian')" id="theme-card-obsidian" class="theme-select-card p-5 rounded-2xl border-2 border-amber-400 bg-slate-900/80 cursor-pointer transition-all hover:scale-[1.02] relative group">
+              <div onclick="selectThemeInAdmin('obsidian', true)" id="theme-card-obsidian" class="theme-select-card p-5 rounded-2xl border-2 border-amber-400 bg-slate-900/80 cursor-pointer transition-all hover:scale-[1.02] relative group">
                 <div class="flex items-center justify-between mb-3">
                   <div class="flex items-center gap-2">
                     <span class="text-xl">💎</span>
@@ -558,7 +558,7 @@
               </div>
 
               <!-- 2. Sunset Havana -->
-              <div onclick="selectThemeInAdmin('havana')" id="theme-card-havana" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
+              <div onclick="selectThemeInAdmin('havana', true)" id="theme-card-havana" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
                 <div class="flex items-center justify-between mb-3">
                   <div class="flex items-center gap-2">
                     <span class="text-xl">🌅</span>
@@ -576,7 +576,7 @@
               </div>
 
               <!-- 3. Turquesa & Jade Prehispánico -->
-              <div onclick="selectThemeInAdmin('prehispanico')" id="theme-card-prehispanico" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
+              <div onclick="selectThemeInAdmin('prehispanico', true)" id="theme-card-prehispanico" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
                 <div class="flex items-center justify-between mb-3">
                   <div class="flex items-center gap-2">
                     <span class="text-xl">🏛️</span>
@@ -594,7 +594,7 @@
               </div>
 
               <!-- 4. Neon Latin Club -->
-              <div onclick="selectThemeInAdmin('neon')" id="theme-card-neon" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
+              <div onclick="selectThemeInAdmin('neon', true)" id="theme-card-neon" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
                 <div class="flex items-center justify-between mb-3">
                   <div class="flex items-center gap-2">
                     <span class="text-xl">🪩</span>
@@ -612,7 +612,7 @@
               </div>
 
               <!-- 5. Emerald Luxury -->
-              <div onclick="selectThemeInAdmin('emerald')" id="theme-card-emerald" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
+              <div onclick="selectThemeInAdmin('emerald', true)" id="theme-card-emerald" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
                 <div class="flex items-center justify-between mb-3">
                   <div class="flex items-center gap-2">
                     <span class="text-xl">🌿</span>
@@ -1916,6 +1916,7 @@
 
     function selectThemeInAdmin(key, autoSave = false) {
       selectedThemeKey = key;
+      document.documentElement.setAttribute("data-theme", key);
       const themes = (typeof SITE_THEMES !== "undefined" && SITE_THEMES) ? SITE_THEMES : (window.SITE_THEMES || {});
       const themeData = themes[key] || { name: key };
 
@@ -1950,6 +1951,7 @@
 
       if (autoSave) {
         saveAllConfigAndPublish();
+        showAdminToast(`¡Atmósfera ${themeData.name || key} activada y publicada! ✨`, "🎨");
       }
     }
 
