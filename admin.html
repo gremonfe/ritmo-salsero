@@ -183,10 +183,7 @@
               <span class="text-base">📢</span> Aviso Promocional
             </button>
             <button onclick="switchTab('logos')" id="tab-btn-logos" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
-              <span class="text-base">🎨</span> Logotipo & Diseños
-            </button>
-            <button onclick="switchTab('theme')" id="tab-btn-theme" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
-              <span class="text-base">🌈</span> Tema & Paleta de Color
+              <span class="text-base">🎨</span> Logotipo & Paletas
             </button>
             <button onclick="switchTab('schedule')" id="tab-btn-schedule" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
               <span class="text-base">📅</span> Horarios & Niveles
@@ -234,7 +231,6 @@
             <div class="flex items-center justify-between border-b border-slate-800 pb-4">
               <div>
                 <h2 class="text-xl font-serif-title font-bold text-white">Sección Principal (Hero)</h2>
-                <p class="text-xs text-slate-400">Edita los textos de bienvenida que ven los alumnos al entrar al sitio.</p>
               </div>
               <span class="text-2xl">🌟</span>
             </div>
@@ -336,7 +332,7 @@
                       <span id="cfg-freeSampleClassEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Activa (Ofrece Clase Muestra Gratis)</span>
                     </div>
                     <p class="text-xs text-slate-300">
-                      Activa este botón <strong>únicamente en los meses en que ofrezcas clase muestra gratis</strong>. Si no vas a ofrecer clase muestra este mes, desactívalo y el anuncio se mantendrá visible informando de las inscripciones abiertas, pero sin regalar la clase muestra.
+                      Activa o desactiva la oferta de primera clase muestra gratis en el banner y secciones de la web.
                     </p>
                   </div>
                   <label class="relative inline-flex items-center cursor-pointer ml-4 flex-shrink-0">
@@ -349,7 +345,7 @@
                 <div class="mt-2 p-3 bg-slate-950/80 rounded-xl border border-amber-500/30 flex items-center gap-2.5 text-xs">
                   <span class="text-base flex-shrink-0">👀</span>
                   <div>
-                    <span class="text-[11px] text-amber-400 font-semibold block">Vista previa del anuncio que se mostrará en la web:</span>
+                    <span class="text-[11px] text-amber-400 font-semibold block">Vista previa del anuncio:</span>
                     <span id="banner-live-preview-text" class="text-white font-medium">...</span>
                   </div>
                 </div>
@@ -359,16 +355,14 @@
               <div class="space-y-4 pt-1">
                 <div>
                   <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-slate-300">Texto cuando Clase Muestra está ACTIVADA</label>
-                    <span class="text-[10px] text-emerald-400 font-medium">Se usa cuando el botón de arriba está encendido</span>
+                    <label class="block text-xs font-semibold text-slate-300">Texto con Clase Muestra ACTIVADA</label>
                   </div>
                   <input type="text" id="cfg-bannerTextWithSample" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
                 </div>
 
                 <div>
                   <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-slate-300">Texto cuando Clase Muestra está DESACTIVADA</label>
-                    <span class="text-[10px] text-amber-400 font-medium">Se usa cuando el botón de arriba está apagado</span>
+                    <label class="block text-xs font-semibold text-slate-300">Texto con Clase Muestra DESACTIVADA</label>
                   </div>
                   <input type="text" id="cfg-bannerTextWithoutSample" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
                 </div>
@@ -379,15 +373,14 @@
                     <input type="text" id="cfg-bannerBtnText" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
                   </div>
                   <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Enlace del Botón (URL o ancla como #horarios)</label>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Enlace del Botón</label>
                     <input type="text" id="cfg-bannerBtnUrl" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
                   </div>
                 </div>
               </div>
 
               <!-- Botón de Guardado Directo para la Pestaña de Avisos -->
-              <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span class="text-xs text-slate-400">💡 Al encender o apagar los interruptores, los cambios se guardan y publican al instante.</span>
+              <div class="pt-4 border-t border-slate-800 flex items-center justify-end">
                 <button type="button" onclick="saveAllConfigAndPublish()" class="btn-gold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider font-extrabold flex items-center gap-2 shadow-lg shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all">
                   <span>💾</span> Guardar Cambios de Avisos
                 </button>
@@ -403,8 +396,8 @@
           <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
             <div class="flex items-center justify-between border-b border-slate-800 pb-4">
               <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Logotipo Oficial & Diseños de Marca</h2>
-                <p class="text-xs text-slate-400">Selecciona el logotipo que se mostrará en el encabezado, inicio y pie de página del sitio web.</p>
+                <h2 class="text-xl font-serif-title font-bold text-white">Logotipo Oficial</h2>
+                <p class="text-xs text-slate-400">Selecciona el logotipo que se mostrará en el encabezado, inicio y pie de página del sitio.</p>
               </div>
               <span class="text-2xl">🎨</span>
             </div>
@@ -417,7 +410,7 @@
               <div class="space-y-1 text-center sm:text-left flex-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Logotipo Seleccionado</span>
                 <h3 id="admin-logo-preview-title" class="text-base font-serif-title font-bold text-white">Opción 4: Sol (Oro Imperial)</h3>
-                <p class="text-xs text-slate-400">Este logo se reflejará de inmediato en la web pública al guardar cambios.</p>
+                <p class="text-xs text-slate-400">Se reflejará de inmediato en la web pública al guardar cambios.</p>
               </div>
               <button onclick="applySelectedLogoToSite()" class="btn-gold text-xs uppercase py-2 px-4 whitespace-nowrap">
                 ✓ Aplicar a la Web
@@ -426,225 +419,42 @@
 
             <!-- Selector de Variantes de Logo -->
             <div class="space-y-4 pt-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Selecciona una Variante:</h3>
-
-              <!-- 1. Paletas Oficiales Opción 4 -->
-              <div>
-                <span class="text-[11px] font-semibold text-slate-300 block mb-2">⭐ Diseños Principales y Paletas de Color:</span>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  <button type="button" onclick="selectLogoInAdmin('opcion4')" id="btn-adminlogo-opcion4" class="admin-logo-btn p-3 rounded-xl border border-amber-400/60 bg-amber-400/10 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">★ 4: Sol (Oro)</span>
-                    <span class="text-[10px] text-amber-300 block">Oro Imperial 24K</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('opcion4D')" id="btn-adminlogo-opcion4D" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">4D: Cempasúchil</span>
-                    <span class="text-[10px] text-slate-400 block">Oro Cálido & Naranja</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('opcion4E')" id="btn-adminlogo-opcion4E" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">4E: Azul & Plata</span>
-                    <span class="text-[10px] text-slate-400 block">Cobalto y Platino</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('opcion4F')" id="btn-adminlogo-opcion4F" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">4F: Atardecer</span>
-                    <span class="text-[10px] text-slate-400 block">Sunset Teotihuacano</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('opcion4G')" id="btn-adminlogo-opcion4G" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">4G: Borgoña</span>
-                    <span class="text-[10px] text-slate-400 block">Vino & Oro Rosa</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('opcion4A')" id="btn-adminlogo-opcion4A" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">4A: Esmeralda</span>
-                    <span class="text-[10px] text-slate-400 block">Verde & Fuego</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('opcion4B')" id="btn-adminlogo-opcion4B" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">4B: Turquesa</span>
-                    <span class="text-[10px] text-slate-400 block">Jade Prehispánico</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('opcion4C')" id="btn-adminlogo-opcion4C" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">4C: Magenta</span>
-                    <span class="text-[10px] text-slate-400 block">Neón & Púrpura</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- 2. Ediciones Festivas -->
-              <div class="pt-3 border-t border-slate-800">
-                <span class="text-[11px] font-semibold text-slate-300 block mb-2">🎉 Ediciones Festivas Tradicionales (Con Elementos):</span>
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  <button type="button" onclick="selectLogoInAdmin('rep_ano_nuevo')" id="btn-adminlogo-rep_ano_nuevo" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">🥂 Año Nuevo 12:00</span>
-                    <span class="text-[10px] text-slate-400 block">Reloj en medianoche & champaña</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('rep_dia_de_muertos')" id="btn-adminlogo-rep_dia_de_muertos" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">💀 Día de Muertos</span>
-                    <span class="text-[10px] text-slate-400 block">Cempasúchil & Catrina</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('rep_15_septiembre')" id="btn-adminlogo-rep_15_septiembre" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">🇲🇽 15 Septiembre</span>
-                    <span class="text-[10px] text-slate-400 block">Charro & Campana de Dolores</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('rep_navidad')" id="btn-adminlogo-rep_navidad" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">🎄 Navidad & Nochebuena</span>
-                    <span class="text-[10px] text-slate-400 block">Poinsettias & Santa</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('rep_21_marzo')" id="btn-adminlogo-rep_21_marzo" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">☀️ 21 de Marzo</span>
-                    <span class="text-[10px] text-slate-400 block">Pirámide de Teotihuacán</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('rep_halloween')" id="btn-adminlogo-rep_halloween" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">🎃 Halloween</span>
-                    <span class="text-[10px] text-slate-400 block">Calabaza & Noche Mágica</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- 3. Diseños Alternativos Base -->
-              <div class="pt-3 border-t border-slate-800">
-                <span class="text-[11px] font-semibold text-slate-300 block mb-2">🏛️ Opciones Base de Logotipo:</span>
-                <div class="grid grid-cols-3 gap-2.5">
-                  <button type="button" onclick="selectLogoInAdmin('opcion1')" id="btn-adminlogo-opcion1" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">1: Pirámide</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('opcion2')" id="btn-adminlogo-opcion2" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">2: Clave Sol</span>
-                  </button>
-                  <button type="button" onclick="selectLogoInAdmin('opcion3')" id="btn-adminlogo-opcion3" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
-                    <span class="text-xs font-bold text-white block">3: Escudo</span>
-                  </button>
-                </div>
+              <span class="text-[11px] font-semibold text-slate-300 block mb-2">⭐ Diseños Principales y Paletas de Color:</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" onclick="selectLogoInAdmin('opcion4')" id="btn-adminlogo-opcion4" class="admin-logo-btn p-3 rounded-xl border border-amber-400/60 bg-amber-400/10 text-left transition-all hover:border-amber-400">
+                  <span class="text-xs font-bold text-white block">★ 4: Sol (Oro)</span>
+                  <span class="text-[10px] text-amber-300 block">Oro Imperial 24K</span>
+                </button>
+                <button type="button" onclick="selectLogoInAdmin('opcion4D')" id="btn-adminlogo-opcion4D" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
+                  <span class="text-xs font-bold text-white block">4D: Cempasúchil</span>
+                  <span class="text-[10px] text-slate-400 block">Oro Cálido & Naranja</span>
+                </button>
+                <button type="button" onclick="selectLogoInAdmin('opcion4E')" id="btn-adminlogo-opcion4E" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
+                  <span class="text-xs font-bold text-white block">4E: Azul & Plata</span>
+                  <span class="text-[10px] text-slate-400 block">Cobalto y Platino</span>
+                </button>
+                <button type="button" onclick="selectLogoInAdmin('opcion4F')" id="btn-adminlogo-opcion4F" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
+                  <span class="text-xs font-bold text-white block">4F: Atardecer</span>
+                  <span class="text-[10px] text-slate-400 block">Sunset Teotihuacano</span>
+                </button>
+                <button type="button" onclick="selectLogoInAdmin('opcion4G')" id="btn-adminlogo-opcion4G" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
+                  <span class="text-xs font-bold text-white block">4G: Borgoña</span>
+                  <span class="text-[10px] text-slate-400 block">Vino & Oro Rosa</span>
+                </button>
+                <button type="button" onclick="selectLogoInAdmin('opcion4A')" id="btn-adminlogo-opcion4A" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
+                  <span class="text-xs font-bold text-white block">4A: Esmeralda</span>
+                  <span class="text-[10px] text-slate-400 block">Verde & Fuego</span>
+                </button>
+                <button type="button" onclick="selectLogoInAdmin('opcion4B')" id="btn-adminlogo-opcion4B" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
+                  <span class="text-xs font-bold text-white block">4B: Turquesa</span>
+                  <span class="text-[10px] text-slate-400 block">Jade Prehispánico</span>
+                </button>
+                <button type="button" onclick="selectLogoInAdmin('opcion4C')" id="btn-adminlogo-opcion4C" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
+                  <span class="text-xs font-bold text-white block">4C: Magenta</span>
+                  <span class="text-[10px] text-slate-400 block">Neón & Púrpura</span>
+                </button>
               </div>
             </div>
-          </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB 3B: TEMA & PALETA DE COLOR EN VIVO     -->
-        <!-- ========================================== -->
-        <section id="tab-theme" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-black uppercase tracking-wider text-amber-400">Atmósfera & Estilo Visual</span>
-                  <span id="admin-theme-active-tag" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">Obsidian & Gold</span>
-                </div>
-                <h2 class="text-xl font-serif-title font-bold text-white mt-1">Tema y Paleta de Colores de la Escuela</h2>
-                <p class="text-xs text-slate-400">Elige la atmósfera cromática para Ritmo Salsero. Cambia al instante la iluminación, botones y tarjetas en web y celulares.</p>
-              </div>
-              <button type="button" onclick="saveAllConfigAndPublish()" class="btn-gold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider font-extrabold flex items-center gap-2 shadow-lg shadow-amber-500/20 self-start sm:self-auto cursor-pointer">
-                <span>💾</span> Guardar Tema
-              </button>
-            </div>
-
-            <!-- Grid de Selección de los 5 Temas -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              
-              <!-- 1. Obsidian & Gold -->
-              <div onclick="selectThemeInAdmin('obsidian', true)" id="theme-card-obsidian" class="theme-select-card p-5 rounded-2xl border-2 border-amber-400 bg-slate-900/80 cursor-pointer transition-all hover:scale-[1.02] relative group">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xl">💎</span>
-                    <span class="font-bold text-sm text-white">1. Obsidian & Gold</span>
-                  </div>
-                  <span id="theme-badge-obsidian" class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold">Activo</span>
-                </div>
-                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Noche imperial con negro obsidiana profundo, oro satinado y acentos discretos rubí y esmeralda. Clásico, sobrio y de alta distinción.</p>
-                <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
-                  <span class="w-5 h-5 rounded-full bg-[#060A18] border border-white/20 shadow-sm" title="Fondo Obsidiana"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#E5B84B] border border-white/20 shadow-sm" title="Oro Satinado"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#E11D48] border border-white/20 shadow-sm" title="Rubí Salsa"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#10B981] border border-white/20 shadow-sm" title="Esmeralda Cumbia"></span>
-                </div>
-              </div>
-
-              <!-- 2. Sunset Havana -->
-              <div onclick="selectThemeInAdmin('havana', true)" id="theme-card-havana" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xl">🌅</span>
-                    <span class="font-bold text-sm text-white">2. Sunset Havana</span>
-                  </div>
-                  <span id="theme-badge-havana" class="hidden text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-bold">Activo</span>
-                </div>
-                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Cálida, pasional y envolvente. Fondo chocolate profundo con oro ámbar brillante, mandarina y rubí. Evoca el fuego y la calidez del son cubano.</p>
-                <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
-                  <span class="w-5 h-5 rounded-full bg-[#0E0707] border border-white/20 shadow-sm" title="Fondo Habana"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#F59E0B] border border-white/20 shadow-sm" title="Oro Ámbar"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#E11D48] border border-white/20 shadow-sm" title="Rubí Pasión"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#EA580C] border border-white/20 shadow-sm" title="Mandarina"></span>
-                </div>
-              </div>
-
-              <!-- 3. Turquesa & Jade Prehispánico -->
-              <div onclick="selectThemeInAdmin('prehispanico', true)" id="theme-card-prehispanico" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xl">🏛️</span>
-                    <span class="font-bold text-sm text-white">3. Turquesa Prehispánico</span>
-                  </div>
-                  <span id="theme-badge-prehispanico" class="hidden text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-teal-400 text-slate-950 font-bold">Activo</span>
-                </div>
-                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Mística y majestuosa. Homenaje a la tierra de Teotihuacán con matices de jade, turquesa imperial y toques de oro solar. Identidad cultural única.</p>
-                <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
-                  <span class="w-5 h-5 rounded-full bg-[#040C0E] border border-white/20 shadow-sm" title="Fondo Teotihuacán"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#0D9488] border border-white/20 shadow-sm" title="Jade Místico"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#EAB308] border border-white/20 shadow-sm" title="Oro Solar"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#F43F5E] border border-white/20 shadow-sm" title="Coral"></span>
-                </div>
-              </div>
-
-              <!-- 4. Neon Latin Club -->
-              <div onclick="selectThemeInAdmin('neon', true)" id="theme-card-neon" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xl">🪩</span>
-                    <span class="font-bold text-sm text-white">4. Velvet Magenta</span>
-                  </div>
-                  <span id="theme-badge-neon" class="hidden text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-fuchsia-400 text-slate-950 font-bold">Activo</span>
-                </div>
-                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Moderna, elegante y envolvente. La atmósfera de una noche social con terciopelo magenta, reflejos satinados y noche profunda.</p>
-                <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
-                  <span class="w-5 h-5 rounded-full bg-[#080816] border border-white/20 shadow-sm" title="Fondo Social Night"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#D946EF] border border-white/20 shadow-sm" title="Magenta Pista"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#FBBF24] border border-white/20 shadow-sm" title="Dorado Eléctrico"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#06B6D4] border border-white/20 shadow-sm" title="Cian"></span>
-                </div>
-              </div>
-
-              <!-- 5. Emerald Luxury -->
-              <div onclick="selectThemeInAdmin('emerald', true)" id="theme-card-emerald" class="theme-select-card p-5 rounded-2xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:scale-[1.02] relative group">
-                <div class="flex items-center justify-between mb-3">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xl">🌿</span>
-                    <span class="font-bold text-sm text-white">5. Emerald Luxury</span>
-                  </div>
-                  <span id="theme-badge-emerald" class="hidden text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-400 text-slate-950 font-bold">Activo</span>
-                </div>
-                <p class="text-xs text-slate-300 mb-4 leading-relaxed">Frescura botánica, soltura y alta distinción. Verde esmeralda selva con detalles en oro puro de 24 quilates. Muy fresco y equilibrado.</p>
-                <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
-                  <span class="w-5 h-5 rounded-full bg-[#030C08] border border-white/20 shadow-sm" title="Fondo Esmeralda"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#059669] border border-white/20 shadow-sm" title="Esmeralda 24K"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#E5B84B] border border-white/20 shadow-sm" title="Oro Puro"></span>
-                  <span class="w-5 h-5 rounded-full bg-[#F97316] border border-white/20 shadow-sm" title="Naranja Tropical"></span>
-                </div>
-              </div>
-
-            </div>
-
-            <!-- Acceso al estudio interactivo de paletas -->
-            <div class="p-4 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <span class="text-2xl">✨</span>
-                <div>
-                  <h4 class="text-xs font-bold text-white">¿Quieres ver la demostración interactiva completa?</h4>
-                  <p class="text-[11px] text-slate-400">Prueba cómo se ven los horarios, botones e insignias con cada paleta en vivo.</p>
-                </div>
-              </div>
-              <a href="paletas.html" target="_blank" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 hover:text-white border border-slate-700 text-xs font-bold transition-all whitespace-nowrap">
-                🎨 Abrir Estudio Interactivo
-              </a>
-            </div>
-
           </div>
         </section>
 
@@ -1263,8 +1073,7 @@
             </div>
 
             <!-- Botón de Guardado Directo para la Pestaña de Videos -->
-            <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span class="text-xs text-slate-400">💡 Al activar o desactivar videos, recuerda presionar Guardar para sincronizar en tiempo real con celulares y web.</span>
+            <div class="pt-4 border-t border-slate-800 flex items-center justify-end">
               <button type="button" onclick="saveAllConfigAndPublish()" class="btn-gold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider font-extrabold flex items-center gap-2 shadow-lg shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all">
                 <span>💾</span> Guardar Cambios de Videos
               </button>
@@ -1639,20 +1448,6 @@
                 </div>
               </div>
 
-              <!-- Card 3: Guía Rápida Paso a Paso -->
-              <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 space-y-3 text-xs text-slate-300">
-                <h4 class="font-bold text-white flex items-center gap-2 text-sm">
-                  <span>📖</span> ¿Cómo obtener estas claves gratis en 2 minutos?
-                </h4>
-                <ol class="space-y-2 list-decimal list-inside text-slate-300 leading-relaxed">
-                  <li>Ingresa a <a href="https://console.firebase.google.com" target="_blank" class="text-amber-400 underline font-semibold">console.firebase.google.com</a> con cualquier cuenta de Google.</li>
-                  <li>Haz clic en <strong>"Crear un proyecto"</strong> y ponle de nombre <code class="text-amber-300 bg-slate-950 px-1 py-0.5 rounded">ritmo-salsero</code> (desmarca Google Analytics para crearlo más rápido).</li>
-                  <li>En el menú izquierdo ve a <strong>Compilación &gt; Firestore Database</strong> y haz clic en <strong>"Crear base de datos"</strong> (puedes elegir ubicación predeterminada y modo de prueba).</li>
-                  <li>En la pestaña <strong>"Reglas"</strong> de Firestore, copia y pega las reglas del archivo <code class="text-amber-300 bg-slate-950 px-1 py-0.5 rounded">firestore.rules</code> del proyecto para permitir lectura pública y publicación de cambios.</li>
-                  <li>Ve a la configuración del proyecto ⚙️ (arriba a la izquierda) &gt; baja a <strong>"Tus apps"</strong> &gt; haz clic en el icono Web <code class="text-amber-300 bg-slate-950 px-1 py-0.5 rounded">&lt;/&gt;</code> &gt; copia el bloque <code class="text-amber-300 bg-slate-950 px-1 py-0.5 rounded">firebaseConfig</code> y pégalo en el Asistente Rápido de arriba.</li>
-                </ol>
-              </div>
-
             </div>
           </div>
         </section>
@@ -1661,7 +1456,7 @@
     </div>
   </div>
 
-  <!-- MODAL: PANEL DE EDICIÓN DINÁMICO DE HORARIOS (DIRECTO EN ADMIN) -->
+  <!-- MODAL: PANEL DE EDICIÓN DINÁMICO DE HORARIOS -->
   <div id="schedule-editor-modal" style="display: none;" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md" onclick="if (event.target === this) closeScheduleEditorModal();">
     <div class="bg-[#0B1226] border border-amber-500/40 rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl relative max-h-[92vh] flex flex-col">
       
@@ -1670,8 +1465,7 @@
         <div class="flex items-center gap-2.5">
           <span class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/30 text-amber-400 flex items-center justify-center text-lg">✏️</span>
           <div>
-            <h3 class="text-lg sm:text-xl font-serif-title font-bold text-white">Panel de Edición de Horarios</h3>
-            <p class="text-xs text-slate-400">Modifica en tiempo real textos, ritmos, horarios y niveles. Los cambios se guardan y reflejan al instante.</p>
+            <h3 class="text-lg sm:text-xl font-serif-title font-bold text-white">Edición de Horarios</h3>
           </div>
         </div>
         <button onclick="closeScheduleEditorModal()" class="text-slate-400 hover:text-white p-2 rounded-full hover:bg-slate-800 transition-colors">✕</button>
@@ -1810,7 +1604,6 @@
         dashboard.classList.remove("hidden");
         loadFormFieldsFromConfig();
         highlightActiveLogoButton();
-        highlightActiveThemeCard();
         if (typeof updateCloudUIStatus === "function") updateCloudUIStatus();
         if (typeof syncCloudDataToAdminIfNewer === "function") syncCloudDataToAdminIfNewer();
       } else {
@@ -1909,56 +1702,6 @@
       if (topLogo && LOGO_VARIANTS_MAP[selectedLogoKey]) {
         topLogo.src = LOGO_VARIANTS_MAP[selectedLogoKey].img;
       }
-    }
-
-    // Theme Manager en Admin
-    let selectedThemeKey = "obsidian";
-
-    function selectThemeInAdmin(key, autoSave = false) {
-      selectedThemeKey = key;
-      document.documentElement.setAttribute("data-theme", key);
-      const themes = (typeof SITE_THEMES !== "undefined" && SITE_THEMES) ? SITE_THEMES : (window.SITE_THEMES || {});
-      const themeData = themes[key] || { name: key };
-
-      // Actualizar tag de encabezado
-      const tagEl = document.getElementById("admin-theme-active-tag");
-      if (tagEl) {
-        tagEl.textContent = themeData.name || key;
-      }
-
-      // Actualizar tarjetas de tema
-      const allThemeKeys = ["obsidian", "havana", "prehispanico", "neon", "emerald"];
-      allThemeKeys.forEach(k => {
-        const card = document.getElementById(`theme-card-${k}`);
-        const badge = document.getElementById(`theme-badge-${k}`);
-        if (card) {
-          if (k === key) {
-            card.classList.remove("border-slate-800", "bg-slate-900/60");
-            card.classList.add("border-amber-400", "border-2", "bg-slate-900/90", "ring-1", "ring-amber-400/40");
-          } else {
-            card.classList.remove("border-amber-400", "border-2", "bg-slate-900/90", "ring-1", "ring-amber-400/40");
-            card.classList.add("border-slate-800", "bg-slate-900/60");
-          }
-        }
-        if (badge) {
-          if (k === key) {
-            badge.classList.remove("hidden");
-          } else {
-            badge.classList.add("hidden");
-          }
-        }
-      });
-
-      if (autoSave) {
-        saveAllConfigAndPublish();
-        showAdminToast(`¡Atmósfera ${themeData.name || key} activada y publicada! ✨`, "🎨");
-      }
-    }
-
-    function highlightActiveThemeCard() {
-      const cfg = getSiteConfig();
-      selectedThemeKey = cfg.activeTheme || "obsidian";
-      selectThemeInAdmin(selectedThemeKey, false);
     }
 
     // Cargar valores del config en los inputs del formulario
@@ -2201,9 +1944,8 @@
         ritmo4Desc: getVal("cfg-ritmo4Desc", "Aprende la cadencia latina, estilo sonidero y figuras tradicionales para disfrutar en cualquier fiesta o evento social."),
         ritmo4Points: getVal("cfg-ritmo4Points", "Vueltas continuas y cambios de frente\nCadencia y movimiento de cadera\nFiguras de nudo y juego de brazos"),
 
-        // Logotipo Oficial y Tema
+        // Logotipo Oficial
         activeLogoKey: selectedLogoKey,
-        activeTheme: selectedThemeKey,
 
         // Precios
         pricingSectionEnabled: document.getElementById("cfg-pricingSectionEnabled") ? document.getElementById("cfg-pricingSectionEnabled").checked : true,
@@ -2372,7 +2114,6 @@
           saveSiteConfig(imported);
           loadFormFieldsFromConfig();
           highlightActiveLogoButton();
-          highlightActiveThemeCard();
           showAdminToast("¡Configuración importada y aplicada con éxito!", "✨");
         } catch (err) {
           alert("El archivo seleccionado no es un JSON válido.");
@@ -2387,7 +2128,6 @@
         localStorage.removeItem(SITE_CONFIG_STORAGE_KEY);
         loadFormFieldsFromConfig();
         highlightActiveLogoButton();
-        highlightActiveThemeCard();
         showAdminToast("Valores restablecidos a los de fábrica.", "🔄");
       }
     }
@@ -2726,7 +2466,6 @@
           saveSiteConfig(cloudCfg);
           loadFormFieldsFromConfig();
           highlightActiveLogoButton();
-          highlightActiveThemeCard();
         }
 
         const cloudSched = await window.RitmoFirebase.fetchScheduleOnce();
@@ -2917,7 +2656,6 @@
             saveSiteConfig(cloudCfg);
             loadFormFieldsFromConfig();
             highlightActiveLogoButton();
-            highlightActiveThemeCard();
           }
         } else if (!cloudCfg) {
           // Primera vez que se conecta a Firestore: Subir automáticamente la configuración local actual

@@ -12,7 +12,6 @@ const DEFAULT_SITE_CONFIG = {
   venueQuote: "Son los mejores",
   copyrightYear: "2026",
   activeLogoKey: "opcion4", // Por defecto: Opción 4: Sol (Oro)
-  activeTheme: "obsidian", // Por defecto: 1. Obsidian & Gold (Clásico de Gala)
 
   // 2. Banner de Avisos & Clase Muestra
   bannerEnabled: true,
@@ -27,7 +26,7 @@ const DEFAULT_SITE_CONFIG = {
   heroBadge: "🔥 Clases Abiertas para Principiantes y Todos los Niveles",
   heroTitleLine1: "Aprende a Bailar",
   heroTitleLine2: "Salsa & Cumbia",
-  heroSubtitle: "En Ritmo Salsero te enseñamos a bailar con técnica real, soltura y pasión bajo el cielo de las Pirámides. ¡No necesitas pareja ni experiencia previa!",
+  heroSubtitle: "Aprende Salsa y Cumbia en Casa de Cultura de San Martín de las Pirámides. Clases prácticas con técnica, soltura y confianza. ¡No necesitas pareja ni experiencia previa!",
   heroCtaText: "WhatsApp Oficial",
   heroSecondaryCtaText: "Ver Horarios Semanales",
   heroStatStudents: "350+",
@@ -90,7 +89,7 @@ const DEFAULT_SITE_CONFIG = {
   videoSectionEnabled: true,
   videoSectionBadge: "🎬 Pasión en la Pista",
   videoSectionTitle: "Nuestras Clases en Acción",
-  videoSectionSubtitle: "Descubre el ambiente, la energía y el progreso de nuestros alumnos en Casa de Cultura. ¡Siente el ritmo de nuestra comunidad!",
+  videoSectionSubtitle: "El ambiente, energía y progreso de nuestros alumnos en Casa de Cultura.",
   video1Type: "facebook",
   video1Enabled: true,
   video1Title: "Cumbia y Cadencia Sonidera",
@@ -115,7 +114,7 @@ const DEFAULT_SITE_CONFIG = {
   // 9. Nuestros Ritmos y Niveles de Baile
   ritmosBadge: "💃 Metodología y Pasión",
   ritmosTitle: "Nuestros Ritmos y Niveles de Baile",
-  ritmosSubtitle: "Cada clase está planeada pedagógicamente para que sientas progreso tangible desde tu primera semana.",
+  ritmosSubtitle: "Clases con metodología clara para bailar con soltura y confianza en cualquier evento social.",
 
   ritmo1Icon: "🌱",
   ritmo1Tag: "Mar y Vie • 7 PM",
@@ -163,133 +162,14 @@ function sanitizeHtml(str) {
 
 const LOGO_VARIANTS_MAP = {
   'opcion4': { img: './assets/logo_opcion_4_transparente.png', label: 'Opción 4: Sol (Oro Imperial)' },
-  'opcion4A': { img: './assets/logo_opcion_4A_transparente.png', label: 'Opción 4A: Esmeralda Tropical' },
-  'opcion4B': { img: './assets/logo_opcion_4B_transparente.png', label: 'Opción 4B: Turquesa Prehispánico' },
-  'opcion4C': { img: './assets/logo_opcion_4C_transparente.png', label: 'Opción 4C: Neón Magenta' },
   'opcion4D': { img: './assets/logo_opcion_4D_transparente.png', label: 'Opción 4D: Cempasúchil & Oro' },
   'opcion4E': { img: './assets/logo_opcion_4E_transparente.png', label: 'Opción 4E: Azul Cobalto & Plata' },
   'opcion4F': { img: './assets/logo_opcion_4F_transparente.png', label: 'Opción 4F: Atardecer Sunset' },
   'opcion4G': { img: './assets/logo_opcion_4G_transparente.png', label: 'Opción 4G: Borgoña & Oro Rosa' },
-  'rep_ano_nuevo': { img: './assets/logo_representativo_ano_nuevo_transparente.png', label: 'Año Nuevo: Reloj 12:00 & Champaña' },
-  'rep_dia_de_muertos': { img: './assets/logo_representativo_dia_de_muertos_transparente.png', label: 'Día de Muertos: Catrina & Cempasúchil' },
-  'rep_15_septiembre': { img: './assets/logo_representativo_15_septiembre_transparente.png', label: '15 de Septiembre: Charro & Campana' },
-  'rep_navidad': { img: './assets/logo_representativo_navidad_transparente.png', label: 'Navidad: Nochebuenas & Gorro Santa' },
-  'rep_21_marzo': { img: './assets/logo_representativo_21_marzo_transparente.png', label: '21 de Marzo: Pirámide Teotihuacán' },
-  'rep_halloween': { img: './assets/logo_representativo_halloween_transparente.png', label: 'Halloween: Calabaza & Fiesta' },
-  'opcion1': { img: './assets/logo_opcion_1_transparente.png', label: 'Opción 1: Pirámide del Sol' },
-  'opcion2': { img: './assets/logo_opcion_2_transparente.png', label: 'Opción 2: Clave Sol & Pasión' },
-  'opcion3': { img: './assets/logo_opcion_3_transparente.png', label: 'Opción 3: Escudo Tradicional' }
+  'opcion4A': { img: './assets/logo_opcion_4A_transparente.png', label: 'Opción 4A: Esmeralda Tropical' },
+  'opcion4B': { img: './assets/logo_opcion_4B_transparente.png', label: 'Opción 4B: Turquesa Prehispánico' },
+  'opcion4C': { img: './assets/logo_opcion_4C_transparente.png', label: 'Opción 4C: Neón Magenta' }
 };
-
-const SITE_THEMES = {
-  obsidian: {
-    id: "obsidian",
-    name: "Obsidian & Gold",
-    subtitle: "Noche Imperial • Estilo Elegante de Gala",
-    icon: "💎",
-    swatches: ["#05070F", "#C5A059", "#E11D48", "#10B981"],
-    vars: {
-      "--bg-dark": "#080C18",
-      "--bg-page": "#05070F",
-      "--bg-card": "rgba(13, 20, 38, 0.88)",
-      "--bg-card-hover": "rgba(18, 28, 52, 0.95)",
-      "--gold-primary": "#C5A059",
-      "--gold-light": "#EBD39E",
-      "--gold-dark": "#A8813B",
-      "--border-glow": "rgba(197, 160, 89, 0.15)",
-      "--theme-accent": "#C5A059",
-      "--theme-btn-bg": "#C5A059",
-      "--theme-btn-hover": "#D8B56C",
-      "--theme-btn-text": "#080C18"
-    }
-  },
-  havana: {
-    id: "havana",
-    name: "Sunset Havana",
-    subtitle: "Cálida • Pasión & Ron Añejo",
-    icon: "🌅",
-    swatches: ["#0B0707", "#D97706", "#E11D48", "#EA580C"],
-    vars: {
-      "--bg-dark": "#140C0C",
-      "--bg-page": "#0B0707",
-      "--bg-card": "rgba(30, 18, 18, 0.88)",
-      "--bg-card-hover": "rgba(42, 24, 24, 0.95)",
-      "--gold-primary": "#D97706",
-      "--gold-light": "#FDE68A",
-      "--gold-dark": "#B45309",
-      "--border-glow": "rgba(217, 119, 6, 0.15)",
-      "--theme-accent": "#D97706",
-      "--theme-btn-bg": "#D97706",
-      "--theme-btn-hover": "#F59E0B",
-      "--theme-btn-text": "#0E0707"
-    }
-  },
-  prehispanico: {
-    id: "prehispanico",
-    name: "Turquesa & Jade Prehispánico",
-    subtitle: "Teotihuacán Imperial • Jade & Oro Solar",
-    icon: "🏛️",
-    swatches: ["#030A0C", "#0D9488", "#EAB308", "#F43F5E"],
-    vars: {
-      "--bg-dark": "#061518",
-      "--bg-page": "#030A0C",
-      "--bg-card": "rgba(10, 30, 35, 0.88)",
-      "--bg-card-hover": "rgba(15, 42, 49, 0.95)",
-      "--gold-primary": "#0D9488",
-      "--gold-light": "#5EEAD4",
-      "--gold-dark": "#0F766E",
-      "--border-glow": "rgba(13, 148, 136, 0.15)",
-      "--theme-accent": "#0D9488",
-      "--theme-btn-bg": "#0D9488",
-      "--theme-btn-hover": "#14B8A6",
-      "--theme-btn-text": "#02080A"
-    }
-  },
-  neon: {
-    id: "neon",
-    name: "Velvet Magenta",
-    subtitle: "Social Night • Pista & Terciopelo Magenta",
-    icon: "🪩",
-    swatches: ["#070712", "#A21CAF", "#FBBF24", "#06B6D4"],
-    vars: {
-      "--bg-dark": "#0D0D20",
-      "--bg-page": "#070712",
-      "--bg-card": "rgba(20, 20, 48, 0.88)",
-      "--bg-card-hover": "rgba(28, 28, 68, 0.95)",
-      "--gold-primary": "#A21CAF",
-      "--gold-light": "#F0ABFC",
-      "--gold-dark": "#86198F",
-      "--border-glow": "rgba(162, 28, 175, 0.15)",
-      "--theme-accent": "#A21CAF",
-      "--theme-btn-bg": "#A21CAF",
-      "--theme-btn-hover": "#C026D3",
-      "--theme-btn-text": "#FFFFFF"
-    }
-  },
-  emerald: {
-    id: "emerald",
-    name: "Emerald Luxury",
-    subtitle: "Selva Tropical & Oro 24K",
-    icon: "🌿",
-    swatches: ["#020805", "#059669", "#C5A059", "#F97316"],
-    vars: {
-      "--bg-dark": "#05130D",
-      "--bg-page": "#020805",
-      "--bg-card": "rgba(9, 30, 21, 0.88)",
-      "--bg-card-hover": "rgba(13, 44, 31, 0.95)",
-      "--gold-primary": "#059669",
-      "--gold-light": "#6EE7B7",
-      "--gold-dark": "#047857",
-      "--border-glow": "rgba(5, 150, 105, 0.15)",
-      "--theme-accent": "#059669",
-      "--theme-btn-bg": "#059669",
-      "--theme-btn-hover": "#10B981",
-      "--theme-btn-text": "#FFFFFF"
-    }
-  }
-};
-
-window.SITE_THEMES = SITE_THEMES;
 
 /**
  * Obtiene la configuración actual del sitio
@@ -360,21 +240,6 @@ function saveSiteConfig(newConfig) {
 function applySiteConfigToDOM(config = null) {
   const cfg = config || getSiteConfig();
   window.SITE_CONFIG = cfg;
-
-  // 0. Aplicar Paleta de Color / Tema Activo
-  const activeThemeKey = (cfg.activeTheme && cfg.activeTheme.trim()) ? cfg.activeTheme.trim() : "obsidian";
-  document.documentElement.setAttribute("data-theme", activeThemeKey);
-
-  const activeTheme = (typeof SITE_THEMES !== "undefined" && SITE_THEMES[activeThemeKey]) ? SITE_THEMES[activeThemeKey] : (window.SITE_THEMES && window.SITE_THEMES[activeThemeKey]);
-  if (activeTheme && activeTheme.vars) {
-    const root = document.documentElement;
-    for (const [varName, varVal] of Object.entries(activeTheme.vars)) {
-      root.style.setProperty(varName, varVal);
-    }
-    if (document.body && activeTheme.vars["--bg-page"]) {
-      document.body.style.backgroundColor = activeTheme.vars["--bg-page"];
-    }
-  }
 
   // 1. Banner de Anuncios & Promoción de Clase Muestra
   const banner = document.getElementById("promo-banner");
