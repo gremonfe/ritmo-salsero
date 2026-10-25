@@ -752,7 +752,7 @@
               <span id="live-countdown-text" class="text-xs font-semibold text-amber-300"></span>
             </div>
             <p id="live-day-classes" class="text-xs sm:text-sm text-slate-300 mt-0.5 leading-relaxed truncate sm:whitespace-normal">
-              Identificando clases programadas para esta noche en Casa de Cultura...
+              Identificando clases programadas para esta noche...
             </p>
           </div>
         </div>
@@ -774,8 +774,39 @@
             Horarios Semanales <span class="gold-gradient-text">Ritmo Salsero</span>
           </h2>
           <p class="text-slate-300 text-xs sm:text-base">
-            Clases prácticas de lunes a viernes en dos bloques nocturnos • Casa de Cultura
+            Clases prácticas de lunes a viernes en dos bloques nocturnos
           </p>
+        </div>
+
+        <!-- ESPACIO DESTACADO: DESCARGA DEL HORARIO (DISPONIBLE EN MÓVIL Y COMPUTADORA) -->
+        <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#0C152E]/95 via-[#132247]/95 to-[#0C152E]/95 border-2 border-amber-400/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5 w-full sm:w-auto">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 flex items-center justify-center text-xl shrink-0 shadow-md">
+              📥
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-serif-title font-bold text-white text-sm sm:text-base tracking-wide">
+                  Descargar Horario Oficial
+                </h3>
+                <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold uppercase tracking-widest border border-amber-400/30">
+                  Póster Vertical HD
+                </span>
+              </div>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Guarda la imagen del horario 2×2 en tu celular o compártelo directo a WhatsApp
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+            <button type="button" onclick="downloadSchedulePngDirectly()" class="btn-gold flex-1 sm:flex-none justify-center py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider font-extrabold flex items-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer">
+              <span>📥</span> Descargar Imagen
+            </button>
+            <button type="button" onclick="openShareScheduleModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/[0.12] hover:border-amber-400/40 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer">
+              <span>📲</span> Compartir
+            </button>
+          </div>
         </div>
 
         <!-- CONTROLES COMPLETOS EXCLUSIVOS PARA DESKTOP (PANTALLAS >= 768px) -->
@@ -917,7 +948,7 @@
                     <p class="text-xs text-slate-300 font-medium">Rueda de Casino y Vueltas</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Lunes</span>
-                      <span class="theme-accent-text font-semibold">Más detalles →</span>
+
                     </div>
                   </div>
                 </td>
@@ -931,7 +962,7 @@
                     <p class="text-xs text-slate-300 font-medium">Bases, Tiempos y Conteo</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Martes</span>
-                      <span class="theme-accent-text font-semibold">Más detalles →</span>
+
                     </div>
                   </div>
                 </td>
@@ -952,7 +983,7 @@
                     <p class="text-xs text-slate-300 font-medium">Figuras y Estilo en Pareja</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Jueves</span>
-                      <span class="theme-accent-text font-semibold">Más detalles →</span>
+
                     </div>
                   </div>
                 </td>
@@ -966,7 +997,7 @@
                     <p class="text-xs text-slate-300 font-medium">Repaso y Práctica Social</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Viernes</span>
-                      <span class="theme-accent-text font-semibold">Más detalles →</span>
+
                     </div>
                   </div>
                 </td>
@@ -991,7 +1022,7 @@
                     <p class="text-xs text-slate-300 font-medium">Básico a Intermedio</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Lunes</span>
-                      <span class="theme-accent-text font-semibold">Más detalles →</span>
+
                     </div>
                   </div>
                 </td>
@@ -1005,7 +1036,7 @@
                     <p class="text-xs text-slate-300 font-medium">Cross Body Lead y Giros</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Martes</span>
-                      <span class="theme-accent-text font-semibold">Más detalles →</span>
+
                     </div>
                   </div>
                 </td>
@@ -1026,7 +1057,7 @@
                     <p class="text-xs text-slate-300 font-medium">Velocidad y técnica máster</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Jueves</span>
-                      <span class="theme-accent-text font-semibold">Más detalles →</span>
+
                     </div>
                   </div>
                 </td>
@@ -1040,7 +1071,7 @@
                     <p class="text-xs text-slate-300 font-medium">Nivel Intermedio</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Viernes</span>
-                      <span class="theme-accent-text font-semibold">Más detalles →</span>
+
                     </div>
                   </div>
                 </td>
@@ -1914,15 +1945,15 @@
         } else if (today === 3) {
           dayNameEl.innerText = "Hoy Miércoles: Día de Descanso y Ensayo";
         } else {
-          dayNameEl.innerText = `${currentDayName} en Casa de Cultura`;
+          dayNameEl.innerText = `${currentDayName}`;
         }
       }
 
       if (classesTextEl) {
         if (today === 0) {
-          classesTextEl.innerText = "Hoy domingo no hay clases presenciales en Casa de Cultura. ¡Te esperamos mañana Lunes a las 7:00 PM con Salsa Cubana Intermedio y a las 8:00 PM con Cumbia Sabrosa!";
+          classesTextEl.innerText = "Hoy domingo no hay clases presenciales. ¡Te esperamos mañana Lunes a las 7:00 PM con Salsa Cubana Intermedio y a las 8:00 PM con Cumbia Sabrosa!";
         } else if (today === 6) {
-          classesTextEl.innerText = "Sábado de práctica y convivencia social. Las clases presenciales se reanudan este Lunes a las 7:00 PM en Casa de Cultura.";
+          classesTextEl.innerText = "Sábado de práctica y convivencia social. Las clases presenciales se reanudan este Lunes a las 7:00 PM.";
         } else if (today === 3) {
           classesTextEl.innerText = "Hoy es día de descanso semanal. ¡Te esperamos mañana Jueves con Salsa Cubana (7 PM) y Salsa en Línea (8 PM)!";
         } else if (today === 1) {

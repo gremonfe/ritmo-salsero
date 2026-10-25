@@ -448,9 +448,8 @@ function renderScheduleTable() {
                 <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">${classItem.title}</h3>
                 <p class="text-xs ${theme.accentText} font-medium mt-0.5 line-clamp-1">${classItem.focus || classItem.level}</p>
 
-                <div class="mt-2.5 pt-2 border-t ${theme.borderTop} flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-300 min-h-[24px]">
+                <div class="mt-2.5 pt-2 border-t ${theme.borderTop} flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-300">
                   <span class="font-medium whitespace-nowrap">${dayData.name}</span>
-                  <span class="theme-accent-text font-semibold group-hover:text-white transition-colors whitespace-nowrap">Más detalles →</span>
                 </div>
               </div>
             </td>
@@ -497,7 +496,7 @@ function renderMobileDayCards(initialActiveDay) {
             <span class="font-serif-title font-extrabold text-base sm:text-lg text-white uppercase tracking-wider">${d.name}</span>
           </div>
           <span class="text-xs text-slate-300 font-medium">
-            ${isRest ? "🌙 Descanso Semanal" : "2 Clases • Casa de Cultura"}
+            ${isRest ? "🌙 Descanso Semanal" : "2 Clases Prácticas"}
           </span>
         </div>
     `;
@@ -557,12 +556,6 @@ function renderMobileDayCards(initialActiveDay) {
                   `).join('')}
                 </div>
               ` : ''}
-            </div>
-
-            <!-- Pie de tarjeta táctil -->
-            <div class="mt-3 pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400">
-              <span>Casa de Cultura</span>
-              <span class="theme-accent-text font-semibold group-hover:text-white transition-colors">Ver detalles →</span>
             </div>
           </div>
         `;
@@ -741,9 +734,9 @@ function updateLiveTodayScheduleBanner() {
 
   if (classesTextEl) {
     if (today === 0) {
-      classesTextEl.innerText = `Hoy domingo no hay clases presenciales en Casa de Cultura. ¡Te esperamos el ${nextClass.name} a las 7:00 PM con Salsa y a las 8:00 PM con Cumbia!`;
+      classesTextEl.innerText = `Hoy domingo no hay clases presenciales. ¡Te esperamos el ${nextClass.name} a las 7:00 PM con Salsa y a las 8:00 PM con Cumbia!`;
     } else if (today === 6) {
-      classesTextEl.innerText = `Sábado de práctica y convivencia social. Las clases presenciales se reanudan el ${nextClass.name} a las 7:00 PM en Casa de Cultura.`;
+      classesTextEl.innerText = `Sábado de práctica y convivencia social. Las clases presenciales se reanudan el ${nextClass.name} a las 7:00 PM.`;
     } else if (today === 3) {
       classesTextEl.innerText = `Hoy es día de descanso semanal. ¡Te esperamos el ${nextClass.name} con clases a partir de las 7:00 PM!`;
     } else if (!hasClassesTonight) {
@@ -2107,7 +2100,7 @@ function render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, timeS
   ctx.font = "500 13px " + FF;
   ctx.fillStyle = "#64748B";
   ctx.textAlign = "center";
-  ctx.fillText("✓ Asiste sin pareja  •  ✓ Casa de Cultura", boxX + boxW / 2, boxY + 236);
+  ctx.fillText("✓ Asiste sin pareja  •  ✓ Todos los niveles", boxX + boxW / 2, boxY + 236);
 
   ctx.restore();
 }
