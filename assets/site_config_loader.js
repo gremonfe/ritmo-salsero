@@ -5,6 +5,56 @@
  */
 
 const DEFAULT_SITE_CONFIG = {
+  // Sección de Horarios, Ritmos y Estadísticas
+  heroStatsEnabled: true,
+  scheduleSectionEnabled: true,
+  ritmosSectionEnabled: true,
+
+  // Sección del Maestro Titular
+  teacherSectionEnabled: true,
+  teacherName: "Manuel Gonzales",
+  teacherRole: "Director & Maestro Titular",
+  teacherPhoto: "./assets/profesor_manuel_gonzales.webp",
+  teacherSectionBadge: "👨‍🏫 Nuestro Maestro",
+  teacherSectionTitle: "Aprende con Manuel Gonzales",
+  teacherSectionSubtitle: "Paciencia garantizada, técnica clara y la mejor vibra para que disfrutes cada ritmo desde tu primera clase.",
+  teacherBio: "Bailarín e instructor con más de 8 años de trayectoria formando bailarines sociales en el Valle de Teotihuacán. Su método pedagógico se distingue por su paciencia y calidez, logrando que cualquier persona aprenda sin pena, paso a paso y con total confianza.",
+  teacherPoints: "Especialista en alumnos que inician desde cero\nSalsa Cubana y Rueda de Casino tradicional\nSalsa en Línea: Giros limpios, postura y fluidez\nCumbia tradicional, sonidera y cadencia social",
+  teacherQuote: "El baile es para todos; solo necesitas dar el primer paso y dejar que la música te guíe.",
+
+  // Sección de Experiencias Reales (Testimonios)
+  testimonialsSectionEnabled: true,
+  testimonialsBadge: "⭐ Experiencias Reales",
+  testimonialsTitle: "Lo que dicen nuestros alumnos",
+  testimonialsSubtitle: "Personas que empezaron desde cero en Teotihuacán y hoy disfrutan cada paso en la pista.",
+  testimonials: [
+    {
+      name: "Sofía M.",
+      role: "Alumna de Salsa Cubana • Principiante",
+      text: "Llegué con cero experiencia y mucha pena porque creía que tenía dos pies izquierdos. En 3 semanas ya estaba bailando rueda de casino con soltura. El ambiente es súper amigable y no necesitas llevar pareja.",
+      stars: 5,
+      photo: ""
+    },
+    {
+      name: "Carlos R.",
+      role: "Alumno de Cumbia & Salsa • 6 meses activo",
+      text: "Los profesores tienen una paciencia increíble para explicar los tiempos musicales y las vueltas. Te corrigen con respeto y calidez. Las clases son mi mejor terapia de desestrés después del trabajo.",
+      stars: 5,
+      photo: ""
+    },
+    {
+      name: "Valeria & Miguel",
+      role: "Pareja de Baile • Nivel Intermedio",
+      text: "Venimos en pareja para aprender algo nuevo juntos y nos encantó la dinámica. Las clases son dinámicas, el salón en Casa de Cultura es amplio y la comunidad es muy unida. ¡100% recomendado!",
+      stars: 5,
+      photo: ""
+    }
+  ],
+
+  // Sede, FAQ y Visibilidad
+  venueSectionEnabled: true,
+  faqSectionEnabled: true,
+
   // 1. Identidad & Logotipo
   brandName: "RITMO SALSERO",
   brandTagline: "Escuela de Salsa & Cumbia • San Martín de las Pirámides",
@@ -342,6 +392,50 @@ function applySiteConfigToDOM(config = null) {
   const statStylesLabel = document.getElementById("hero-stat-styles-label");
   if (statStylesLabel) statStylesLabel.textContent = cfg.heroStatStylesLabel;
 
+  // 2b. Interruptor de Barra de Estadísticas Hero
+  const heroStatsSection = document.getElementById("hero-stats-container");
+  if (heroStatsSection) {
+    if (cfg.heroStatsEnabled !== false) {
+      heroStatsSection.classList.remove("hidden");
+      heroStatsSection.style.display = "";
+    } else {
+      heroStatsSection.classList.add("hidden");
+      heroStatsSection.style.display = "none";
+    }
+  }
+
+  // 3a. Interruptor Sección Horarios Semanales
+  const schedSection = document.getElementById("horarios");
+  const isSchedEnabled = (cfg.scheduleSectionEnabled !== false);
+  if (schedSection) {
+    if (isSchedEnabled) {
+      schedSection.classList.remove("hidden");
+      schedSection.style.display = "";
+    } else {
+      schedSection.classList.add("hidden");
+      schedSection.style.display = "none";
+    }
+  }
+  document.querySelectorAll(".nav-link-horarios").forEach(el => {
+    el.style.display = isSchedEnabled ? "" : "none";
+  });
+
+  // 3b. Interruptor Sección Ritmos y Niveles
+  const ritmosSection = document.getElementById("ritmos");
+  const isRitmosEnabled = (cfg.ritmosSectionEnabled !== false);
+  if (ritmosSection) {
+    if (isRitmosEnabled) {
+      ritmosSection.classList.remove("hidden");
+      ritmosSection.style.display = "";
+    } else {
+      ritmosSection.classList.add("hidden");
+      ritmosSection.style.display = "none";
+    }
+  }
+  document.querySelectorAll(".nav-link-ritmos").forEach(el => {
+    el.style.display = isRitmosEnabled ? "" : "none";
+  });
+
   // 3. Insignia / Badge de Horarios
   const schedBadgeContainer = document.getElementById("schedule-badge-container");
   const schedBadgeText = document.getElementById("schedule-badge-text");
@@ -651,6 +745,178 @@ function applySiteConfigToDOM(config = null) {
 
   // 12. Sección Nuestros Ritmos y Niveles de Baile
   renderRitmosSection(cfg);
+
+  // 13. Sección Nuestro Maestro Titular (Manuel Gonzales)
+  const teacherSection = document.getElementById("profesor");
+  const isTeacherEnabled = (cfg.teacherSectionEnabled !== false);
+  if (teacherSection) {
+    if (isTeacherEnabled) {
+      teacherSection.classList.remove("hidden");
+      teacherSection.style.display = "";
+
+      const tBadge = document.getElementById("teacher-section-badge");
+      if (tBadge) tBadge.textContent = cfg.teacherSectionBadge || "👨‍🏫 Nuestro Maestro";
+
+      const tTitle = document.getElementById("teacher-section-title");
+      if (tTitle) {
+        const rawTitle = cfg.teacherSectionTitle || "Aprende con Manuel Gonzales";
+        if (rawTitle.includes("Manuel Gonzales")) {
+          tTitle.innerHTML = rawTitle.replace("Manuel Gonzales", '<span class="gold-gradient-text">Manuel Gonzales</span>');
+        } else {
+          tTitle.textContent = rawTitle;
+        }
+      }
+
+      const tSub = document.getElementById("teacher-section-subtitle");
+      if (tSub) tSub.textContent = cfg.teacherSectionSubtitle || "Paciencia garantizada, técnica clara y la mejor vibra para que disfrutes cada ritmo desde tu primera clase.";
+
+      const tName = document.getElementById("teacher-card-name");
+      if (tName) tName.textContent = cfg.teacherName || "Manuel Gonzales";
+
+      const tRole = document.getElementById("teacher-card-role");
+      if (tRole) tRole.textContent = cfg.teacherRole || "Director & Maestro Titular";
+
+      const tBio = document.getElementById("teacher-card-bio");
+      if (tBio) tBio.textContent = cfg.teacherBio || "";
+
+      const tQuote = document.getElementById("teacher-card-quote");
+      if (tQuote) tQuote.textContent = cfg.teacherQuote ? ('"' + cfg.teacherQuote + '"') : "";
+
+      const tPhoto = document.getElementById("teacher-card-photo");
+      if (tPhoto) {
+        tPhoto.src = cfg.teacherPhoto || "./assets/profesor_manuel_gonzales.webp";
+      }
+
+      const tPointsList = document.getElementById("teacher-card-points");
+      if (tPointsList) {
+        const rawPoints = cfg.teacherPoints || "";
+        const points = Array.isArray(rawPoints) ? rawPoints : rawPoints.split("\n").map(s => s.trim()).filter(Boolean);
+        tPointsList.innerHTML = points.map(p => `
+          <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
+            <span class="text-amber-400 font-bold mt-0.5">✔</span>
+            <span>${sanitizeHtml(p)}</span>
+          </li>
+        `).join("");
+      }
+    } else {
+      teacherSection.classList.add("hidden");
+      teacherSection.style.display = "none";
+    }
+  }
+  document.querySelectorAll(".nav-link-profesor").forEach(el => {
+    el.style.display = isTeacherEnabled ? "" : "none";
+  });
+
+  // 14. Sección Experiencias Reales (Testimonios con Foto / Avatar)
+  const testimonialsSection = document.getElementById("testimonios");
+  const isTestimonialsEnabled = (cfg.testimonialsSectionEnabled !== false);
+  if (testimonialsSection) {
+    if (isTestimonialsEnabled) {
+      testimonialsSection.classList.remove("hidden");
+      testimonialsSection.style.display = "";
+
+      const tBadge = document.getElementById("testimonials-badge-text");
+      if (tBadge) tBadge.textContent = cfg.testimonialsBadge || "⭐ Experiencias Reales";
+
+      const tTitle = document.getElementById("testimonials-title-text");
+      if (tTitle) {
+        const rawTitle = cfg.testimonialsTitle || "Lo que dicen nuestros alumnos";
+        if (rawTitle.includes("nuestros alumnos")) {
+          tTitle.innerHTML = rawTitle.replace("nuestros alumnos", '<span class="gold-gradient-text">nuestros alumnos</span>');
+        } else {
+          tTitle.textContent = rawTitle;
+        }
+      }
+
+      const tSub = document.getElementById("testimonials-subtitle-text");
+      if (tSub) tSub.textContent = cfg.testimonialsSubtitle || "Personas que empezaron desde cero en Teotihuacán y hoy disfrutan cada paso en la pista.";
+
+      const container = document.getElementById("testimonials-grid-container");
+      if (container) {
+        const items = Array.isArray(cfg.testimonials) && cfg.testimonials.length > 0 
+          ? cfg.testimonials 
+          : DEFAULT_SITE_CONFIG.testimonials;
+
+        container.innerHTML = items.map((item, idx) => {
+          const starsCount = Math.min(5, Math.max(1, parseInt(item.stars, 10) || 5));
+          const starsHtml = "★".repeat(starsCount);
+          const nameStr = sanitizeHtml(item.name || "Alumno");
+          const roleStr = sanitizeHtml(item.role || "Ritmo Salsero");
+          const textStr = sanitizeHtml(item.text || "");
+          const photoUrl = (item.photo || "").trim();
+
+          const initials = nameStr.split(" ").map(w => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase() || "RS";
+
+          const avatarHtml = photoUrl
+            ? `<div class="relative w-11 h-11 flex-shrink-0">
+                 <img src="${sanitizeHtml(photoUrl)}" alt="${nameStr}" 
+                   class="w-11 h-11 rounded-full object-cover border-2 border-amber-400/50 shadow" 
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                 <div class="hidden w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold items-center justify-center text-sm shadow">
+                   ${initials}
+                 </div>
+               </div>`
+            : `<div class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold flex items-center justify-center text-sm shadow flex-shrink-0">
+                 ${initials}
+               </div>`;
+
+          return `
+            <div class="bg-[#0A0F1F]/90 p-6 sm:p-7 rounded-2xl border ${idx === 1 ? 'border-amber-400/40 shadow-xl' : 'border-white/[0.08] shadow-lg'} hover:border-amber-400/60 transition-all duration-300 flex flex-col justify-between group">
+              <div class="space-y-4">
+                <div class="flex items-center gap-1 text-amber-400 text-sm tracking-wider">
+                  ${starsHtml}
+                </div>
+                <p class="text-slate-200 text-xs sm:text-sm leading-relaxed italic">
+                  “${textStr}”
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center gap-3">
+                ${avatarHtml}
+                <div class="min-w-0">
+                  <p class="text-white font-semibold text-xs sm:text-sm truncate">${nameStr}</p>
+                  <p class="text-slate-400 text-[11px] truncate">${roleStr}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    } else {
+      testimonialsSection.classList.add("hidden");
+      testimonialsSection.style.display = "none";
+    }
+  }
+  document.querySelectorAll(".nav-link-testimonios").forEach(el => {
+    el.style.display = isTestimonialsEnabled ? "" : "none";
+  });
+
+  // 15. Sección Sede & Ubicación
+  const venueSection = document.getElementById("ubicacion");
+  const isVenueEnabled = (cfg.venueSectionEnabled !== false);
+  if (venueSection) {
+    if (isVenueEnabled) {
+      venueSection.classList.remove("hidden");
+      venueSection.style.display = "";
+    } else {
+      venueSection.classList.add("hidden");
+      venueSection.style.display = "none";
+    }
+  }
+  document.querySelectorAll(".nav-link-ubicacion").forEach(el => {
+    el.style.display = isVenueEnabled ? "" : "none";
+  });
+
+  // 16. Sección Preguntas Frecuentes (FAQ)
+  const faqSection = document.getElementById("faq");
+  if (faqSection) {
+    if (cfg.faqSectionEnabled !== false) {
+      faqSection.classList.remove("hidden");
+      faqSection.style.display = "";
+    } else {
+      faqSection.classList.add("hidden");
+      faqSection.style.display = "none";
+    }
+  }
 }
 
 /**

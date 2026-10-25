@@ -240,8 +240,14 @@
             <button onclick="switchTab('ritmos')" id="tab-btn-ritmos" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">💃</span> Ritmos y Niveles
             </button>
+            <button onclick="switchTab('teacher')" id="tab-btn-teacher" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
+              <span class="text-base">👨‍🏫</span> Maestro Titular
+            </button>
             <button onclick="switchTab('pricing')" id="tab-btn-pricing" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">💳</span> Precios & Planes
+            </button>
+            <button onclick="switchTab('testimonials')" id="tab-btn-testimonials" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
+              <span class="text-base">⭐</span> Experiencias Reales
             </button>
             <button onclick="switchTab('social')" id="tab-btn-social" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">💬</span> Contacto & Redes
@@ -309,7 +315,16 @@
               </div>
 
               <div class="pt-3 border-t border-slate-800">
-                <span class="block text-xs font-semibold text-slate-300 mb-3">Métricas Destacadas</span>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="block text-xs font-semibold text-slate-300">Métricas Destacadas (350+ Alumnos, 8+ Años, etc.)</span>
+                  <div class="flex items-center gap-2">
+                    <span id="cfg-heroStatsEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" id="cfg-heroStatsEnabled" class="sr-only peer" checked onchange="updateSectionToggleBadge('cfg-heroStatsEnabled', this.checked)">
+                      <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-400"></div>
+                    </label>
+                  </div>
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 space-y-1.5">
                     <label class="block text-[11px] text-slate-400">Alumnos</label>
@@ -475,11 +490,18 @@
             <!-- Encabezado con Acciones Principales -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
               <div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-3">
                   <h2 class="text-lg sm:text-xl font-serif-title font-bold text-white flex items-center gap-2">
                     <span>📅</span> Horarios de Clase
                   </h2>
                   <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">Editor Fácil</span>
+                  <div class="flex items-center gap-2 ml-2">
+                    <span id="cfg-scheduleSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" id="cfg-scheduleSectionEnabled" class="sr-only peer" checked onchange="updateSectionToggleBadge('cfg-scheduleSectionEnabled', this.checked)">
+                      <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-400"></div>
+                    </label>
+                  </div>
                 </div>
                 <p class="text-xs text-slate-400 mt-0.5">Edita ritmos, horarios y niveles por día. Los cambios se sincronizan en vivo en la web.</p>
               </div>
@@ -523,6 +545,13 @@
               <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
                 <span>💃</span> Ritmos y Niveles de Baile
               </h2>
+              <div class="flex items-center gap-2">
+                <span id="cfg-ritmosSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="cfg-ritmosSectionEnabled" class="sr-only peer" checked onchange="updateSectionToggleBadge('cfg-ritmosSectionEnabled', this.checked)">
+                  <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+                </label>
+              </div>
             </div>
 
             <!-- Encabezado de la Sección -->
@@ -680,6 +709,97 @@
           </div>
         </section>
 
+        <!-- TAB: NUESTRO MAESTRO (MANUEL GONZALES) -->
+        <section id="tab-teacher" class="tab-content hidden space-y-6">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                  <span>👨‍🏫</span> Maestro Titular (Manuel Gonzales)
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">Personaliza la presentación, biografía, fotografía y especialidades del instructor principal.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="cfg-teacherSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="cfg-teacherSectionEnabled" class="sr-only peer" checked onchange="updateSectionToggleBadge('cfg-teacherSectionEnabled', this.checked)">
+                  <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Encabezados de Sección -->
+            <div class="p-4 bg-slate-900/40 rounded-xl border border-slate-800/80 space-y-3">
+              <span class="text-xs font-bold text-amber-300 uppercase tracking-wider block">Encabezados en la Web</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Insignia (Badge)</label>
+                  <input type="text" id="cfg-teacherSectionBadge" placeholder="👨‍🏫 Nuestro Maestro" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título de Sección</label>
+                  <input type="text" id="cfg-teacherSectionTitle" placeholder="Aprende con Manuel Gonzales" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo</label>
+                <input type="text" id="cfg-teacherSectionSubtitle" placeholder="Paciencia garantizada, técnica clara..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Datos del Maestro -->
+            <div class="p-4 bg-slate-900/40 rounded-xl border border-slate-800/80 space-y-4">
+              <span class="text-xs font-bold text-amber-300 uppercase tracking-wider block">Perfil del Instructor</span>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre Completo</label>
+                  <input type="text" id="cfg-teacherName" placeholder="Manuel Gonzales" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none font-bold">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Cargo o Título</label>
+                  <input type="text" id="cfg-teacherRole" placeholder="Director & Maestro Titular" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+              </div>
+
+              <!-- Foto del Maestro con Vista Previa -->
+              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="block text-xs font-semibold text-slate-300">Fotografía del Maestro (URL o ruta)</label>
+                  <button type="button" onclick="setVal('cfg-teacherPhoto', './assets/profesor_manuel_gonzales.webp'); updateTeacherPhotoPreview();" class="text-[11px] text-amber-300 hover:underline cursor-pointer">
+                    ↺ Usar Foto Oficial HD
+                  </button>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-xl border-2 border-amber-400/40 overflow-hidden bg-slate-900 flex-shrink-0">
+                    <img id="admin-teacher-photo-preview" src="./assets/profesor_manuel_gonzales.webp" alt="Preview" class="w-full h-full object-cover">
+                  </div>
+                  <div class="flex-1">
+                    <input type="text" id="cfg-teacherPhoto" oninput="updateTeacherPhotoPreview()" placeholder="./assets/profesor_manuel_gonzales.webp o https://..." class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 font-mono">
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Biografía / Presentación</label>
+                <textarea id="cfg-teacherBio" rows="3" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none leading-relaxed"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Especialidades & Enfoque (1 por línea)</label>
+                  <textarea id="cfg-teacherPoints" rows="4" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs font-mono focus:border-amber-400 focus:outline-none"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Frase Distintiva / Cita Inspiradora</label>
+                  <textarea id="cfg-teacherQuote" rows="4" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs italic focus:border-amber-400 focus:outline-none"></textarea>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
         <!-- TAB: PRECIOS & PLANES -->
         <section id="tab-pricing" class="tab-content hidden space-y-6">
           <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
@@ -777,6 +897,66 @@
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        <!-- TAB: EXPERIENCIAS REALES (TESTIMONIOS) -->
+        <section id="tab-testimonials" class="tab-content hidden space-y-6">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                  <span>⭐</span> Experiencias Reales (Reseñas)
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">Gestiona las opiniones de los alumnos. Puedes agregar nombre, reseña, calificación y foto personal o iniciales.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="cfg-testimonialsSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="cfg-testimonialsSectionEnabled" class="sr-only peer" checked onchange="updateSectionToggleBadge('cfg-testimonialsSectionEnabled', this.checked)">
+                  <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Encabezados de Sección -->
+            <div class="p-4 bg-slate-900/40 rounded-xl border border-slate-800/80 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Insignia (Badge)</label>
+                  <input type="text" id="cfg-testimonialsBadge" placeholder="⭐ Experiencias Reales" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título de Sección</label>
+                  <input type="text" id="cfg-testimonialsTitle" placeholder="Lo que dicen nuestros alumnos" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo</label>
+                <input type="text" id="cfg-testimonialsSubtitle" placeholder="Personas que empezaron desde cero..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+              </div>
+            </div>
+
+            <!-- Lista de Reseñas Dinámicas -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Reseñas de Alumnos:</span>
+                <button type="button" onclick="addAdminTestimonial()" class="px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/40 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer">
+                  <span>➕</span> Agregar Reseña
+                </button>
+              </div>
+
+              <div id="admin-testimonials-container" class="space-y-4">
+                <!-- Renderizado por renderAdminTestimonialsStudio() -->
+              </div>
+
+              <div class="pt-2">
+                <button type="button" onclick="addAdminTestimonial()" class="w-full py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-850 text-slate-300 hover:text-amber-300 border border-dashed border-slate-700 hover:border-amber-400/50 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                  <span>➕</span> Agregar otra experiencia o reseña
+                </button>
+              </div>
+            </div>
+
           </div>
         </section>
 
@@ -882,6 +1062,13 @@
               <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
                 <span>🏢</span> Sede & Ubicación
               </h2>
+              <div class="flex items-center gap-2">
+                <span id="cfg-venueSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="cfg-venueSectionEnabled" class="sr-only peer" checked onchange="updateSectionToggleBadge('cfg-venueSectionEnabled', this.checked)">
+                  <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+                </label>
+              </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -944,7 +1131,26 @@
               </div>
             </div>
           </div>
-        </section>
+        
+          <!-- Preguntas Frecuentes Toggle -->
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                  <span>❓</span> Preguntas Frecuentes (FAQ)
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">Controla la visualización del acordeón de preguntas frecuentes en la página principal.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="cfg-faqSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="cfg-faqSectionEnabled" class="sr-only peer" checked onchange="updateSectionToggleBadge('cfg-faqSectionEnabled', this.checked)">
+                  <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+</section>
 
         <!-- ========================================== -->
         <!-- TAB: SEGURIDAD & RESPALDOS -->
@@ -1507,6 +1713,12 @@ function pureSha256(ascii) {
       if (tabId === "schedule" && typeof renderAdminScheduleStudio === "function") {
         renderAdminScheduleStudio();
       }
+      if (tabId === "testimonials" && typeof renderAdminTestimonialsStudio === "function") {
+        renderAdminTestimonialsStudio();
+      }
+      if (tabId === "teacher" && typeof updateTeacherPhotoPreview === "function") {
+        updateTeacherPhotoPreview();
+      }
     }
 
     // ============================================================
@@ -1909,6 +2121,12 @@ function pureSha256(ascii) {
     function loadFormFieldsFromConfig() {
       const cfg = getSiteConfig();
 
+      // Hero Section & Stats Switch
+      const heroStatsCheck = document.getElementById("cfg-heroStatsEnabled");
+      if (heroStatsCheck) {
+        heroStatsCheck.checked = (cfg.heroStatsEnabled !== false);
+        updateSectionToggleBadge("cfg-heroStatsEnabled", heroStatsCheck.checked);
+      }
       // Hero
       setVal("cfg-heroBadge", cfg.heroBadge);
       setVal("cfg-heroTitleLine1", cfg.heroTitleLine1);
@@ -1940,10 +2158,20 @@ function pureSha256(ascii) {
       setVal("cfg-bannerBtnUrl", cfg.bannerBtnUrl || "#horarios");
       updateBannerLivePreview();
 
-      // Horarios Badge
+      // Horarios Switch & Badge
+      const scheduleSectionCheck = document.getElementById("cfg-scheduleSectionEnabled");
+      if (scheduleSectionCheck) {
+        scheduleSectionCheck.checked = (cfg.scheduleSectionEnabled !== false);
+        updateSectionToggleBadge("cfg-scheduleSectionEnabled", scheduleSectionCheck.checked);
+      }
       setVal("cfg-scheduleBadge", cfg.scheduleBadge || "");
 
       // Ritmos y Niveles
+      const ritmosSectionCheck = document.getElementById("cfg-ritmosSectionEnabled");
+      if (ritmosSectionCheck) {
+        ritmosSectionCheck.checked = (cfg.ritmosSectionEnabled !== false);
+        updateSectionToggleBadge("cfg-ritmosSectionEnabled", ritmosSectionCheck.checked);
+      }
       setVal("cfg-ritmosBadge", cfg.ritmosBadge || "💃 Metodología y Pasión");
       setVal("cfg-ritmosTitle", cfg.ritmosTitle || "Nuestros Ritmos y Niveles de Baile");
       setVal("cfg-ritmosSubtitle", cfg.ritmosSubtitle || "Cada clase está planeada pedagógicamente para que sientas progreso tangible desde tu primera semana.");
@@ -1955,6 +2183,61 @@ function pureSha256(ascii) {
         setVal(`cfg-ritmo${i}Desc`, cfg[`ritmo${i}Desc`] || "");
         setVal(`cfg-ritmo${i}Points`, cfg[`ritmo${i}Points`] || "");
       }
+
+      // Maestro Titular
+      const teacherSectionCheck = document.getElementById("cfg-teacherSectionEnabled");
+      if (teacherSectionCheck) {
+        teacherSectionCheck.checked = (cfg.teacherSectionEnabled !== false);
+        updateSectionToggleBadge("cfg-teacherSectionEnabled", teacherSectionCheck.checked);
+      }
+      setVal("cfg-teacherSectionBadge", cfg.teacherSectionBadge || "👨‍🏫 Dirección Artística y Pedagógica");
+      setVal("cfg-teacherSectionTitle", cfg.teacherSectionTitle || "Aprende con los Grandes: Nuestro Maestro Titular");
+      setVal("cfg-teacherSectionSubtitle", cfg.teacherSectionSubtitle || "Técnica internacional, calidez y pasión para guiarte desde tu primer paso hasta la pista de baile.");
+      setVal("cfg-teacherName", cfg.teacherName || "Manuel Gonzales");
+      setVal("cfg-teacherRole", cfg.teacherRole || "Director & Maestro Titular");
+      setVal("cfg-teacherPhoto", cfg.teacherPhoto || "assets/profesor_manuel_gonzales.webp");
+      setVal("cfg-teacherBio", cfg.teacherBio || "Bailarín profesional, coreógrafo y pedagogo con más de 12 años dedicados a la enseñanza del baile social y de competencia. Su método combina precisión técnica, musicalidad y un ambiente seguro donde cada alumno avanza con total confianza.");
+      setVal("cfg-teacherPoints", cfg.teacherPoints || "12+ Años de Experiencia formando bailarines|Especialista en Salsa Cubana, Casino y Bachata Sensual|Metodología paciente y progresiva desde cero|Coaching escénico y de pista social");
+      setVal("cfg-teacherQuote", cfg.teacherQuote || "«El baile no se trata de no equivocarse, sino de disfrutar cada compás y conectar con tu propia energía.»");
+      if (typeof updateTeacherPhotoPreview === "function") updateTeacherPhotoPreview();
+
+      // Experiencias Reales (Testimonios)
+      const testimonialsSectionCheck = document.getElementById("cfg-testimonialsSectionEnabled");
+      if (testimonialsSectionCheck) {
+        testimonialsSectionCheck.checked = (cfg.testimonialsSectionEnabled !== false);
+        updateSectionToggleBadge("cfg-testimonialsSectionEnabled", testimonialsSectionCheck.checked);
+      }
+      setVal("cfg-testimonialsBadge", cfg.testimonialsBadge || "⭐ Experiencias Reales");
+      setVal("cfg-testimonialsTitle", cfg.testimonialsTitle || "Lo Que Dicen Nuestros Alumnos");
+      setVal("cfg-testimonialsSubtitle", cfg.testimonialsSubtitle || "Personas reales que llegaron sin saber un solo paso y hoy disfrutan cada fiesta y reunión social.");
+      if (Array.isArray(cfg.testimonials) && cfg.testimonials.length > 0) {
+        adminTestimonialsList = JSON.parse(JSON.stringify(cfg.testimonials));
+      } else {
+        adminTestimonialsList = [
+          {
+            name: "Sofía Ramírez",
+            role: "Alumna de Bachata (6 meses)",
+            text: "Llegué con dos pies izquierdos y mucha pena. En mi primer mes ya estaba bailando en las prácticas sociales sin miedo. Los maestros tienen una paciencia de oro.",
+            stars: 5,
+            photo: ""
+          },
+          {
+            name: "Carlos Mendoza",
+            role: "Alumno de Salsa Cubana (1 año)",
+            text: "El ambiente es inmejorable. No es sólo aprender pasos, es desestresarse después del trabajo y hacer amigos increíbles. 100% recomendado.",
+            stars: 5,
+            photo: ""
+          },
+          {
+            name: "Mariana & David",
+            role: "Pareja en Salsa en Línea",
+            text: "Buscábamos una actividad para hacer juntos en pareja y Ritmo Salsero superó nuestras expectativas. Clases dinámicas, claras y muy divertidas.",
+            stars: 5,
+            photo: ""
+          }
+        ];
+      }
+      if (typeof renderAdminTestimonialsStudio === "function") renderAdminTestimonialsStudio();
 
       // Precios
       const pricingCheck = document.getElementById("cfg-pricingSectionEnabled");
@@ -2011,6 +2294,16 @@ function pureSha256(ascii) {
       setVal("cfg-brandTagline", cfg.brandTagline);
       setVal("cfg-addressFull", cfg.addressFull !== undefined ? cfg.addressFull : "");
       setVal("cfg-mapsUrl", cfg.mapsUrl !== undefined ? cfg.mapsUrl : "");
+      const venueSectionCheck = document.getElementById("cfg-venueSectionEnabled");
+      if (venueSectionCheck) {
+        venueSectionCheck.checked = (cfg.venueSectionEnabled !== false);
+        updateSectionToggleBadge("cfg-venueSectionEnabled", venueSectionCheck.checked);
+      }
+      const faqSectionCheck = document.getElementById("cfg-faqSectionEnabled");
+      if (faqSectionCheck) {
+        faqSectionCheck.checked = (cfg.faqSectionEnabled !== false);
+        updateSectionToggleBadge("cfg-faqSectionEnabled", faqSectionCheck.checked);
+      }
       setVal("cfg-venueName", cfg.venueName || "Casa de Cultura Neteotiloyan");
       setVal("cfg-venueQuote", cfg.venueQuote || "Son los mejores");
       setVal("cfg-copyrightYear", cfg.copyrightYear || "2026");
@@ -2126,6 +2419,34 @@ function pureSha256(ascii) {
 
         // Logotipo Oficial
         activeLogoKey: selectedLogoKey,
+
+        // Interruptores de Sección
+        heroStatsEnabled: document.getElementById("cfg-heroStatsEnabled") ? document.getElementById("cfg-heroStatsEnabled").checked : true,
+        scheduleSectionEnabled: document.getElementById("cfg-scheduleSectionEnabled") ? document.getElementById("cfg-scheduleSectionEnabled").checked : true,
+        ritmosSectionEnabled: document.getElementById("cfg-ritmosSectionEnabled") ? document.getElementById("cfg-ritmosSectionEnabled").checked : true,
+
+        // Maestro Manuel Gonzales
+        teacherSectionEnabled: document.getElementById("cfg-teacherSectionEnabled") ? document.getElementById("cfg-teacherSectionEnabled").checked : true,
+        teacherSectionBadge: getVal("cfg-teacherSectionBadge", "👨‍🏫 Nuestro Maestro"),
+        teacherSectionTitle: getVal("cfg-teacherSectionTitle", "Aprende con Manuel Gonzales"),
+        teacherSectionSubtitle: getVal("cfg-teacherSectionSubtitle", "Paciencia garantizada, técnica clara y la mejor vibra para que disfrutes cada ritmo desde tu primera clase."),
+        teacherName: getVal("cfg-teacherName", "Manuel Gonzales"),
+        teacherRole: getVal("cfg-teacherRole", "Director & Maestro Titular"),
+        teacherPhoto: getVal("cfg-teacherPhoto", "./assets/profesor_manuel_gonzales.webp"),
+        teacherBio: getVal("cfg-teacherBio", ""),
+        teacherPoints: getVal("cfg-teacherPoints", ""),
+        teacherQuote: getVal("cfg-teacherQuote", ""),
+
+        // Experiencias Reales (Testimonios)
+        testimonialsSectionEnabled: document.getElementById("cfg-testimonialsSectionEnabled") ? document.getElementById("cfg-testimonialsSectionEnabled").checked : true,
+        testimonialsBadge: getVal("cfg-testimonialsBadge", "⭐ Experiencias Reales"),
+        testimonialsTitle: getVal("cfg-testimonialsTitle", "Lo que dicen nuestros alumnos"),
+        testimonialsSubtitle: getVal("cfg-testimonialsSubtitle", "Personas que empezaron desde cero en Teotihuacán y hoy disfrutan cada paso en la pista."),
+        testimonials: (adminTestimonialsList && adminTestimonialsList.length > 0) ? adminTestimonialsList : (current.testimonials || []),
+
+        // Sede y FAQ
+        venueSectionEnabled: document.getElementById("cfg-venueSectionEnabled") ? document.getElementById("cfg-venueSectionEnabled").checked : true,
+        faqSectionEnabled: document.getElementById("cfg-faqSectionEnabled") ? document.getElementById("cfg-faqSectionEnabled").checked : true,
 
         // Precios
         pricingSectionEnabled: document.getElementById("cfg-pricingSectionEnabled") ? document.getElementById("cfg-pricingSectionEnabled").checked : true,
@@ -2839,6 +3160,155 @@ function pureSha256(ascii) {
       document.getElementById("cfg-bannerTextWithSample")?.addEventListener("input", updateBannerLivePreview);
       document.getElementById("cfg-bannerTextWithoutSample")?.addEventListener("input", updateBannerLivePreview);
     });
+
+    // ============================================================
+    // GESTIÓN DE TESTIMONIOS Y FOTOS EN EL PANEL
+    // ============================================================
+    let adminTestimonialsList = [];
+
+    function updateSectionToggleBadge(inputId, isChecked) {
+      const badge = document.getElementById(inputId + "-badge");
+      if (!badge) return;
+      if (isChecked) {
+        badge.textContent = "Visible";
+        badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+      } else {
+        badge.textContent = "Oculta";
+        badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30";
+      }
+    }
+
+    function updateTeacherPhotoPreview() {
+      const input = document.getElementById("cfg-teacherPhoto");
+      const preview = document.getElementById("admin-teacher-photo-preview");
+      if (input && preview) {
+        const val = input.value.trim() || "./assets/profesor_manuel_gonzales.webp";
+        preview.src = val;
+      }
+    }
+
+    function renderAdminTestimonialsStudio() {
+      const container = document.getElementById("admin-testimonials-container");
+      if (!container) return;
+
+      if (!adminTestimonialsList || adminTestimonialsList.length === 0) {
+        const cfg = getSiteConfig();
+        adminTestimonialsList = Array.isArray(cfg.testimonials) && cfg.testimonials.length > 0 
+          ? JSON.parse(JSON.stringify(cfg.testimonials))
+          : [
+              {
+                name: "Sofía M.",
+                role: "Alumna de Salsa Cubana • Principiante",
+                text: "Llegué con cero experiencia y mucha pena porque creía que tenía dos pies izquierdos. En 3 semanas ya estaba bailando rueda de casino con soltura. El ambiente es súper amigable y no necesitas llevar pareja.",
+                stars: 5,
+                photo: ""
+              },
+              {
+                name: "Carlos R.",
+                role: "Alumno de Cumbia & Salsa • 6 meses activo",
+                text: "Los profesores tienen una paciencia increíble para explicar los tiempos musicales y las vueltas. Te corrigen con respeto y calidez. Las clases son mi mejor terapia de desestrés después del trabajo.",
+                stars: 5,
+                photo: ""
+              },
+              {
+                name: "Valeria & Miguel",
+                role: "Pareja de Baile • Nivel Intermedio",
+                text: "Venimos en pareja para aprender algo nuevo juntos y nos encantó la dinámica. Las clases son dinámicas, el salón en Casa de Cultura es amplio y la comunidad es muy unida. ¡100% recomendado!",
+                stars: 5,
+                photo: ""
+              }
+            ];
+      }
+
+      container.innerHTML = adminTestimonialsList.map((item, idx) => {
+        const nameVal = escapeHtml(item.name || "");
+        const roleVal = escapeHtml(item.role || "");
+        const textVal = escapeHtml(item.text || "");
+        const photoVal = escapeHtml(item.photo || "");
+        const starsVal = parseInt(item.stars, 10) || 5;
+
+        const initials = (item.name || "RS").split(" ").map(w => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
+
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3 relative group hover:border-amber-500/40 transition-all">
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-full overflow-hidden bg-slate-950 border border-amber-400/40 flex items-center justify-center flex-shrink-0">
+                  ${photoVal ? `<img src="${photoVal}" alt="Preview" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                  <div class="hidden w-full h-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold items-center justify-center text-xs">${initials}</div>` 
+                  : `<div class="w-full h-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold flex items-center justify-center text-xs">${initials}</div>`}
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-white">Reseña #${idx + 1} • ${nameVal || 'Sin nombre'}</h4>
+                  <div class="flex items-center gap-1 text-amber-400 text-xs">
+                    ${"★".repeat(starsVal)}
+                  </div>
+                </div>
+              </div>
+              <button type="button" onclick="removeAdminTestimonial(${idx})" class="text-slate-400 hover:text-rose-400 text-xs font-semibold px-2 py-1 rounded hover:bg-rose-950/40 transition-colors cursor-pointer" title="Eliminar reseña">
+                🗑️ Eliminar
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Nombre de la Persona</label>
+                <input type="text" value="${nameVal}" oninput="updateAdminTestimonialField(${idx}, 'name', this.value)" placeholder="Ej: Sofía M." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Rol / Experiencia / Nivel</label>
+                <input type="text" value="${roleVal}" oninput="updateAdminTestimonialField(${idx}, 'role', this.value)" placeholder="Ej: Alumna de Salsa • Principiante" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Calificación</label>
+                <select onchange="updateAdminTestimonialField(${idx}, 'stars', this.value); renderAdminTestimonialsStudio();" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 font-bold text-xs focus:border-amber-400 focus:outline-none">
+                  <option value="5" ${starsVal === 5 ? 'selected' : ''}>★★★★★ (5 Estrellas)</option>
+                  <option value="4" ${starsVal === 4 ? 'selected' : ''}>★★★★☆ (4 Estrellas)</option>
+                  <option value="3" ${starsVal === 3 ? 'selected' : ''}>★★★☆☆ (3 Estrellas)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-[11px] font-semibold text-slate-400">Fotografía de la Persona (URL o Enlace Web)</label>
+                <span class="text-[10px] text-slate-500">Deja vacío para generar avatar con iniciales automático</span>
+              </div>
+              <input type="text" value="${photoVal}" oninput="updateAdminTestimonialField(${idx}, 'photo', this.value)" placeholder="https://... o ruta de imagen" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-mono focus:border-amber-400 focus:outline-none">
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Comentario / Opinión de la Clase</label>
+              <textarea rows="2" oninput="updateAdminTestimonialField(${idx}, 'text', this.value)" placeholder="Escribe lo que el alumno compartió..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none leading-relaxed">${textVal}</textarea>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addAdminTestimonial() {
+      if (!adminTestimonialsList) adminTestimonialsList = [];
+      adminTestimonialsList.push({
+        name: "Nuevo Alumno",
+        role: "Alumno de Salsa • Principiante",
+        text: "Me encanta el ambiente y la paciencia para enseñar cada paso desde cero.",
+        stars: 5,
+        photo: ""
+      });
+      renderAdminTestimonialsStudio();
+    }
+
+    function removeAdminTestimonial(idx) {
+      if (!adminTestimonialsList) return;
+      adminTestimonialsList.splice(idx, 1);
+      renderAdminTestimonialsStudio();
+    }
+
+    function updateAdminTestimonialField(idx, field, val) {
+      if (!adminTestimonialsList || !adminTestimonialsList[idx]) return;
+      adminTestimonialsList[idx][field] = val;
+    }
+
   </script>
 </body>
 </html>

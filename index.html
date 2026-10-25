@@ -815,13 +815,14 @@
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav id="desktop-nav" class="hidden md:flex items-center gap-7">
+      <nav id="desktop-nav" class="hidden md:flex items-center gap-6">
         <a href="#inicio" class="nav-link text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Inicio</a>
-        <a href="#horarios" class="nav-link text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Horarios</a>
-        <a href="#ritmos" class="nav-link text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Ritmos y Niveles</a>
-        <a href="#videos" class="nav-link nav-link-videos text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Videos</a>
+        <a href="#horarios" class="nav-link nav-link-horarios text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Horarios</a>
+        <a href="#ritmos" class="nav-link nav-link-ritmos text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Ritmos</a>
+        <a href="#profesor" class="nav-link nav-link-profesor text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Maestro</a>
         <a href="#promociones" class="nav-link nav-link-planes text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Planes</a>
-        <a href="#ubicacion" class="nav-link text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Ubicación</a>
+        <a href="#testimonios" class="nav-link nav-link-testimonios text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Reseñas</a>
+        <a href="#ubicacion" class="nav-link nav-link-ubicacion text-sm font-medium text-slate-300 theme-hover-accent transition-colors">Sede</a>
       </nav>
 
       <!-- CTA Button & Install App Pill -->
@@ -999,7 +1000,7 @@
     </section>
 
     <!-- LIVE "CLASE DE HOY" DYNAMIC NOTIFICATION HUB -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-10">
+    <section id="hero-live-hub" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 mb-10">
       <div id="live-today-banner" class="p-4 sm:p-5 rounded-2xl border border-white/[0.1] bg-[#0A0F1F]/95 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         
         <!-- Info lado izquierdo con cuenta regresiva -->
@@ -1519,49 +1520,96 @@
       </div>
     </section>
  
-    <!-- SECTION: VIDEOS & REDES SOCIALES EN ACCION -->
-    <section id="videos" class="py-16 bg-[#070D1F] relative border-t border-b border-white/[0.06] scroll-mt-24 cv-auto">
+    <!-- SECTION: NUESTRO MAESTRO TITULAR (MANUEL GONZALES) -->
+    <section id="profesor" class="py-16 bg-[#070D1F] relative border-t border-b border-white/[0.06] scroll-mt-24 cv-auto">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header -->
         <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-badge text-xs font-semibold uppercase tracking-widest">
-            <span id="videos-badge-text">Pasión en la Pista</span>
+            <span id="teacher-section-badge">👨‍🏫 Dirección & Metodología</span>
           </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-extrabold text-white" id="videos-title-container">
-            Nuestras Clases en <span class="gold-gradient-text">Acción</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-extrabold text-white" id="teacher-section-title">
+            Aprende con <span class="gold-gradient-text">Manuel Gonzales</span>
           </h2>
-          <p id="videos-subtitle-text" class="text-slate-300 text-sm sm:text-base">
-            El ambiente, energía y progreso de nuestros alumnos en Casa de Cultura.
+          <p id="teacher-section-subtitle" class="text-slate-300 text-sm sm:text-base">
+            Paciencia garantizada, técnica clara y la mejor vibra para que disfrutes cada ritmo desde tu primera clase.
           </p>
         </div>
 
-        <!-- Video Cards Grid -->
-        <div id="videos-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
-          <!-- Inyectado dinámicamente por JavaScript -->
-        </div>
+        <!-- Instructor Showcase Card -->
+        <div class="max-w-5xl mx-auto bg-gradient-to-b from-[#0A0F1F] to-[#070B16] rounded-3xl border border-amber-500/30 p-6 sm:p-10 shadow-2xl relative overflow-hidden group hover:border-amber-400/50 transition-all duration-300">
+          <!-- Ambient Glow Corner -->
+          <div class="absolute -top-24 -right-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <!-- Social Channels Footer CTA Banner -->
-        <div class="mt-12 p-6 rounded-2xl bg-[#0A0F1F]/90 border border-white/[0.08] max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left shadow-lg">
-          <div class="flex items-center gap-4">
-            <div class="w-10 h-10 rounded-xl theme-icon-box flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            
+            <!-- Left: Portrait Photo Frame (5 cols) -->
+            <div class="lg:col-span-5 flex flex-col items-center">
+              <div class="relative w-full max-w-xs sm:max-w-sm aspect-square rounded-2xl overflow-hidden border-2 border-amber-400/40 shadow-2xl shadow-amber-500/10 bg-slate-950">
+                <img id="teacher-card-photo" src="./assets/profesor_manuel_gonzales.webp" alt="Manuel Gonzales - Instructor de Ritmo Salsero" 
+                     class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                     onerror="this.src='./assets/profesor_manuel_gonzales.png'">
+                <!-- Badge floating on photo -->
+                <div class="absolute bottom-3 left-3 right-3 py-1.5 px-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-amber-400/30 text-center">
+                  <span class="text-xs font-bold text-amber-300 tracking-wide flex items-center justify-center gap-1.5">
+                    <span>★</span> 8+ Años Formando Bailarines
+                  </span>
+                </div>
+              </div>
             </div>
-            <div>
-              <h4 class="font-serif-title font-bold text-white text-base">¿Quieres ver más videos diarios?</h4>
-              <p class="text-xs text-slate-300 mt-0.5">Publicamos historias, pasos de baile, coreografías y ensayos en nuestras redes sociales oficiales.</p>
+
+            <!-- Right: Content & Highlights (7 cols) -->
+            <div class="lg:col-span-7 space-y-5 text-left">
+              <div>
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-widest block mb-1" id="teacher-card-role">Director & Maestro Titular</span>
+                <h3 class="text-2xl sm:text-3xl font-serif-title font-black text-white" id="teacher-card-name">Manuel Gonzales</h3>
+              </div>
+
+              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed" id="teacher-card-bio">
+                Bailarín e instructor con más de 8 años de trayectoria formando bailarines sociales en el Valle de Teotihuacán. Su método pedagógico se distingue por su paciencia y calidez, logrando que cualquier persona aprenda sin pena, paso a paso y con total confianza.
+              </p>
+
+              <!-- Points List -->
+              <div class="space-y-2 pt-1">
+                <span class="text-xs font-bold text-amber-300 uppercase tracking-wider block">Especialidades & Enfoque:</span>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="teacher-card-points">
+                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
+                    <span class="text-amber-400 font-bold mt-0.5">✔</span>
+                    <span>Especialista en alumnos desde cero</span>
+                  </li>
+                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
+                    <span class="text-amber-400 font-bold mt-0.5">✔</span>
+                    <span>Salsa Cubana y Rueda de Casino</span>
+                  </li>
+                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
+                    <span class="text-amber-400 font-bold mt-0.5">✔</span>
+                    <span>Salsa en Línea (Técnica y postura)</span>
+                  </li>
+                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
+                    <span class="text-amber-400 font-bold mt-0.5">✔</span>
+                    <span>Cumbia tradicional y cadencia social</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Quote Box -->
+              <div class="p-3.5 rounded-xl bg-amber-500/10 border-l-4 border-amber-400 text-amber-200 text-xs italic">
+                <p id="teacher-card-quote">"El baile es para todos; solo necesitas dar el primer paso y dejar que la música te guíe."</p>
+              </div>
+
+              <!-- CTA Button -->
+              <div class="pt-2 flex flex-wrap items-center gap-3">
+                <a href="https://wa.me/525512345678" class="dynamic-wa-link btn-gold text-xs sm:text-sm px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all">
+                  <span>💬</span> Contactar a Manuel por WhatsApp
+                </a>
+                <a href="#horarios" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400/40 text-slate-300 text-xs sm:text-sm font-semibold transition-all">
+                  Ver Clases de Manuel
+                </a>
+              </div>
+
             </div>
-          </div>
-          <div class="flex items-center gap-2 flex-wrap justify-center flex-shrink-0">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="dynamic-social-instagram inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-white text-xs font-medium shadow-sm transition-all">
-              <span>Instagram</span>
-            </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="dynamic-social-facebook inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-white text-xs font-medium shadow-sm transition-all">
-              <span>Facebook</span>
-            </a>
-            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="dynamic-social-tiktok inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-white text-xs font-medium shadow-sm transition-all">
-              <span>TikTok</span>
-            </a>
+
           </div>
         </div>
 
@@ -1707,79 +1755,18 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto space-y-3 mb-12">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-badge text-xs font-semibold uppercase tracking-widest">
-            <span>⭐ Experiencias Reales</span>
+            <span id="testimonials-badge-text">⭐ Experiencias Reales</span>
           </div>
-          <h2 class="text-3xl sm:text-4xl font-serif-title font-extrabold text-white">
+          <h2 class="text-3xl sm:text-4xl font-serif-title font-extrabold text-white" id="testimonials-title-text">
             Lo que dicen <span class="gold-gradient-text">nuestros alumnos</span>
           </h2>
-          <p class="text-slate-300 text-sm sm:text-base">
+          <p class="text-slate-300 text-sm sm:text-base" id="testimonials-subtitle-text">
             Personas que empezaron desde cero en Teotihuacán y hoy disfrutan cada paso en la pista.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          <!-- Testimonio 1 -->
-          <div class="bg-[#0A0F1F]/90 p-6 sm:p-7 rounded-2xl border border-white/[0.08] hover:border-amber-400/30 transition-all duration-300 flex flex-col justify-between shadow-lg group">
-            <div class="space-y-4">
-              <div class="flex items-center gap-1 text-amber-400 text-sm">
-                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-              </div>
-              <p class="text-slate-200 text-xs sm:text-sm leading-relaxed italic">
-                “Llegué con cero experiencia y mucha pena porque creía que tenía dos pies izquierdos. En 3 semanas ya estaba bailando rueda de casino con soltura. El ambiente es súper amigable y no necesitas llevar pareja.”
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold flex items-center justify-center text-sm shadow">
-                SM
-              </div>
-              <div>
-                <p class="text-white font-semibold text-xs sm:text-sm">Sofía M.</p>
-                <p class="text-slate-400 text-[11px]">Alumna de Salsa Cubana • Principiante</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testimonio 2 -->
-          <div class="bg-[#0E1528] p-6 sm:p-7 rounded-2xl border border-amber-400/40 hover:border-amber-400/80 transition-all duration-300 flex flex-col justify-between shadow-xl relative group">
-            <div class="space-y-4">
-              <div class="flex items-center gap-1 text-amber-400 text-sm">
-                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-              </div>
-              <p class="text-slate-100 text-xs sm:text-sm leading-relaxed italic">
-                “Los profesores tienen una paciencia increíble para explicar los tiempos musicales y las vueltas. Te corrigen con respeto y calidez. Las clases son mi mejor terapia de desestrés después del trabajo.”
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 to-amber-600 text-slate-950 font-bold flex items-center justify-center text-sm shadow">
-                CR
-              </div>
-              <div>
-                <p class="text-white font-semibold text-xs sm:text-sm">Carlos R.</p>
-                <p class="text-amber-300/80 text-[11px]">Alumno de Cumbia & Salsa • 6 meses activo</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Testimonio 3 -->
-          <div class="bg-[#0A0F1F]/90 p-6 sm:p-7 rounded-2xl border border-white/[0.08] hover:border-amber-400/30 transition-all duration-300 flex flex-col justify-between shadow-lg group">
-            <div class="space-y-4">
-              <div class="flex items-center gap-1 text-amber-400 text-sm">
-                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-              </div>
-              <p class="text-slate-200 text-xs sm:text-sm leading-relaxed italic">
-                “Venimos en pareja para aprender algo nuevo juntos y nos encantó la dinámica. Las clases son dinámicas, el salón en Casa de Cultura es amplio y la comunidad es muy unida. ¡100% recomendado!”
-              </p>
-            </div>
-            <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold flex items-center justify-center text-sm shadow">
-                VM
-              </div>
-              <div>
-                <p class="text-white font-semibold text-xs sm:text-sm">Valeria & Miguel</p>
-                <p class="text-slate-400 text-[11px]">Pareja de Baile • Nivel Intermedio</p>
-              </div>
-            </div>
-          </div>
+        <div id="testimonials-grid-container" class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <!-- Inyectado dinámicamente por site_config_loader.js con soporte de fotos e iniciales -->
         </div>
       </div>
     </section>
@@ -1908,7 +1895,7 @@
     </section>
 
     <!-- SECTION: PREGUNTAS FRECUENTES (FAQ) -->
-    <section class="py-16 cv-auto">
+    <section id="faq" class="py-16 cv-auto">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center space-y-3 mb-10">

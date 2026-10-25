@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1759080000000,
+  "_updatedAt": 1792947017035,
   "brandName": "RITMO SALSERO",
   "brandTagline": "Escuela de Salsa & Cumbia • San Martín de las Pirámides",
   "venueName": "Casa de Cultura Neteotiloyan",
@@ -104,37 +104,73 @@
   "video4Title": "Coreografía y Ritmo",
   "video4Desc": "Secuencias avanzadas para lucir en cualquier evento o fiesta.",
   "video4Url": "",
-
   "ritmosBadge": "💃 Metodología y Pasión",
   "ritmosTitle": "Nuestros Ritmos y Niveles de Baile",
   "ritmosSubtitle": "Cada clase está planeada pedagógicamente para que sientas progreso tangible desde tu primera semana.",
-
   "ritmo1Icon": "🌱",
   "ritmo1Tag": "Mar y Vie • 7 PM",
   "ritmo1Title": "Salsa Principiantes",
   "ritmo1Subtitle": "¡Aprende desde cero!",
   "ritmo1Desc": "Dominarás el tiempo musical (1-2-3, 5-6-7), postura, giros básicos y soltura corporal. Cero estrés y sin necesidad de llevar pareja.",
   "ritmo1Points": "Paso básico, lateral y cruzado\nEscucha rítmica y tiempo musical\nGiros sencillos individuales y en pareja",
-
   "ritmo2Icon": "⚡",
   "ritmo2Tag": "Lun y Jue • 7 PM",
   "ritmo2Title": "Salsa Intermedios",
   "ritmo2Subtitle": "Figuras y Dinamismo",
   "ritmo2Desc": "Aumenta tu repertorio de figuras en pista social, giros dobles, cross body lead, cambio de manos y conexión en pareja.",
   "ritmo2Points": "Enchufe, vacila y combinaciones fluidas\nTécnica de conducción y seguimiento\nShines y estilo de brazos",
-
   "ritmo3Icon": "🔥",
   "ritmo3Tag": "Mar y Jue • 8 PM",
   "ritmo3Title": "Salsa Avanzados",
   "ritmo3Subtitle": "Velocidad, Shines y Estilo",
   "ritmo3Desc": "Técnica de alto nivel para bailar con precisión a velocidades rápidas, giros múltiples limpios y expresión escénica.",
   "ritmo3Points": "Figuras complejas y sincronización fina\nGiros múltiples y equilibrio\nEstilo personal y presencia en pista",
-
   "ritmo4Icon": "🥁",
   "ritmo4Tag": "Lun y Vie • 8 PM",
   "ritmo4Title": "Cumbia Intermedio",
   "ritmo4Subtitle": "Sabor, Cadencia y Vueltas",
   "ritmo4Desc": "Aprende la cadencia latina, estilo sonidero y figuras tradicionales para disfrutar en cualquier fiesta o evento social.",
   "ritmo4Points": "Vueltas continuas y cambios de frente\nCadencia y movimiento de cadera\nFiguras de nudo y juego de brazos",
-  "_updatedAt": 1792735402981
+  "heroStatsEnabled": true,
+  "scheduleSectionEnabled": true,
+  "ritmosSectionEnabled": true,
+  "teacherSectionEnabled": true,
+  "teacherName": "Manuel Gonzales",
+  "teacherRole": "Director & Maestro Titular",
+  "teacherPhoto": "./assets/profesor_manuel_gonzales.webp",
+  "teacherSectionBadge": "👨‍🏫 Nuestro Maestro",
+  "teacherSectionTitle": "Aprende con Manuel Gonzales",
+  "teacherSectionSubtitle": "Paciencia garantizada, técnica clara y la mejor vibra para que disfrutes cada ritmo desde tu primera clase.",
+  "teacherBio": "Bailarín e instructor con más de 8 años de trayectoria formando bailarines sociales en el Valle de Teotihuacán. Su método pedagógico se distingue por su paciencia y calidez, logrando que cualquier persona aprenda sin pena, paso a paso y con total confianza.",
+  "teacherPoints": "Especialista en alumnos que inician desde cero\nSalsa Cubana y Rueda de Casino tradicional\nSalsa en Línea: Giros limpios, postura y fluidez\nCumbia tradicional, sonidera y cadencia social",
+  "teacherQuote": "El baile no es para unos cuantos; es para cualquiera que quiera llenar su vida de alegría, música y nuevos amigos.",
+  "testimonialsSectionEnabled": true,
+  "testimonialsBadge": "⭐ Experiencias Reales",
+  "testimonialsTitle": "Lo que dicen nuestros alumnos",
+  "testimonialsSubtitle": "Personas que empezaron desde cero en Teotihuacán y hoy disfrutan cada paso en la pista.",
+  "testimonials": [
+    {
+      "name": "Sofía M.",
+      "role": "Alumna de Salsa Cubana • Principiante",
+      "text": "Llegué con cero experiencia y mucha pena porque creía que tenía dos pies izquierdos. En 3 semanas ya estaba bailando rueda de casino con soltura. El ambiente es súper amigable y no necesitas llevar pareja.",
+      "stars": 5,
+      "photo": ""
+    },
+    {
+      "name": "Carlos R.",
+      "role": "Alumno de Cumbia & Salsa • 6 meses activo",
+      "text": "Los profesores tienen una paciencia increíble para explicar los tiempos musicales y las vueltas. Te corrigen con respeto y calidez. Las clases son mi mejor terapia de desestrés después del trabajo.",
+      "stars": 5,
+      "photo": ""
+    },
+    {
+      "name": "Valeria & Miguel",
+      "role": "Pareja de Baile • Nivel Intermedio",
+      "text": "Venimos en pareja para aprender algo nuevo juntos y nos encantó la dinámica. Las clases son dinámicas, el salón en Casa de Cultura es amplio y la comunidad es muy unida. ¡100% recomendado!",
+      "stars": 5,
+      "photo": ""
+    }
+  ],
+  "venueSectionEnabled": true,
+  "faqSectionEnabled": true
 }
