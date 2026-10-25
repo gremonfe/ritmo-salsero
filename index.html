@@ -475,6 +475,19 @@
     .hero-studio-glow {
       background: var(--theme-studio-glow) !important;
     }
+
+    /* Soporte de Usabilidad Móvil y Safe Area en iOS / Android */
+    .safe-area-bottom {
+      padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .snap-touch-x {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
   </style>
 
   <!-- Firebase SDK (v10 compat) para sincronización en tiempo real en la nube -->
@@ -485,7 +498,7 @@
   <script defer src="./assets/site_config_loader.js"></script>
 </head>
 
-<body class="stars-bg min-h-screen flex flex-col">
+<body class="stars-bg min-h-screen flex flex-col pb-16 md:pb-0">
 
   <!-- FONDO DINÁMICO DE ESTRELLAS TITILANTES -->
   <div id="stars-container" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
@@ -576,19 +589,40 @@
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-[#0A1024] border-b theme-border px-4 pt-2 pb-6 space-y-3">
-      <a href="#inicio" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 theme-hover-accent font-medium">Inicio</a>
-      <a href="#horarios" onclick="toggleMobileMenu()" class="block py-2 theme-accent-text font-semibold">Horarios Semanales</a>
-      <a href="#ritmos" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 theme-hover-accent font-medium">Ritmos y Niveles</a>
-      <a href="#videos" onclick="toggleMobileMenu()" class="nav-link-videos block py-2 text-slate-200 theme-hover-accent font-medium">Videos de Clases</a>
-      <a href="#promociones" onclick="toggleMobileMenu()" class="nav-link-planes block py-2 text-slate-200 theme-hover-accent font-medium">Planes y Precios</a>
-      <a href="#ubicacion" onclick="toggleMobileMenu()" class="block py-2 text-slate-200 theme-hover-accent font-medium">Ubicación (Casa de Cultura)</a>
-      <div class="pt-2 space-y-2.5">
-        <button id="pwa-install-btn-mobile" type="button" onclick="triggerPwaInstall(); toggleMobileMenu();" class="w-full py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.12] text-slate-200 font-semibold text-xs tracking-wider flex items-center justify-center gap-2 shadow-sm">
+    <div id="mobile-menu" class="hidden md:hidden bg-[#070B19]/95 backdrop-blur-xl border-b border-white/[0.08] px-4 pt-3 pb-6 space-y-1.5 shadow-2xl">
+      <a href="#inicio" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:text-white hover:bg-white/[0.06] font-medium text-sm transition-all min-h-[44px]">
+        <span class="text-lg">🌟</span>
+        <span>Inicio</span>
+      </a>
+      <a href="#horarios" onclick="toggleMobileMenu()" class="flex items-center justify-between px-3.5 py-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 font-bold text-sm transition-all min-h-[44px]">
+        <div class="flex items-center gap-3">
+          <span class="text-lg">📅</span>
+          <span>Horarios Semanales</span>
+        </div>
+        <span class="text-[10px] uppercase font-bold bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full">Hoy</span>
+      </a>
+      <a href="#ritmos" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:text-white hover:bg-white/[0.06] font-medium text-sm transition-all min-h-[44px]">
+        <span class="text-lg">💃</span>
+        <span>Ritmos y Niveles</span>
+      </a>
+      <a href="#videos" onclick="toggleMobileMenu()" class="nav-link-videos flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:text-white hover:bg-white/[0.06] font-medium text-sm transition-all min-h-[44px]">
+        <span class="text-lg">🎬</span>
+        <span>Videos de Clases</span>
+      </a>
+      <a href="#promociones" onclick="toggleMobileMenu()" class="nav-link-planes flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:text-white hover:bg-white/[0.06] font-medium text-sm transition-all min-h-[44px]">
+        <span class="text-lg">💳</span>
+        <span>Planes y Costos</span>
+      </a>
+      <a href="#ubicacion" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-slate-200 hover:text-white hover:bg-white/[0.06] font-medium text-sm transition-all min-h-[44px]">
+        <span class="text-lg">📍</span>
+        <span>Sede (Casa de Cultura)</span>
+      </a>
+      <div class="pt-3 space-y-2.5 border-t border-white/[0.08]">
+        <button id="pwa-install-btn-mobile" type="button" onclick="triggerPwaInstall(); toggleMobileMenu();" class="w-full min-h-[44px] py-3 rounded-xl bg-white/[0.04] border border-white/[0.12] text-slate-200 font-semibold text-xs tracking-wider flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all">
           <svg class="w-4 h-4 theme-accent-text" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
           <span>Instalar App en Celular</span>
         </button>
-        <button onclick="openBookingModal('General'); toggleMobileMenu()" class="btn-gold w-full justify-center text-xs uppercase tracking-wider py-3">
+        <button onclick="openBookingModal('General'); toggleMobileMenu()" class="btn-gold w-full min-h-[48px] justify-center text-xs uppercase tracking-wider py-3 shadow-md active:scale-95 transition-all">
           <span id="mobile-sample-class-btn-text">¡Apartar Clase Muestra!</span>
         </button>
       </div>
@@ -605,7 +639,7 @@
           
           <!-- Hero Graphic: Emblem Integrated with Studio Lighting (Primero en Móvil, Segundo en Desktop) -->
           <div class="order-1 lg:order-2 lg:col-span-5 flex flex-col items-center justify-center mb-2 lg:mb-0">
-            <div class="relative w-56 sm:w-72 md:w-84 lg:w-96 aspect-square flex items-center justify-center group">
+            <div class="relative w-44 sm:w-64 md:w-80 lg:w-96 aspect-square flex items-center justify-center group">
               <!-- Iluminación de Estudio Ambiental Detrás del Medallón -->
               <div id="hero-logo-halo" class="hero-studio-glow absolute -inset-4 sm:-inset-8 rounded-full blur-2xl opacity-40 pointer-events-none"></div>
               
@@ -653,14 +687,14 @@
             </div>
 
             <!-- CTA Action Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-              <a id="hero-secondary-cta-btn" href="#horarios" class="btn-gold w-full sm:w-auto justify-center text-sm py-3.5 px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+              <a id="hero-secondary-cta-btn" href="#horarios" class="btn-gold w-full sm:w-auto min-h-[48px] justify-center text-sm py-3 px-8 shadow-md active:scale-95 transition-all">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
                 <span>Ver Horarios Semanales</span>
               </a>
-              <a id="hero-cta-btn" href="https://wa.me/?text=Hola%20Ritmo%20Salsero,%20quiero%20informaci%C3%B3n%20sobre%20las%20clases%20de%20Salsa%20y%20Cumbia" target="_blank" class="dynamic-wa-link btn-outline-gold w-full sm:w-auto justify-center text-sm py-3.5 px-8">
+              <a id="hero-cta-btn" href="https://wa.me/?text=Hola%20Ritmo%20Salsero,%20quiero%20informaci%C3%B3n%20sobre%20las%20clases%20de%20Salsa%20y%20Cumbia" target="_blank" class="dynamic-wa-link btn-outline-gold w-full sm:w-auto min-h-[48px] justify-center text-sm py-3 px-8 shadow-sm active:scale-95 transition-all">
                 <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                 </svg>
@@ -759,18 +793,18 @@
         </div>
 
         <!-- Acciones rápidas lado derecho -->
-        <div class="flex flex-wrap items-center gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-white/[0.06] shrink-0">
-          <button type="button" onclick="shareTodayClassWhatsApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95" title="Invitar a un amigo o compartir horario de hoy por WhatsApp">
+        <div class="grid grid-cols-3 gap-2 w-full md:flex md:w-auto items-center pt-2 md:pt-0 border-t md:border-t-0 border-white/[0.06] shrink-0">
+          <button type="button" onclick="shareTodayClassWhatsApp()" class="min-h-[44px] justify-center px-2 sm:px-3 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95" title="Invitar a un amigo o compartir horario de hoy por WhatsApp">
             <span>💬</span>
-            <span class="hidden sm:inline">Invitar por</span> WhatsApp
+            <span class="truncate">WhatsApp</span>
           </button>
-          <button type="button" onclick="openAddToCalendarModal()" class="px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/[0.12] text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95" title="Añadir recordatorio a Google Calendar o Apple Calendar">
+          <button type="button" onclick="openAddToCalendarModal()" class="min-h-[44px] justify-center px-2 sm:px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-slate-200 hover:text-white border border-white/[0.12] text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95" title="Añadir recordatorio a Google Calendar o Apple Calendar">
             <span>📅</span>
-            <span>Calendario</span>
+            <span class="truncate">Calendario</span>
           </button>
-          <button type="button" onclick="triggerPwaInstall()" class="px-3 py-1.5 rounded-xl btn-gold text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95" title="Instalar app o guardar en pantalla de inicio">
+          <button type="button" onclick="triggerPwaInstall()" class="min-h-[44px] justify-center px-2 sm:px-3 py-2 rounded-xl btn-gold text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95" title="Instalar app o guardar en pantalla de inicio">
             <span>📲</span>
-            <span class="hidden sm:inline">Guardar en</span> Celular
+            <span class="truncate">App</span>
           </button>
         </div>
 
@@ -818,18 +852,23 @@
             </div>
 
             <!-- Quick Downloads & Action Buttons -->
-            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-              <button id="btn-download-dynamic-schedule" onclick="downloadDynamicScheduleImage()" class="flex-1 sm:flex-initial text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap" title="Descargar imagen oficial del horario">
-                <svg class="w-4 h-4 theme-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+              <button id="btn-download-dynamic-schedule" onclick="downloadDynamicScheduleImage()" class="min-h-[42px] text-[11px] sm:text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Descargar imagen oficial del horario">
+                <svg class="w-4 h-4 theme-accent-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                 </svg>
-                <span>Descargar (PNG)</span>
+                <span class="hidden sm:inline">Descargar (PNG)</span>
+                <span class="sm:hidden">PNG</span>
               </button>
-              <button onclick="openAddToCalendarModal()" class="text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap" title="Añadir recordatorio a Google Calendar o Apple Calendar">
-                <span>📅 Calendario</span>
+              <button onclick="openAddToCalendarModal()" class="min-h-[42px] text-[11px] sm:text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1 px-2 sm:px-3 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Añadir recordatorio a Google Calendar o Apple Calendar">
+                <span>📅</span>
+                <span class="hidden sm:inline">Calendario</span>
+                <span class="sm:hidden">Cal</span>
               </button>
-              <button onclick="triggerPwaInstall()" class="text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap" title="Guardar horario en pantalla de inicio de tu celular">
-                <span>📲 App Móvil</span>
+              <button onclick="triggerPwaInstall()" class="min-h-[42px] text-[11px] sm:text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1 px-2 sm:px-3 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Guardar horario en pantalla de inicio de tu celular">
+                <span>📲</span>
+                <span class="hidden sm:inline">App Móvil</span>
+                <span class="sm:hidden">App</span>
               </button>
             </div>
           </div>
@@ -1100,20 +1139,20 @@
         <!-- 2. VISTA POR DÍAS (OPTIMIZADA PARA MÓVILES) -->
         <div id="schedule-cards-view" class="hidden space-y-6">
           <!-- Day selector buttons -->
-          <div class="flex items-center gap-2 overflow-x-auto pb-2 justify-start sm:justify-center no-scrollbar">
-            <button onclick="selectDayCard('lunes')" class="day-tab-btn active px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all" data-day="lunes">
+          <div class="flex items-center gap-2 overflow-x-auto pb-2 justify-start sm:justify-center no-scrollbar snap-touch-x">
+            <button onclick="selectDayCard('lunes')" class="day-tab-btn active px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all snap-center min-h-[44px]" data-day="lunes">
               Lunes
             </button>
-            <button onclick="selectDayCard('martes')" class="day-tab-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="martes">
+            <button onclick="selectDayCard('martes')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all snap-center min-h-[44px]" data-day="martes">
               Martes
             </button>
-            <button onclick="selectDayCard('miercoles')" class="day-tab-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="miercoles">
+            <button onclick="selectDayCard('miercoles')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all snap-center min-h-[44px]" data-day="miercoles">
               Miércoles
             </button>
-            <button onclick="selectDayCard('jueves')" class="day-tab-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="jueves">
+            <button onclick="selectDayCard('jueves')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all snap-center min-h-[44px]" data-day="jueves">
               Jueves
             </button>
-            <button onclick="selectDayCard('viernes')" class="day-tab-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="viernes">
+            <button onclick="selectDayCard('viernes')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all snap-center min-h-[44px]" data-day="viernes">
               Viernes
             </button>
           </div>
@@ -1767,12 +1806,12 @@
       <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre Completo</label>
-          <input type="text" id="book-name" required placeholder="Ej. Carlos Mendoza" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-[var(--theme-accent)] focus:outline-none">
+          <input type="text" id="book-name" required placeholder="Ej. Carlos Mendoza" autocomplete="name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-[var(--theme-accent)] focus:outline-none min-h-[44px]">
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1">Teléfono WhatsApp</label>
-          <input type="tel" id="book-phone" required placeholder="Ej. 55 1234 5678" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-[var(--theme-accent)] focus:outline-none">
+          <input type="tel" id="book-phone" required placeholder="Ej. 55 1234 5678" inputmode="tel" autocomplete="tel" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-[var(--theme-accent)] focus:outline-none min-h-[44px]">
         </div>
 
         <div>
@@ -1933,11 +1972,15 @@
     function selectDayCard(dayKey) {
       document.querySelectorAll(".day-tab-btn").forEach(btn => {
         if (btn.getAttribute("data-day") === dayKey) {
-          btn.className = "day-tab-btn active px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all";
+          btn.className = "day-tab-btn active px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all snap-center min-h-[44px]";
         } else {
-          btn.className = "day-tab-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all";
+          btn.className = "day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all snap-center min-h-[44px]";
         }
       });
+      const activeBtn = document.querySelector(`.day-tab-btn[data-day="${dayKey}"]`);
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
       if (typeof renderMobileDayCards === 'function') {
         renderMobileDayCards(dayKey);
       }
@@ -2282,7 +2325,7 @@
   </script>
 
   <!-- ELEMENTO EMERGENTE DISCRETO PARA INSTALAR LA APP (UBICADO A LA IZQUIERDA PARA NO CHOCAR CON WHATSAPP) -->
-  <div id="pwa-floating-banner" class="fixed bottom-6 left-3 sm:left-6 max-w-[320px] w-auto z-40 p-2.5 sm:p-3 rounded-2xl bg-[#0A0F1F]/95 backdrop-blur-xl border border-white/[0.12] shadow-xl transition-all duration-300 transform translate-y-36 opacity-0 pointer-events-none flex items-center justify-between gap-2.5">
+  <div id="pwa-floating-banner" class="fixed bottom-20 left-3 sm:bottom-6 sm:left-6 max-w-[300px] w-auto z-40 p-2.5 sm:p-3 rounded-2xl bg-[#0A0F1F]/95 backdrop-blur-xl border border-white/[0.12] shadow-xl transition-all duration-300 transform translate-y-36 opacity-0 pointer-events-none flex items-center justify-between gap-2.5">
     <div class="flex items-center gap-2.5 min-w-0">
       <div class="w-10 h-10 rounded-xl bg-slate-900 border border-white/[0.1] flex items-center justify-center shrink-0 p-0.5 shadow-sm">
         <img src="./assets/pwa-app-icon-192.png" alt="App Icon" class="w-full h-full object-contain rounded-lg">
@@ -2475,14 +2518,14 @@
   </div>
 
   <!-- BOTÓN FLOTANTE "VOLVER ARRIBA" (MEJORA DE NAVEGACIÓN, SOBRE EL BOTÓN DE WHATSAPP) -->
-  <button id="back-to-top-btn" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-24 right-6 z-40 p-3 rounded-2xl bg-[#080E22]/90 backdrop-blur-xl border theme-border theme-accent-text shadow-2xl transition-all duration-300 opacity-0 pointer-events-none hover:scale-110 active:scale-95 hover:text-white hover:bg-slate-900 group" aria-label="Volver arriba" title="Volver al inicio">
+  <button id="back-to-top-btn" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-36 right-4 sm:bottom-24 sm:right-6 z-40 p-3 rounded-2xl bg-[#080E22]/90 backdrop-blur-xl border theme-border theme-accent-text shadow-2xl transition-all duration-300 opacity-0 pointer-events-none hover:scale-110 active:scale-95 hover:text-white hover:bg-slate-900 group" aria-label="Volver arriba" title="Volver al inicio">
     <svg class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path>
     </svg>
   </button>
 
   <!-- REDES SOCIALES FLOTANTES / BOTÓN DE WHATSAPP -->
-  <a href="https://wa.me/525512345678" target="_blank" id="floating-wa-btn" class="dynamic-wa-link fixed bottom-6 right-6 z-50 p-3.5 sm:p-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl transition-all hover:scale-110 active:scale-95 flex items-center justify-center group" aria-label="Contactar por WhatsApp">
+  <a href="https://wa.me/525512345678" target="_blank" id="floating-wa-btn" class="dynamic-wa-link fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-50 p-3.5 sm:p-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl transition-all hover:scale-110 active:scale-95 flex items-center justify-center group" aria-label="Contactar por WhatsApp">
     <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="currentColor" viewBox="0 0 24 24">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
@@ -2490,6 +2533,30 @@
       ¡Escríbenos por WhatsApp!
     </span>
   </a>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR NATIVA (MÓVIL) -->
+  <nav id="mobile-bottom-bar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#070B19]/92 backdrop-blur-xl border-t border-white/[0.08] px-2 py-1 flex items-center justify-around shadow-2xl safe-area-bottom">
+    <a href="#inicio" class="flex flex-col items-center justify-center py-1 px-2 min-w-[50px] min-h-[44px] text-slate-400 hover:text-white transition-colors">
+      <span class="text-base leading-none">🌟</span>
+      <span class="text-[10px] font-medium mt-1">Inicio</span>
+    </a>
+    <a href="#horarios" class="flex flex-col items-center justify-center py-1 px-2 min-w-[50px] min-h-[44px] text-amber-300 font-bold transition-colors">
+      <span class="text-base leading-none">📅</span>
+      <span class="text-[10px] font-bold mt-1">Horarios</span>
+    </a>
+    <a href="#ritmos" class="flex flex-col items-center justify-center py-1 px-2 min-w-[50px] min-h-[44px] text-slate-400 hover:text-white transition-colors">
+      <span class="text-base leading-none">💃</span>
+      <span class="text-[10px] font-medium mt-1">Ritmos</span>
+    </a>
+    <a href="#ubicacion" class="flex flex-col items-center justify-center py-1 px-2 min-w-[50px] min-h-[44px] text-slate-400 hover:text-white transition-colors">
+      <span class="text-base leading-none">📍</span>
+      <span class="text-[10px] font-medium mt-1">Sede</span>
+    </a>
+    <a href="https://wa.me/525512345678" target="_blank" class="dynamic-wa-link flex flex-col items-center justify-center py-1 px-2 min-w-[50px] min-h-[44px] text-emerald-400 font-bold transition-colors">
+      <span class="text-base leading-none">💬</span>
+      <span class="text-[10px] font-bold mt-1">WhatsApp</span>
+    </a>
+  </nav>
 
 </body>
 </html>

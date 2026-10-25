@@ -513,11 +513,13 @@ function renderMobileDayCards(dayKey) {
             ${(c.points || []).map(p => `<div class="text-xs text-slate-300 flex items-center gap-1.5"><span class="theme-accent-text">•</span> <span>${p}</span></div>`).join('')}
           </div>
         </div>
-        <div class="pt-5 mt-5 border-t border-slate-800 flex items-center justify-between">
-          <button onclick="openClassDetailModalDynamic(${dayIndex}, ${c.slotIndex})" class="text-xs font-bold theme-accent-text hover:text-white flex items-center gap-1.5">
-            <span>Más detalles →</span>
+        <div class="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
+          <span class="text-xs font-medium text-slate-400 flex items-center gap-1">
+            <span>📍</span> <span>Sede Oficial</span>
+          </span>
+          <button onclick="bookSpecificClassWhatsApp('${dayData.name}', '${slot.time}', '${c.title}', '${c.level}')" class="btn-gold px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
+            <span>💬 Apartar Lugar</span>
           </button>
-          <span class="text-xs text-slate-400">${dayData.name}</span>
         </div>
       </div>
     `;
@@ -527,6 +529,16 @@ function renderMobileDayCards(dayKey) {
     applyCurrentScheduleFilter();
   }
 }
+
+
+/**
+ * Reserva rápida por WhatsApp para una clase específica desde la tarjeta móvil
+ */
+function bookSpecificClassWhatsApp(dayName, time, title, level) {
+  const text = `¡Hola! 👋 Me interesa asistir y apartar mi lugar para la clase de *${title}* (${level}) del día *${dayName}* a las *${time}* en Casa de Cultura de San Martín de las Pirámides. ¿Me podrían dar los detalles para mi primera clase? 💃🕺`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+}
+window.bookSpecificClassWhatsApp = bookSpecificClassWhatsApp;
 
 /**
  * Actualiza el banner "Hoy en Ritmo Salsero" de manera exacta según el día de la semana
