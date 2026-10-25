@@ -480,45 +480,54 @@
     /* ANIMACIÓN: MONEDA GIRANDO SOBRE LA MESA (COIN SPIN & WOBBLE)   */
     /* ============================================================== */
     .coin-3d-wrapper {
-      perspective: 1200px;
+      -webkit-perspective: 1000px;
+      perspective: 1000px;
+      -webkit-perspective-origin: 50% 50%;
       perspective-origin: 50% 50%;
-      transform-style: preserve-3d;
+      overflow: visible !important;
     }
 
     .coin-element {
+      -webkit-transform-style: preserve-3d;
       transform-style: preserve-3d;
-      will-change: transform;
+      -webkit-backface-visibility: visible;
       backface-visibility: visible;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
-    /* Giro de Entrada Sutil (Giro suave de moneda sobre eje Y, sin impulso brusco) */
+    /* Giro de Entrada Sutil (Giro ágil y suave de moneda sobre eje Y, acelerado por GPU) */
     @keyframes subtleCoinSpinIntro {
       0% {
-        transform: rotateY(720deg);
-        opacity: 0.85;
+        -webkit-transform: translate3d(0, 0, 0) rotateY(360deg);
+        transform: translate3d(0, 0, 0) rotateY(360deg);
+        opacity: 0.9;
       }
       100% {
-        transform: rotateY(0deg);
+        -webkit-transform: translate3d(0, 0, 0) rotateY(0deg);
+        transform: translate3d(0, 0, 0) rotateY(0deg);
         opacity: 1;
       }
     }
 
-    /* Giro al Clic / Tap Sutil (Un giro limpio de 360 grados con desaceleración natural) */
+    /* Giro al Clic / Tap Sutil (Un giro ágil y limpio de 360 grados a 60fps sin cortes) */
     @keyframes subtleCoinSpinClick {
       0% {
-        transform: rotateY(0deg);
+        -webkit-transform: translate3d(0, 0, 0) rotateY(0deg);
+        transform: translate3d(0, 0, 0) rotateY(0deg);
       }
       100% {
-        transform: rotateY(360deg);
+        -webkit-transform: translate3d(0, 0, 0) rotateY(360deg);
+        transform: translate3d(0, 0, 0) rotateY(360deg);
       }
     }
 
     .hero-logo-intro {
-      animation: subtleCoinSpinIntro 1.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation: subtleCoinSpinIntro 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .hero-logo-spinning {
-      animation: subtleCoinSpinClick 1.0s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      animation: subtleCoinSpinClick 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     /* ============================================================== */
@@ -909,8 +918,8 @@
               <div id="hero-logo-halo" class="hero-studio-glow hero-salsa-beat absolute -inset-4 sm:-inset-8 rounded-full blur-2xl opacity-50 pointer-events-none transition-all duration-700"></div>
               
               <!-- Imagen del Logotipo Oficial con Levitación Suave y Efecto Moneda 3D (Lanzamiento diferido) -->
-              <div id="hero-logo-float-wrapper" class="relative w-full h-full flex items-center justify-center p-2 z-10 coin-3d-wrapper">
-                <img id="hero-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Oficial Ritmo Salsero" class="coin-element w-full h-full object-contain scale-105 sm:scale-115 filter drop-shadow-[0_14px_30px_rgba(0,0,0,0.7)] select-none">
+              <div id="hero-logo-float-wrapper" class="relative w-full h-full flex items-center justify-center p-1 sm:p-2 z-10 overflow-visible filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]">
+                <img id="hero-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Oficial Ritmo Salsero" class="coin-element w-full h-full object-contain select-none">
               </div>
 
               <!-- Contenedor de Micro-Chispas Doradas al Clic / Tap -->
@@ -2162,12 +2171,12 @@
       // Lanzar el giro sutil de moneda como intro
       img.classList.add("hero-logo-intro");
 
-      // Una vez terminado el giro de entrada (1.4s), activar la levitación suave
+      // Una vez terminado el giro ágil de entrada (0.85s), activar la levitación suave
       setTimeout(() => {
         if (floatWrapper && !floatWrapper.classList.contains("hero-logo-float")) {
           floatWrapper.classList.add("hero-logo-float");
         }
-      }, 1400);
+      }, 850);
     }
 
     // Esperar 1.5s o hasta que toda la página (imágenes y recursos) termine de cargar
