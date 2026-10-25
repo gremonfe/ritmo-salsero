@@ -1821,17 +1821,17 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   ctx.fillStyle = "#CBD5E1";
   ctx.fillText("Av. 16 de Septiembre s/n, San Martín de las Pirámides", rightBadgeX + 22, 123);
 
-  // Badge 2: Filosofía
+  // Badge 2: Filosofía & WhatsApp
   drawCanvasRoundRect(ctx, rightBadgeX, 148, rightBadgeW, 64, 14);
   ctx.fill();
   ctx.stroke();
 
   ctx.font = "bold 18px sans-serif";
-  ctx.fillStyle = "#FDE68A";
-  ctx.fillText("✨ CLASES DESDE CERO • AMBIENTE FAMILIAR", rightBadgeX + 22, 177);
+  ctx.fillStyle = "#25D366";
+  ctx.fillText("💬 CONTACTO & REGISTRO DIRECTO POR WHATSAPP", rightBadgeX + 22, 177);
   ctx.font = "15px sans-serif";
   ctx.fillStyle = "#CBD5E1";
-  ctx.fillText("Sin pareja obligatoria • Atención personalizada en cada nivel", rightBadgeX + 22, 199);
+  ctx.fillText("¡Clases desde cero! Sin pareja obligatoria • Ambiente familiar", rightBadgeX + 22, 199);
   ctx.restore();
 
   // 4. PARRILLA / TABLA DE HORARIOS
@@ -1982,23 +1982,28 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   ctx.fill();
   ctx.stroke();
 
-  const phone = (window.SITE_CONFIG && window.SITE_CONFIG.contact && window.SITE_CONFIG.contact.whatsapp)
-    ? window.SITE_CONFIG.contact.whatsapp
-    : "55 1234 5678";
+  const phone = (window.siteConfig && (window.siteConfig.whatsappDisplay || window.siteConfig.whatsappNumber))
+    || (window.SITE_CONFIG && window.SITE_CONFIG.contact && window.SITE_CONFIG.contact.whatsapp)
+    || "55 1234 5678";
 
-  ctx.font = "bold 20px sans-serif";
-  ctx.fillStyle = "#22C55E";
-  ctx.textAlign = "left";
-  ctx.fillText("📲 INFORMES & RESERVACIONES WHATSAPP:", startX + 30, footerY + 43);
-
+  // WhatsApp Pill destacado en verde oficial
+  ctx.fillStyle = "#25D366";
   ctx.font = "bold 22px sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("💬 WHATSAPP OFICIAL:", startX + 30, footerY + 43);
+
+  ctx.font = "bold 24px sans-serif";
   ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(phone, startX + 490, footerY + 43);
+  ctx.fillText(phone, startX + 295, footerY + 43);
+
+  ctx.font = "bold 16px sans-serif";
+  ctx.fillStyle = "#FDE68A";
+  ctx.fillText("• ¡Pide tu Clase Muestra!", startX + 495, footerY + 43);
 
   ctx.textAlign = "right";
   ctx.font = "bold 18px sans-serif";
-  ctx.fillStyle = "#FDE68A";
-  ctx.fillText("📍 Casa de Cultura Neteotiloyan • San Martín de las Pirámides • ritmosalsero.com", startX + totalTableW - 30, footerY + 43);
+  ctx.fillStyle = "#E2E8F0";
+  ctx.fillText("📍 Casa de Cultura • San Martín de las Pirámides • ritmo-salsero.web.app", startX + totalTableW - 30, footerY + 43);
   ctx.restore();
 }
 
@@ -2246,18 +2251,18 @@ function triggerDownloadLink(url, filename) {
  * Función principal que genera y descarga la imagen web del horario en formato PNG de ultra alta resolución
  */
 function downloadDynamicScheduleImage() {
-  showToastNotification("🎨 Generando horario oficial en ultra alta resolución (2400×1550 px)...");
-
+  openShareScheduleModal();
+}
+/**
+ * Crea o retorna el lienzo en memoria del horario listo para exportación o compartir
+ */
+function getOrCreateScheduleCanvas() {
   const canvas = document.createElement("canvas");
   canvas.width = 2400;
   canvas.height = 1550;
   const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    alert("Tu navegador no soporta la generación gráfica en Canvas.");
-    return;
-  }
+  if (!ctx) return null;
 
-  // Detectar si tenemos un logo en DOM que se pueda usar sin contaminar el canvas
   let safeLogoImg = null;
   const domLogo = document.getElementById("nav-logo") || document.getElementById("hero-logo") || document.getElementById("footer-logo");
   if (domLogo && canUseImageWithoutTainting(domLogo)) {
@@ -2266,20 +2271,142 @@ function downloadDynamicScheduleImage() {
 
   try {
     renderScheduleCanvasContent(canvas, ctx, safeLogoImg);
-    triggerSafeDownload(canvas, "Horario_Oficial_Ritmo_Salsero.png");
-    showToastNotification("¡Horario oficial generado y descargado con éxito! 📥");
   } catch (err) {
-    console.warn("Reintentando con lienzo puro 100% vectorial:", err);
-    // Si hubo cualquier fallo de seguridad por origen, se crea un lienzo 100% fresco
     const freshCanvas = document.createElement("canvas");
     freshCanvas.width = 2400;
     freshCanvas.height = 1550;
     const freshCtx = freshCanvas.getContext("2d");
     renderScheduleCanvasContent(freshCanvas, freshCtx, null);
-    triggerSafeDownload(freshCanvas, "Horario_Oficial_Ritmo_Salsero.png");
-    showToastNotification("¡Horario oficial generado y descargado con éxito! 📥");
+    return freshCanvas;
+  }
+  return canvas;
+}
+window.getOrCreateScheduleCanvas = getOrCreateScheduleCanvas;
+
+/**
+ * Abre el modal para compartir el horario por WhatsApp o descargar PNG
+ */
+function openShareScheduleModal() {
+  const modal = document.getElementById("share-schedule-modal");
+  if (modal) {
+    modal.style.display = "flex";
+    modal.classList.remove("hidden");
+  }
+
+  // Generar vista previa miniatura en segundo plano
+  setTimeout(() => {
+    try {
+      const canvas = getOrCreateScheduleCanvas();
+      const previewImg = document.getElementById("share-modal-preview-img");
+      const previewContainer = document.getElementById("share-modal-preview-container");
+      if (previewImg && canvas) {
+        previewImg.src = canvas.toDataURL("image/png");
+        if (previewContainer) previewContainer.classList.remove("hidden");
+      }
+    } catch (e) {
+      console.warn("Vista previa no disponible:", e);
+    }
+  }, 50);
+}
+window.openShareScheduleModal = openShareScheduleModal;
+
+function closeShareScheduleModal() {
+  const modal = document.getElementById("share-schedule-modal");
+  if (modal) {
+    modal.style.display = "none";
+    modal.classList.add("hidden");
   }
 }
+window.closeShareScheduleModal = closeShareScheduleModal;
+
+/**
+ * Comparte la imagen PNG generada directamente a WhatsApp vía Web Share API o enlace web
+ */
+async function shareScheduleImageViaWhatsApp() {
+  const canvas = getOrCreateScheduleCanvas();
+  if (!canvas) return;
+
+  const shareText = "¡Hola! 👋 Te comparto el horario oficial de clases de Salsa y Cumbia en Casa de Cultura de San Martín de las Pirámides 💃🕺\n\n¡Puedes iniciar desde cero y no necesitas pareja!\nMás información en: https://ritmo-salsero.web.app";
+
+  // 1. Web Share API nativo con archivo de imagen (iOS / Android)
+  if (navigator.canShare && canvas.toBlob) {
+    canvas.toBlob(async (blob) => {
+      if (blob) {
+        const file = new File([blob], "Horario_Ritmo_Salsero.png", { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              title: "Horario Oficial Ritmo Salsero",
+              text: shareText,
+              files: [file]
+            });
+            showToastNotification("¡Horario compartido con éxito por WhatsApp! 📲");
+            closeShareScheduleModal();
+            return;
+          } catch (err) {
+            if (err.name !== "AbortError") {
+              console.warn("Fallo Web Share con archivo:", err);
+            }
+          }
+        }
+      }
+      // Fallback si no pudo enviar archivo directo: descargar imagen y abrir WhatsApp
+      downloadSchedulePngDirectly();
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+      closeShareScheduleModal();
+    }, "image/png");
+    return;
+  }
+
+  // 2. Fallback de escritorio: descarga PNG y abre chat de WhatsApp
+  downloadSchedulePngDirectly();
+  window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+  closeShareScheduleModal();
+}
+window.shareScheduleImageViaWhatsApp = shareScheduleImageViaWhatsApp;
+
+/**
+ * Descarga directamente la imagen PNG en alta resolución
+ */
+function downloadSchedulePngDirectly() {
+  const canvas = getOrCreateScheduleCanvas();
+  if (!canvas) return;
+  triggerSafeDownload(canvas, "Horario_Oficial_Ritmo_Salsero.png");
+  showToastNotification("¡Horario oficial generado y descargado con éxito! 📥");
+}
+window.downloadSchedulePngDirectly = downloadSchedulePngDirectly;
+
+/**
+ * Copia la imagen al portapapeles para pegar con Ctrl+V en WhatsApp Web
+ */
+async function copyScheduleImageToClipboard() {
+  const canvas = getOrCreateScheduleCanvas();
+  if (!canvas || !canvas.toBlob) {
+    downloadSchedulePngDirectly();
+    return;
+  }
+
+  canvas.toBlob(async (blob) => {
+    if (!blob) {
+      downloadSchedulePngDirectly();
+      return;
+    }
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        await navigator.clipboard.write([
+          new ClipboardItem({ "image/png": blob })
+        ]);
+        showToastNotification("¡Imagen copiada al portapapeles! 📋 Pégala directamente con Ctrl+V en WhatsApp Web");
+      } else {
+        downloadSchedulePngDirectly();
+      }
+    } catch (e) {
+      downloadSchedulePngDirectly();
+    }
+  }, "image/png");
+}
+window.copyScheduleImageToClipboard = copyScheduleImageToClipboard;
+
 
 // -------------------------------------------------------------
 // FILTRADO DINÁMICO DE RITMOS Y NIVELES (PARRILLA Y MÓVIL)
