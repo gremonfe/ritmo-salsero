@@ -23,6 +23,7 @@
 
   var STORAGE_KEY_FIREBASE = "ritmo_firebase_config";
   var _db = null;
+  var _auth = null;
   var _initAttempted = false;
 
   function getStoredFirebaseConfig() {
@@ -80,8 +81,62 @@
     }
   }
 
+  function initAuth() {
+    if (_auth) return _auth;
+    if (typeof firebase === "undefined" || !firebase.auth) {
+      return null;
+    }
+
+    var cfg = getStoredFirebaseConfig();
+    if (!isConfigValid(cfg)) {
+      return null;
+    }
+
+    try {
+      var app;
+      if (!firebase.apps || firebase.apps.length === 0) {
+        app = firebase.initializeApp(cfg);
+      } else {
+        app = firebase.app();
+      }
+      _auth = firebase.auth(app);
+      return _auth;
+    } catch (err) {
+      console.error("[Ritmo Firebase] Error al inicializar Auth:", err);
+      return null;
+    }
+  }
+
   // Objeto global accesible en todo el sitio
   window.RitmoFirebase = {
+    getAuth: function () {
+      return initAuth();
+    },
+    signInWithEmail: async function (email, password) {
+      var auth = initAuth();
+      if (!auth) throw new Error("Firebase Auth no disponible en este dispositivo");
+      return await auth.signInWithEmailAndPassword(email.trim(), password);
+    },
+    createUserWithEmail: async function (email, password) {
+      var auth = initAuth();
+      if (!auth) throw new Error("Firebase Auth no disponible en este dispositivo");
+      return await auth.createUserWithEmailAndPassword(email.trim(), password);
+    },
+    signOutAuth: async function () {
+      var auth = initAuth();
+      if (auth) {
+        return await auth.signOut();
+      }
+    },
+    getCurrentUser: function () {
+      var auth = initAuth();
+      return auth ? auth.currentUser : null;
+    },
+    onAuthStateChanged: function (callback) {
+      var auth = initAuth();
+      if (!auth) return function () {};
+      return auth.onAuthStateChanged(callback);
+    },
     getConfig: function () {
       return getStoredFirebaseConfig();
     },

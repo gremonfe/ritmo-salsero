@@ -88,6 +88,7 @@
   <!-- Firebase SDK (v10 compat) para sincronización en tiempo real en la nube -->
   <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
   <script src="./assets/firebase_config.js"></script>
   <script src="./assets/schedule_manager.js?v=20261025_11"></script>
   <script src="./assets/site_config_loader.js?v=20261025_09"></script>
@@ -106,24 +107,65 @@
         </div>
         <h2 class="text-2xl font-serif-title font-extrabold text-white">Panel de Administración</h2>
         <p class="text-xs text-amber-300/80 font-medium">Ritmo Salsero • San Martín de las Pirámides</p>
-        <p class="text-xs text-slate-400">Ingresa la contraseña maestra para editar y publicar cambios en el sitio web.</p>
+        <p class="text-xs text-slate-400">Ingresa tus credenciales para administrar y publicar cambios en el sitio web.</p>
       </div>
 
-      <form id="login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
+      <!-- Selector de Método de Acceso -->
+      <div class="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 mb-5 text-xs font-semibold">
+        <button type="button" id="tab-login-pass" onclick="setLoginMethod('pass')" class="flex-1 py-2 rounded-lg text-amber-300 bg-amber-500/10 border border-amber-500/30 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>🔑</span> Contraseña Maestra
+        </button>
+        <button type="button" id="tab-login-auth" onclick="setLoginMethod('auth')" class="flex-1 py-2 rounded-lg text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>☁️</span> Correo (Firebase)
+        </button>
+      </div>
+
+      <!-- Formulario 1: Contraseña Maestra (actual: admin123) -->
+      <form id="login-form-pass" onsubmit="handleAdminLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-300 mb-1.5">Contraseña Maestra</label>
           <div class="relative">
-            <input type="password" id="admin-pass-input" required placeholder="Ingresa tu contraseña" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-base sm:text-sm focus:border-amber-400 focus:outline-none pr-10">
+            <input type="password" id="admin-pass-input" placeholder="admin123" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-base sm:text-sm focus:border-amber-400 focus:outline-none pr-10">
             <button type="button" onclick="togglePassVisibility('admin-pass-input')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-sm" aria-label="Mostrar contraseña">
               👁️
             </button>
           </div>
-          <p id="login-error-msg" class="text-rose-400 text-xs mt-1.5 hidden">⚠️ Contraseña incorrecta. Inténtalo de nuevo.</p>
+          <p id="login-error-msg" class="text-rose-400 text-xs mt-1.5 hidden">⚠️ Contraseña incorrecta. Por defecto es: <span class="font-mono text-amber-300 font-bold">admin123</span></p>
+          <p class="text-[11px] text-slate-400 mt-1.5">Contraseña inicial: <span class="font-mono text-amber-300 font-bold">admin123</span></p>
         </div>
 
         <button type="submit" class="btn-gold w-full justify-center py-3 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2">
           <span>🔓</span> Iniciar Sesión en Panel
         </button>
+      </form>
+
+      <!-- Formulario 2: Firebase Auth con Correo y Contraseña -->
+      <form id="login-form-auth" onsubmit="handleFirebaseAuthLogin(event)" class="space-y-4 hidden">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Correo Electrónico Administrador</label>
+          <input type="email" id="auth-email-input" placeholder="tu-correo@gmail.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Contraseña de Firebase</label>
+          <div class="relative">
+            <input type="password" id="auth-pass-input" placeholder="Contraseña segura" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none pr-10">
+            <button type="button" onclick="togglePassVisibility('auth-pass-input')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-sm" aria-label="Mostrar contraseña">
+              👁️
+            </button>
+          </div>
+          <p id="auth-error-msg" class="text-rose-400 text-xs mt-1.5 hidden"></p>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="submit" id="btn-firebase-signin" class="btn-gold flex-1 justify-center py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2">
+            <span>☁️</span> Iniciar Sesión
+          </button>
+          <button type="button" onclick="handleFirebaseAuthRegister()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs font-semibold transition-all" title="Crear esta cuenta en Google Cloud">
+            Registrar
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-400 text-center">¿Primera vez? Escribe tu correo y contraseña y pulsa <strong>Registrar</strong> para darla de alta en Firebase.</p>
       </form>
     </div>
   </div>
@@ -149,6 +191,10 @@
       </div>
 
       <div class="flex items-center gap-2.5">
+        <div id="admin-user-pill" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-300" title="Usuario activo en el panel">
+          <span id="admin-user-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="admin-user-email">Sesión Local</span>
+        </div>
         <button type="button" onclick="switchTab('cloud')" id="top-cloud-status-btn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold hover:border-amber-400/50 transition-all cursor-pointer" title="Configuración de sincronización en tiempo real">
           <span id="top-cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="top-cloud-status-text" class="text-slate-300">Nube: Verificando...</span>
@@ -1092,13 +1138,53 @@
               </h2>
             </div>
 
-            <!-- Cambio de Clave -->
+            <!-- Autenticación en la Nube (Firebase Auth) -->
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-amber-500/30 space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <h3 class="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+                    <span>☁️</span> Cuenta Administradora en la Nube (Firebase Auth)
+                  </h3>
+                  <p class="text-[11px] text-slate-400 mt-0.5">Permite publicar de forma autenticada y segura en Firestore desde cualquier navegador o teléfono.</p>
+                </div>
+                <div id="security-cloud-user-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-300 flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-slate-500"></span>
+                  <span>Verificando sesión...</span>
+                </div>
+              </div>
+
+              <div id="security-cloud-auth-form" class="space-y-3 pt-2">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Correo Administrador</label>
+                    <input type="email" id="cloud-reg-email" placeholder="admin@ritmosalsero.com" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Contraseña (Mínimo 6 caracteres)</label>
+                    <input type="password" id="cloud-reg-pass" placeholder="••••••••" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 pt-1">
+                  <button type="button" onclick="handleRegisterCloudAdminFromPanel()" class="btn-gold px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+                    <span>☁️</span> Registrar / Vincular en Firebase
+                  </button>
+                  <button type="button" id="btn-cloud-signout" onclick="handleSignOutCloudFromPanel()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950 text-slate-300 hover:text-rose-300 border border-slate-700 text-xs font-semibold hidden">
+                    Cerrar Sesión Firebase
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Cambio de Clave Maestra Local -->
             <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
-              <h3 class="text-xs font-bold text-white uppercase tracking-wider">Cambiar Contraseña</h3>
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold text-white uppercase tracking-wider">Contraseña Maestra Local</h3>
+                <span class="text-[10px] text-slate-400">Por defecto: <strong class="text-amber-300 font-mono">admin123</strong></span>
+              </div>
               <form onsubmit="handleChangePassword(event)" class="space-y-3 max-w-md">
                 <div>
                   <label class="block text-[11px] text-slate-400 mb-0.5">Contraseña Actual</label>
-                  <input type="password" id="pwd-current" required class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                  <input type="password" id="pwd-current" required placeholder="admin123" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
@@ -1371,6 +1457,26 @@
     const PASS_STORAGE_KEY = "ritmo_admin_pass_hash";
     const SESSION_KEY = "ritmo_admin_authenticated";
 
+    // Alternar método de login (Contraseña Maestra / Firebase Auth)
+    function setLoginMethod(method) {
+      const formPass = document.getElementById("login-form-pass");
+      const formAuth = document.getElementById("login-form-auth");
+      const tabPass = document.getElementById("tab-login-pass");
+      const tabAuth = document.getElementById("tab-login-auth");
+
+      if (method === 'auth') {
+        formPass.classList.add("hidden");
+        formAuth.classList.remove("hidden");
+        tabPass.className = "flex-1 py-2 rounded-lg text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer";
+        tabAuth.className = "flex-1 py-2 rounded-lg text-amber-300 bg-amber-500/10 border border-amber-500/30 transition-all flex items-center justify-center gap-1.5 cursor-pointer";
+      } else {
+        formPass.classList.remove("hidden");
+        formAuth.classList.add("hidden");
+        tabPass.className = "flex-1 py-2 rounded-lg text-amber-300 bg-amber-500/10 border border-amber-500/30 transition-all flex items-center justify-center gap-1.5 cursor-pointer";
+        tabAuth.className = "flex-1 py-2 rounded-lg text-slate-400 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer";
+      }
+    }
+
     // Comprobación de Sesión Activa
     function checkAuthStatus() {
       const isAuth = sessionStorage.getItem(SESSION_KEY) === "true";
@@ -1384,13 +1490,14 @@
         highlightActiveLogoButton();
         if (typeof updateCloudUIStatus === "function") updateCloudUIStatus();
         if (typeof syncCloudDataToAdminIfNewer === "function") syncCloudDataToAdminIfNewer();
+        updateCloudUserUI();
       } else {
         loginScreen.classList.remove("hidden");
         dashboard.classList.add("hidden");
       }
     }
 
-    // Login Handler con fallback seguro garantizado
+    // Login Handler con contraseña maestra local (admin123)
     function handleAdminLogin(e) {
       e.preventDefault();
       const input = document.getElementById("admin-pass-input");
@@ -1411,9 +1518,153 @@
       }
     }
 
+    // Login Handler con Firebase Authentication (Email / Password)
+    async function handleFirebaseAuthLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("auth-email-input").value.trim();
+      const pass = document.getElementById("auth-pass-input").value.trim();
+      const errEl = document.getElementById("auth-error-msg");
+      const btn = document.getElementById("btn-firebase-signin");
+
+      if (!email || !pass) {
+        if (errEl) {
+          errEl.textContent = "Por favor ingresa tu correo y contraseña.";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (!window.RitmoFirebase || typeof window.RitmoFirebase.signInWithEmail !== "function") {
+        if (errEl) {
+          errEl.textContent = "El módulo de Firebase Auth no está listo. Verifica tu conexión.";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = `<span>⏳</span> Conectando...`;
+        await window.RitmoFirebase.signInWithEmail(email, pass);
+        sessionStorage.setItem(SESSION_KEY, "true");
+        if (errEl) errEl.classList.add("hidden");
+        checkAuthStatus();
+        showAdminToast("¡Sesión iniciada con Firebase Auth!", "☁️");
+      } catch (err) {
+        console.error("Firebase Auth Error:", err);
+        if (errEl) {
+          let msg = err.message || "Error al autenticar con Firebase.";
+          if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
+            msg = "Usuario o contraseña incorrectos. Si no tienes cuenta, pulsa 'Registrar'.";
+          } else if (err.code === "auth/wrong-password") {
+            msg = "Contraseña incorrecta de Firebase.";
+          }
+          errEl.textContent = "⚠️ " + msg;
+          errEl.classList.remove("hidden");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>☁️</span> Iniciar Sesión`;
+      }
+    }
+
+    // Registro inicial de cuenta administradora en Firebase
+    async function handleFirebaseAuthRegister() {
+      const email = document.getElementById("auth-email-input").value.trim();
+      const pass = document.getElementById("auth-pass-input").value.trim();
+      const errEl = document.getElementById("auth-error-msg");
+
+      if (!email || pass.length < 6) {
+        if (errEl) {
+          errEl.textContent = "⚠️ Ingresa un correo válido y una contraseña de al menos 6 caracteres.";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+
+      try {
+        showAdminToast("Creando cuenta administradora...", "⏳");
+        await window.RitmoFirebase.createUserWithEmail(email, pass);
+        sessionStorage.setItem(SESSION_KEY, "true");
+        if (errEl) errEl.classList.add("hidden");
+        checkAuthStatus();
+        showAdminToast("¡Cuenta creada y autenticada en Firebase con éxito!", "🎉");
+      } catch (err) {
+        console.error("Error al registrar cuenta:", err);
+        if (errEl) {
+          let msg = err.message;
+          if (err.code === "auth/email-already-in-use") {
+            msg = "Este correo ya está registrado en Firebase. Pulsa 'Iniciar Sesión'.";
+          }
+          errEl.textContent = "⚠️ " + msg;
+          errEl.classList.remove("hidden");
+        }
+      }
+    }
+
+    async function handleRegisterCloudAdminFromPanel() {
+      const email = document.getElementById("cloud-reg-email").value.trim();
+      const pass = document.getElementById("cloud-reg-pass").value.trim();
+      if (!email || pass.length < 6) {
+        alert("Ingresa un correo válido y una contraseña de mínimo 6 caracteres.");
+        return;
+      }
+      try {
+        await window.RitmoFirebase.createUserWithEmail(email, pass);
+        showAdminToast("¡Cuenta administradora creada en Firebase!", "🎉");
+        updateCloudUserUI();
+      } catch (err) {
+        console.error(err);
+        alert("Error al registrar en Firebase: " + (err.message || err.code));
+      }
+    }
+
+    async function handleSignOutCloudFromPanel() {
+      try {
+        if (window.RitmoFirebase && typeof window.RitmoFirebase.signOutAuth === "function") {
+          await window.RitmoFirebase.signOutAuth();
+        }
+        showAdminToast("Sesión de Firebase cerrada.", "🔒");
+        updateCloudUserUI();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function updateCloudUserUI() {
+      const u = (window.RitmoFirebase && typeof window.RitmoFirebase.getCurrentUser === "function")
+        ? window.RitmoFirebase.getCurrentUser()
+        : null;
+
+      const topLabel = document.getElementById("admin-user-email");
+      const topDot = document.getElementById("admin-user-dot");
+      const secBadge = document.getElementById("security-cloud-user-badge");
+      const signoutBtn = document.getElementById("btn-cloud-signout");
+
+      if (u && u.email) {
+        if (topLabel) topLabel.textContent = u.email;
+        if (topDot) topDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        if (secBadge) {
+          secBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span class="text-emerald-300 font-mono">${u.email}</span>`;
+        }
+        if (signoutBtn) signoutBtn.classList.remove("hidden");
+      } else {
+        if (topLabel) topLabel.textContent = "Sesión Local";
+        if (topDot) topDot.className = "w-2 h-2 rounded-full bg-amber-400";
+        if (secBadge) {
+          secBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>Sin usuario Firebase (Modo Local)</span>`;
+        }
+        if (signoutBtn) signoutBtn.classList.add("hidden");
+      }
+    }
+
     function logoutAdmin() {
       sessionStorage.removeItem(SESSION_KEY);
+      if (window.RitmoFirebase && typeof window.RitmoFirebase.signOutAuth === "function") {
+        window.RitmoFirebase.signOutAuth();
+      }
       checkAuthStatus();
+      updateCloudUserUI();
       showAdminToast("Sesión cerrada.", "🔒");
     }
 
@@ -1422,6 +1673,17 @@
       if (inp) {
         inp.type = inp.type === "password" ? "text" : "password";
       }
+    }
+
+    // Listener de estado de Firebase Auth
+    if (typeof window !== "undefined") {
+      window.addEventListener("DOMContentLoaded", function () {
+        if (window.RitmoFirebase && typeof window.RitmoFirebase.onAuthStateChanged === "function") {
+          window.RitmoFirebase.onAuthStateChanged(function (user) {
+            updateCloudUserUI();
+          });
+        }
+      });
     }
 
     // Navegación de pestañas
