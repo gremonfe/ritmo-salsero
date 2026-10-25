@@ -72,9 +72,8 @@
         <!-- Header del Chat -->
         <div class="px-4 py-3.5 bg-gradient-to-r from-[#0C122B] via-[#0E1635] to-[#0A0E21] border-b border-amber-500/30 flex items-center justify-between flex-shrink-0">
           <div class="flex items-center gap-2.5">
-            <div class="relative w-10 h-10 rounded-full border-2 border-amber-400/60 overflow-hidden bg-slate-950 flex items-center justify-center shadow">
-              <img src="./assets/logo_opcion_4_transparente.png" alt="Ritmo Salsero" class="w-8 h-8 object-contain">
-              <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border border-slate-950"></span>
+            <div class="w-10 h-10 flex items-center justify-center flex-shrink-0">
+              <img src="./assets/logo_opcion_4_transparente.png" alt="Ritmo Salsero" class="w-full h-full object-contain filter drop-shadow">
             </div>
             <div>
               <h3 class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 font-serif-title">
@@ -127,10 +126,10 @@
         </div>
 
         <!-- Pie de página con enlace directo -->
-        <div class="px-3 py-1 bg-slate-950/90 text-center border-t border-white/[0.04] flex-shrink-0">
-          <p class="text-[10px] text-slate-400">
-            ¿Prefieres atención personalizada? <a id="ritmo-chat-footer-wa" href="#" target="_blank" class="text-amber-400 hover:underline font-semibold">Chatea directo en WhatsApp</a>
-          </p>
+        <div class="px-3 py-1.5 bg-slate-950/90 text-center border-t border-white/[0.04] flex-shrink-0">
+          <a id="ritmo-chat-footer-wa" href="#" target="_blank" class="text-[11px] text-amber-400 hover:underline font-semibold inline-flex items-center gap-1.5">
+            <span>💬</span> Chatear directo por WhatsApp
+          </a>
         </div>
       </div>
     `;
@@ -272,8 +271,8 @@
     } else {
       msgDiv.innerHTML = `
         <div class="flex items-start gap-2 max-w-[90%]">
-          <div class="w-6 h-6 rounded-full bg-slate-950 border border-amber-400/50 flex-shrink-0 flex items-center justify-center text-[11px] overflow-hidden shadow mt-0.5">
-            <img src="./assets/logo_opcion_4_transparente.png" alt="Bot" class="w-4 h-4 object-contain">
+          <div class="w-6 h-6 flex-shrink-0 flex items-center justify-center mt-0.5">
+            <img src="./assets/logo_opcion_4_transparente.png" alt="Bot" class="w-full h-full object-contain filter drop-shadow-sm">
           </div>
           <div class="flex-1">
             <div class="px-3.5 py-2.5 rounded-2xl rounded-tl-sm bg-slate-900/90 text-slate-100 border border-slate-800 text-xs sm:text-sm leading-relaxed shadow-sm">
@@ -371,7 +370,7 @@
         <li>• <strong class="text-white">${escapeHtml(p2.name)}:</strong> <span class="text-amber-300 font-bold">${escapeHtml(p2.price)}</span> ${escapeHtml(p2.period)} <span class="text-[10px] bg-amber-400/20 text-amber-300 px-1 py-0.2 rounded font-bold">Más Popular</span></li>
         <li>• <strong class="text-white">${escapeHtml(p3.name)}:</strong> <span class="text-amber-300 font-bold">${escapeHtml(p3.price)}</span> ${escapeHtml(p3.period)}</li>
       </ul>
-      <p class="text-[11px] text-emerald-400 mt-2 font-semibold">✨ ¡Sin costo de inscripción! Solo pagas tu clase o mensualidad.</p>
+      <p class="text-[11px] text-amber-300 mt-2 font-medium">🏛️ <em>Nota: Al ser sede en Casa de Cultura, se cubre una cuota de inscripción accesible del recinto.</em></p>
     `;
 
     botReply(html, true, () => {
@@ -628,7 +627,7 @@
         <li>• <strong class="text-white">${escapeHtml(p2.name)}:</strong> <span class="text-amber-300 font-bold">${escapeHtml(p2.price)}</span> ${escapeHtml(p2.period)}</li>
         <li>• <strong class="text-white">${escapeHtml(p3.name)}:</strong> <span class="text-amber-300 font-bold">${escapeHtml(p3.price)}</span> ${escapeHtml(p3.period)}</li>
       </ul>
-      <p class="text-[11px] text-emerald-400 mt-2 font-semibold">✨ ¡Sin costo de inscripción!</p>
+      <p class="text-[11px] text-amber-300 mt-2 font-medium">🏛️ <em>Nota: Al ser sede en Casa de Cultura, se cubre una cuota de inscripción accesible del recinto.</em></p>
     `;
 
     botReply(html, true, () => {

@@ -98,7 +98,7 @@ const DEFAULT_SITE_CONFIG = {
     price: "$80",
     period: "/ clase",
     desc: "Ideal para probar o asistir ocasionalmente",
-    features: ["Acceso a 1 sesión de 60 min", "Elige Salsa o Cumbia", "No requieres inscripción"]
+    features: ["Acceso a 1 sesión de 60 min", "Elige Salsa o Cumbia", "Inscripción en Casa de Cultura"]
   },
   plan2: {
     name: "Plan Mensual (1 Ritmo)",
@@ -345,7 +345,7 @@ function applySiteConfigToDOM(config = null) {
 
   const bookingModalSubtitle = document.getElementById("booking-modal-subtitle");
   if (bookingModalSubtitle) {
-    bookingModalSubtitle.textContent = hasFreeSample ? "Primera clase muestra sin costo al registrarte por WhatsApp." : "Sin costo de inscripción previa. Consulta horarios y disponibilidad.";
+    bookingModalSubtitle.textContent = hasFreeSample ? "Primera clase muestra sin costo al registrarte por WhatsApp." : "Inscripción accesible en Casa de Cultura. Consulta horarios y disponibilidad.";
   }
 
   const p1SampleBadge = document.getElementById("pricing-p1-sample-badge");
