@@ -908,9 +908,9 @@
               <!-- Iluminación de Estudio Ambiental con Pulso Rítmico de Salsa -->
               <div id="hero-logo-halo" class="hero-studio-glow hero-salsa-beat absolute -inset-4 sm:-inset-8 rounded-full blur-2xl opacity-50 pointer-events-none transition-all duration-700"></div>
               
-              <!-- Imagen del Logotipo Oficial con Levitación Suave y Efecto Moneda 3D -->
-              <div class="hero-logo-float relative w-full h-full flex items-center justify-center p-2 z-10 coin-3d-wrapper">
-                <img id="hero-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Oficial Ritmo Salsero" class="coin-element hero-logo-intro w-full h-full object-contain scale-105 sm:scale-115 filter drop-shadow-[0_14px_30px_rgba(0,0,0,0.7)] select-none">
+              <!-- Imagen del Logotipo Oficial con Levitación Suave y Efecto Moneda 3D (Lanzamiento diferido) -->
+              <div id="hero-logo-float-wrapper" class="relative w-full h-full flex items-center justify-center p-2 z-10 coin-3d-wrapper">
+                <img id="hero-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Oficial Ritmo Salsero" class="coin-element w-full h-full object-contain scale-105 sm:scale-115 filter drop-shadow-[0_14px_30px_rgba(0,0,0,0.7)] select-none">
               </div>
 
               <!-- Contenedor de Micro-Chispas Doradas al Clic / Tap -->
@@ -2149,14 +2149,55 @@
       // renderAllScheduleComponents() en schedule_manager.js gestiona la vista y el día activo
     });
 
+    // Gestión del inicio diferido de efectos del logo (Espera 1.5s o hasta carga completa)
+    let logoEffectsLaunched = false;
+    function launchHeroLogoEffects() {
+      if (logoEffectsLaunched) return;
+      logoEffectsLaunched = true;
+
+      const img = document.getElementById("hero-logo");
+      const floatWrapper = document.getElementById("hero-logo-float-wrapper");
+      if (!img) return;
+
+      // Lanzar el giro sutil de moneda como intro
+      img.classList.add("hero-logo-intro");
+
+      // Una vez terminado el giro de entrada (1.4s), activar la levitación suave
+      setTimeout(() => {
+        if (floatWrapper && !floatWrapper.classList.contains("hero-logo-float")) {
+          floatWrapper.classList.add("hero-logo-float");
+        }
+      }, 1400);
+    }
+
+    // Esperar 1.5s o hasta que toda la página (imágenes y recursos) termine de cargar
+    const pageLoadStartTime = Date.now();
+    window.addEventListener("load", () => {
+      const elapsed = Date.now() - pageLoadStartTime;
+      const remaining = Math.max(0, 1500 - elapsed);
+      setTimeout(launchHeroLogoEffects, remaining);
+    });
+
+    // Timeout de seguridad (si algún script o red externa retrasa el evento 'load')
+    setTimeout(launchHeroLogoEffects, 3000);
+
     // Interacción dinámica del Logo Hero (Giro sutil de moneda sobre eje Y + Chispas Doradas)
     function spinHeroLogo(event) {
       const img = document.getElementById("hero-logo");
+      const floatWrapper = document.getElementById("hero-logo-float-wrapper");
       if (!img) return;
+
+      // Si el usuario hace clic antes del timeout, marcamos como iniciado
+      logoEffectsLaunched = true;
 
       img.classList.remove("hero-logo-intro", "hero-logo-spinning");
       void img.offsetWidth; // Force reflow
       img.classList.add("hero-logo-spinning");
+
+      // Asegurar que la levitación continúe activa
+      if (floatWrapper && !floatWrapper.classList.contains("hero-logo-float")) {
+        floatWrapper.classList.add("hero-logo-float");
+      }
 
       // Disparar las micro-chispas de baile
       spawnHeroSparks(event);
