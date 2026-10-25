@@ -436,7 +436,7 @@ function renderScheduleTable() {
 
           html += `
             <td class="p-3 align-middle schedule-cell" data-class="${classItem.type}" data-title="${classItem.title}" data-level="${classItem.level}" data-badge="${classItem.badge || ''}">
-              <div onclick="openClassDetailModalDynamic(${dayNum}, ${slotIndex})" class="class-card group p-3.5 rounded-xl border ${theme.border} ${theme.bg} text-left relative transition-all hover:scale-[1.02] cursor-pointer">
+              <div class="class-card p-3.5 rounded-xl border ${theme.border} ${theme.bg} text-left relative transition-all">
                 
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${theme.badgeBg}">
@@ -521,7 +521,7 @@ function renderMobileDayCards(initialActiveDay) {
         const theme = THEME_STYLES[c.theme] || THEME_STYLES.blue;
 
         slidesHtml += `
-          <div onclick="openClassDetailModal('${c.type || 'salsa'}', '${d.name}', '${slot.time}')" class="mobile-class-card glass-panel p-5 rounded-2xl border ${theme.border} ${theme.bg} theme-hover-border transition-all relative flex flex-col justify-between shadow-lg cursor-pointer hover:border-amber-400/50 group" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
+          <div class="mobile-class-card glass-panel p-5 rounded-2xl border ${theme.border} ${theme.bg} transition-all relative flex flex-col justify-between shadow-lg" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
             <div>
               <!-- Cabecera de Tarjeta: Horario y Nivel -->
               <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/[0.08]">
@@ -915,59 +915,8 @@ window.downloadIcsCalendar = downloadIcsCalendar;
 
 
 function openClassDetailModalDynamic(dayIndex, slotIndex) {
-  const dayData = currentSchedule.days[dayIndex];
-  if (!dayData) return;
-  const classItem = dayData.classes.find(c => c.slotIndex === slotIndex);
-  if (!classItem) return;
-
-  const slots = currentSchedule.slots || DEFAULT_SCHEDULE_CONFIG.slots;
-  const slot = slots[slotIndex] || { time: "7:00 PM a 8:00 PM" };
-
-  document.getElementById("modal-class-title").innerText = `${classItem.title} - ${classItem.level}`;
-  document.getElementById("modal-class-badge").innerText = classItem.badge || classItem.level;
-  document.getElementById("modal-class-icon").innerText = classItem.icon || "💃";
-  document.getElementById("modal-class-desc").innerText = `${classItem.focus ? classItem.focus + '. ' : ''}${classItem.desc || ''}`;
-  document.getElementById("modal-class-time").innerText = `${dayData.name} • ${slot.time}`;
-
-  const pointsEl = document.getElementById("modal-class-points");
-  if (pointsEl) {
-    pointsEl.innerHTML = (classItem.points || [
-      "Clase impartida en Casa de Cultura Neteotiloyan.",
-      "Instructores certificados con metodología paso a paso.",
-      "No necesitas acudir en pareja para inscribirte."
-    ]).map(p => `<li>✓ ${p}</li>`).join('');
-  }
-
-  // Enlace directo de consulta y solicitud de informes por WhatsApp (o Grupo)
-  const waBtn = document.getElementById("modal-class-wa-btn");
-  if (waBtn) {
-    const isGroup = Boolean(window.SITE_CONFIG && window.SITE_CONFIG.whatsappType === "group" && window.SITE_CONFIG.whatsappGroupUrl && window.SITE_CONFIG.whatsappGroupUrl.trim());
-    if (isGroup) {
-      let gUrl = window.SITE_CONFIG.whatsappGroupUrl.trim();
-      if (!/^https?:\/\//i.test(gUrl)) gUrl = "https://" + gUrl;
-      waBtn.href = gUrl;
-      const span = waBtn.querySelector("span");
-      if (span) span.textContent = "Unirme al Grupo de Informes en WhatsApp";
-    } else {
-      const rawPhone = (window.SITE_CONFIG && (window.SITE_CONFIG.whatsappNumber || (window.SITE_CONFIG.contact && window.SITE_CONFIG.contact.whatsapp)))
-        ? (window.SITE_CONFIG.whatsappNumber || window.SITE_CONFIG.contact.whatsapp)
-        : "525512345678";
-      const cleanPhone = rawPhone.replace(/\D/g, "");
-      const msg = `Hola Ritmo Salsero! 👋 Deseo solicitar más informes sobre la clase de ${classItem.title} (${classItem.level || 'Todos los niveles'}) para el día ${dayData.name} en el horario de ${slot.time} en Casa de Cultura. ¿Me podrían dar requisitos y costos?`;
-      waBtn.href = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
-      const span = waBtn.querySelector("span");
-      if (span) span.textContent = "Solicitar Informes por WhatsApp";
-    }
-  }
-
-  // Prepara el contexto para apartado o consultas
-  window.selectedBookingContext = `${classItem.title} - ${classItem.level} (${dayData.name} ${slot.time})`;
-
-  const modal = document.getElementById("class-modal");
-  if (modal) {
-    modal.style.display = "flex";
-    modal.classList.remove("hidden");
-  }
+  // Modal de descripción desactivado a solicitud del usuario
+  return;
 }
 
 /**
