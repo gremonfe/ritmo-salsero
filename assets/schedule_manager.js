@@ -322,7 +322,7 @@ function refreshAllRapidosUI() {
   });
 }
 
-const STORAGE_KEY = "ritmo_salsero_schedule_v7";
+const STORAGE_KEY = "ritmo_salsero_schedule_v8";
 
 // Current Active State
 let currentSchedule = loadScheduleData();
@@ -1785,179 +1785,222 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   ctx.fillText("📍 Casa de Cultura Neteotiloyan • San Martín de las Pirámides", W / 2, 296);
   ctx.restore();
 
-  // 4. DISTRIBUCIÓN VERTICAL DE DÍAS (MÁXIMA CLARIDAD Y SIN ELEMENTOS ENCIMADOS)
-  const cardW = 960;
-  const cardX = (W - cardW) / 2; // 60px
-  const cardH = 325;
+  // 4. DISTRIBUCIÓN EN CUADRÍCULA 2x2 CON DIVISOR DE MIÉRCOLES (MÁXIMA CLARIDAD Y EQUILIBRIO VISUAL)
+  // Lunes y Martes arriba (Fila 1), Miércoles divisor en medio, Jueves y Viernes abajo (Fila 2)
   const slots = currentSchedule.slots || [
     { label: "7:00 PM", sublabel: "a 8:00 PM", time: "7:00 PM a 8:00 PM" },
     { label: "8:00 PM", sublabel: "a 9:00 PM", time: "8:00 PM a 9:00 PM" }
   ];
 
+  // Configuración de los 4 días de clase en cuadrícula 2x2
+  // Ancho útil = 980px (X=50 a X=1030). Separación entre columnas = 20px. Ancho de cada tarjeta = 480px.
   const dayConfigs = [
-    { dayIndex: 1, name: "LUNES", y: 350 },
-    { dayIndex: 2, name: "MARTES", y: 695 },
-    { dayIndex: 4, name: "JUEVES", y: 1105 },
-    { dayIndex: 5, name: "VIERNES", y: 1450 }
+    { dayIndex: 1, name: "LUNES", x: 50, y: 330, width: 480, height: 660 },
+    { dayIndex: 2, name: "MARTES", x: 550, y: 330, width: 480, height: 660 },
+    { dayIndex: 4, name: "JUEVES", x: 50, y: 1098, width: 480, height: 660 },
+    { dayIndex: 5, name: "VIERNES", x: 550, y: 1098, width: 480, height: 660 }
   ];
 
-  // Separador Miércoles de Descanso (Sutil y sin colores chillantes)
-  const miercolesY = 1040;
-  const miercolesW = 760;
-  const miercolesX = (W - miercolesW) / 2;
+  // Separador Miércoles de Descanso Semanal (Elegante cinta dorada obsidiana)
+  const miercolesY = 1010;
+  const miercolesW = 980;
+  const miercolesX = 50;
+  const miercolesH = 68;
+
   ctx.save();
-  ctx.fillStyle = "rgba(12, 19, 36, 0.75)";
-  ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-  ctx.lineWidth = 1;
-  if (ctx.setLineDash) ctx.setLineDash([6, 6]);
-  drawCanvasRoundRect(ctx, miercolesX, miercolesY, miercolesW, 44, 12);
+  const mGrad = ctx.createLinearGradient(miercolesX, miercolesY, miercolesX + miercolesW, miercolesY + miercolesH);
+  mGrad.addColorStop(0, "rgba(14, 22, 42, 0.90)");
+  mGrad.addColorStop(0.5, "rgba(24, 34, 62, 0.90)");
+  mGrad.addColorStop(1, "rgba(14, 22, 42, 0.90)");
+  ctx.fillStyle = mGrad;
+  ctx.strokeStyle = "rgba(229, 184, 75, 0.45)";
+  ctx.lineWidth = 1.2;
+  if (ctx.setLineDash) ctx.setLineDash([8, 6]);
+  drawCanvasRoundRect(ctx, miercolesX, miercolesY, miercolesW, miercolesH, 16);
   ctx.fill();
   ctx.stroke();
   if (ctx.setLineDash) ctx.setLineDash([]);
 
-  ctx.font = "bold 15px sans-serif";
-  ctx.fillStyle = "#94A3B8";
   ctx.textAlign = "center";
-  ctx.fillText("🌙 MIÉRCOLES: Descanso semanal y ensayo libre", W / 2, miercolesY + 28);
+  ctx.font = "bold 21px serif";
+  ctx.fillStyle = "#F3CA65";
+  ctx.fillText("🌙  MIÉRCOLES  •  DESCANSO SEMANAL", W / 2, miercolesY + 31);
+
+  ctx.font = "14px sans-serif";
+  ctx.fillStyle = "#94A3B8";
+  ctx.fillText("Día sin clases presenciales  •  Recarga de energía para retomar Jueves y Viernes", W / 2, miercolesY + 53);
   ctx.restore();
 
-  // Dibujar cada Día con Tarjetas Limpias y Concretas
+  // Renderizar las 4 tarjetas de días (Lunes, Martes, Jueves, Viernes)
   dayConfigs.forEach(dConf => {
     const dayData = currentSchedule.days ? currentSchedule.days[dConf.dayIndex] : null;
     if (!dayData || !dayData.classes) return;
+    render2x2DayCardOnCanvas(ctx, dConf.x, dConf.y, dConf.width, dConf.height, dConf.name, dayData, slots);
+  });
 
-    const y = dConf.y;
+  // 5. PIE DE PÁGINA / MARCA DE AGUA ELEGANTE
+  ctx.save();
+  ctx.strokeStyle = "rgba(229, 184, 75, 0.25)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(120, 1805);
+  ctx.lineTo(W - 120, 1805);
+  ctx.stroke();
 
-    // Contenedor del Día (Fondo obsidiana con borde dorado tenue)
-    ctx.save();
-    ctx.fillStyle = "rgba(8, 15, 32, 0.88)";
-    ctx.strokeStyle = "rgba(229, 184, 75, 0.38)";
-    ctx.lineWidth = 1.5;
-    drawCanvasRoundRect(ctx, cardX, y, cardW, cardH, 20);
-    ctx.fill();
-    ctx.stroke();
+  ctx.textAlign = "center";
+  ctx.font = "bold 16px sans-serif";
+  ctx.fillStyle = "#E5B84B";
+  ctx.fillText("✨ RITMO SALSERO  •  ACADEMIA DE BAILE  •  SAN MARTÍN DE LAS PIRÁMIDES ✨", W / 2, 1838);
 
-    // Cabecera del Día
-    ctx.font = "bold 26px serif";
-    ctx.fillStyle = "#F3CA65";
-    ctx.textAlign = "left";
-    ctx.fillText("📅 " + dConf.name, cardX + 24, y + 36);
+  ctx.font = "14px sans-serif";
+  ctx.fillStyle = "#94A3B8";
+  ctx.fillText("Informes e inscripciones por WhatsApp  •  ¡Aprende a bailar y vive el ritmo!", W / 2, 1864);
+  ctx.restore();
+}
 
-    ctx.font = "14px sans-serif";
-    ctx.fillStyle = "#64748B";
-    ctx.textAlign = "right";
-    ctx.fillText("Casa de Cultura • 7:00 y 8:00 PM", cardX + cardW - 24, y + 35);
+/**
+ * Dibuja una tarjeta de día completa en cuadrícula 2x2 (480px ancho x 660px alto)
+ */
+function render2x2DayCardOnCanvas(ctx, x, y, width, height, dayName, dayData, slots) {
+  ctx.save();
 
-    // Línea divisoria cabecera
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(cardX + 20, y + 48);
-    ctx.lineTo(cardX + cardW - 20, y + 48);
-    ctx.stroke();
-    ctx.restore();
+  // Contenedor del Día (Obsidiana con borde dorado fino)
+  const cardGrad = ctx.createLinearGradient(x, y, x, y + height);
+  cardGrad.addColorStop(0, "rgba(9, 17, 36, 0.94)");
+  cardGrad.addColorStop(1, "rgba(5, 10, 22, 0.96)");
+  ctx.fillStyle = cardGrad;
+  ctx.strokeStyle = "rgba(229, 184, 75, 0.38)";
+  ctx.lineWidth = 1.5;
+  drawCanvasRoundRect(ctx, x, y, width, height, 20);
+  ctx.fill();
+  ctx.stroke();
 
-    // Las 2 Clases del Día (7 PM y 8 PM) - Únicamente: Horario, Nombre y Nivel
-    const classRowH = 120;
-    const rowGap = 12;
+  // Cabecera del Día
+  ctx.font = "bold 30px serif";
+  ctx.fillStyle = "#F3CA65";
+  ctx.textAlign = "left";
+  ctx.fillText("📅 " + dayName, x + 24, y + 40);
 
-    [0, 1].forEach(slotIdx => {
-      const slot = slots[slotIdx] || { time: slotIdx === 0 ? "7:00 PM a 8:00 PM" : "8:00 PM a 9:00 PM" };
-      const classItem = dayData.classes.find(c => c.slotIndex === slotIdx);
-      if (!classItem) return;
+  ctx.font = "bold 13px sans-serif";
+  ctx.fillStyle = "#94A3B8";
+  ctx.textAlign = "right";
+  ctx.fillText("2 Clases • 7 & 8 PM", x + width - 24, y + 38);
 
-      const rowY = y + 60 + slotIdx * (classRowH + rowGap);
-      renderMinimalClassRowOnCanvas(ctx, cardX + 16, rowY, cardW - 32, classRowH, classItem, slot.time);
-    });
+  // Línea divisoria cabecera
+  ctx.strokeStyle = "rgba(229, 184, 75, 0.20)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(x + 20, y + 54);
+  ctx.lineTo(x + width - 20, y + 54);
+  ctx.stroke();
+
+  ctx.restore();
+
+  // Las 2 Clases del Día (7 PM y 8 PM) dispuestas verticalmente con altura amplia
+  const boxW = width - 32; // 448px
+  const boxH = 274;
+  const boxX = x + 16;
+  const gap = 16;
+
+  [0, 1].forEach(slotIdx => {
+    const slot = slots[slotIdx] || { time: slotIdx === 0 ? "7:00 PM a 8:00 PM" : "8:00 PM a 9:00 PM" };
+    const classItem = dayData.classes.find(c => c.slotIndex === slotIdx);
+    if (!classItem) return;
+
+    const boxY = y + 70 + slotIdx * (boxH + gap);
+    render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, slot.time);
   });
 }
 
 /**
- * Dibuja una fila de clase MINIMALISTA: Horario, Nombre del Baile y Nivel.
- * Sin textos largos, sin encimados y con paleta de lujo Obsidian & Gold suave a la vista.
+ * Dibuja una sub-tarjeta de clase con espacio generoso:
+ * 1. Horario arriba
+ * 2. Icono y Nombre del Baile grandes (32px)
+ * 3. Enfoque o subtítulo concreto
+ * 4. Insignia de Nivel amplia y destacada (botón/píldora centrada)
+ * 5. Reafirmación de asistencia
  */
-function renderMinimalClassRowOnCanvas(ctx, x, y, width, height, classItem, timeStr) {
+function render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, timeStr) {
   ctx.save();
-
-  // Colores sofisticados y templados (Cero neón chillante)
-  const theme = classItem.theme || "blue";
-  let bgGradStart = "rgba(18, 28, 54, 0.75)";
-  let bgGradEnd = "rgba(8, 14, 28, 0.85)";
-  let borderColor = "rgba(148, 163, 184, 0.25)";
-  let badgeBg = "rgba(229, 184, 75, 0.12)";
-  let badgeBorder = "rgba(229, 184, 75, 0.40)";
-  let badgeText = "#FDE68A";
 
   const normTitle = (classItem.title || "").toLowerCase();
   const normLevel = (classItem.level || "").toLowerCase();
 
+  // Colores sofisticados y templados (Cero neón chillante que lastime la vista)
+  let bgGradStart = "rgba(14, 26, 52, 0.80)";
+  let bgGradEnd = "rgba(7, 13, 26, 0.90)";
+  let borderColor = "rgba(56, 189, 248, 0.30)";
+  let badgeBg = "rgba(56, 189, 248, 0.14)";
+  let badgeBorder = "rgba(56, 189, 248, 0.45)";
+  let badgeText = "#BAE6FD";
+  let rhythmTag = "ESTILO CASINO";
+
   if (normTitle.includes("cumbia")) {
-    bgGradStart = "rgba(32, 22, 10, 0.75)";
-    bgGradEnd = "rgba(16, 10, 4, 0.85)";
-    borderColor = "rgba(229, 184, 75, 0.30)";
-    badgeBg = "rgba(229, 184, 75, 0.14)";
-    badgeBorder = "rgba(229, 184, 75, 0.45)";
+    bgGradStart = "rgba(30, 22, 10, 0.80)";
+    bgGradEnd = "rgba(15, 10, 5, 0.90)";
+    borderColor = "rgba(229, 184, 75, 0.35)";
+    badgeBg = "rgba(229, 184, 75, 0.15)";
+    badgeBorder = "rgba(229, 184, 75, 0.50)";
     badgeText = "#FDE68A";
+    rhythmTag = "SONIDERA Y TRADICIONAL";
   } else if (normTitle.includes("línea") || normTitle.includes("linea")) {
-    bgGradStart = "rgba(32, 14, 22, 0.75)";
-    bgGradEnd = "rgba(16, 6, 11, 0.85)";
-    borderColor = "rgba(244, 114, 138, 0.28)";
-    badgeBg = "rgba(244, 114, 138, 0.12)";
-    badgeBorder = "rgba(244, 114, 138, 0.40)";
+    bgGradStart = "rgba(32, 16, 24, 0.80)";
+    bgGradEnd = "rgba(16, 8, 12, 0.90)";
+    borderColor = "rgba(244, 114, 138, 0.30)";
+    badgeBg = "rgba(244, 114, 138, 0.15)";
+    badgeBorder = "rgba(244, 114, 138, 0.45)";
     badgeText = "#FECDD3";
-  } else {
-    // Salsa Cubana
-    bgGradStart = "rgba(14, 26, 52, 0.75)";
-    bgGradEnd = "rgba(7, 13, 26, 0.85)";
-    borderColor = "rgba(56, 189, 248, 0.28)";
-    badgeBg = "rgba(56, 189, 248, 0.12)";
-    badgeBorder = "rgba(56, 189, 248, 0.40)";
-    badgeText = "#BAE6FD";
+    rhythmTag = "ESTILO ON 1 & GIROS";
   }
 
   // Estilo específico del badge según nivel
   if (normLevel.includes("cero") || normLevel.includes("básico") || normLevel.includes("basico")) {
-    badgeBg = "rgba(16, 185, 129, 0.14)";
-    badgeBorder = "rgba(16, 185, 129, 0.40)";
-    badgeText = "#A7F3D0";
-  } else if (normLevel.includes("todos")) {
-    badgeBg = "rgba(255, 255, 255, 0.08)";
-    badgeBorder = "rgba(255, 255, 255, 0.25)";
-    badgeText = "#F1F5F9";
+    badgeBg = "rgba(16, 185, 129, 0.16)";
+    badgeBorder = "rgba(16, 185, 129, 0.45)";
+    badgeText = "#6EE7B7";
+  } else if (normLevel.includes("todos") || normLevel.includes("multinivel")) {
+    badgeBg = "rgba(229, 184, 75, 0.16)";
+    badgeBorder = "rgba(229, 184, 75, 0.45)";
+    badgeText = "#FDE68A";
   }
 
   // Fondo de la sub-tarjeta
-  const rowGrad = ctx.createLinearGradient(x, y, x + width, y + height);
-  rowGrad.addColorStop(0, bgGradStart);
-  rowGrad.addColorStop(1, bgGradEnd);
-  ctx.fillStyle = rowGrad;
+  const boxGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
+  boxGrad.addColorStop(0, bgGradStart);
+  boxGrad.addColorStop(1, bgGradEnd);
+  ctx.fillStyle = boxGrad;
   ctx.strokeStyle = borderColor;
   ctx.lineWidth = 1.2;
-  drawCanvasRoundRect(ctx, x, y, width, height, 16);
+  drawCanvasRoundRect(ctx, boxX, boxY, boxW, boxH, 16);
   ctx.fill();
   ctx.stroke();
 
   // 1. Horario en la parte superior izquierda
-  ctx.font = "bold 17px sans-serif";
-  ctx.fillStyle = "#CBD5E1";
   ctx.textAlign = "left";
-  ctx.fillText("⏰ " + timeStr, x + 24, y + 40);
+  ctx.font = "bold 17px sans-serif";
+  ctx.fillStyle = "#E2E8F0";
+  ctx.fillText("⏰ " + timeStr, boxX + 20, boxY + 36);
 
-  // 2. Nombre del Baile + Icono en tipografía grande y clara (34px serif)
-  ctx.font = "30px sans-serif";
-  ctx.fillText(classItem.icon || "💃", x + 24, y + 88);
+  // 2. Nombre del Baile + Icono en tipografía grande y clara (32px serif)
+  ctx.font = "32px sans-serif";
+  ctx.fillText(classItem.icon || "💃", boxX + 20, boxY + 94);
 
-  ctx.font = "bold 34px serif";
+  ctx.font = "bold 32px serif";
   ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(classItem.title || "Salsa", x + 68, y + 88);
+  ctx.fillText(classItem.title || "Salsa", boxX + 66, boxY + 94);
 
-  // 3. Insignia de Nivel al lado derecho (Centrada verticalmente)
-  const badgeStr = (classItem.badge || classItem.level || "Nivel Base").toUpperCase();
-  ctx.font = "bold 16px sans-serif";
-  const badgeW = ctx.measureText(badgeStr).width + 36;
-  const badgeH = 42;
-  const badgeX = x + width - badgeW - 24;
-  const badgeY = y + (height - badgeH) / 2;
+  // 3. Subtítulo / Enfoque sutil en tono dorado suave
+  ctx.font = "bold 14px sans-serif";
+  ctx.fillStyle = "#D4AF37";
+  const focusText = classItem.focus ? classItem.focus : rhythmTag;
+  ctx.fillText(focusText, boxX + 22, boxY + 130);
+
+  // 4. Insignia de Nivel amplia y destacada (Píldora centrada)
+  const badgeStr = (classItem.badge || classItem.level || "NIVEL BASE").toUpperCase();
+  const badgeH = 46;
+  const badgeW = boxW - 40; // 408px
+  const badgeX = boxX + 20;
+  const badgeY = boxY + 152;
 
   ctx.fillStyle = badgeBg;
   ctx.strokeStyle = badgeBorder;
@@ -1966,9 +2009,16 @@ function renderMinimalClassRowOnCanvas(ctx, x, y, width, height, classItem, time
   ctx.fill();
   ctx.stroke();
 
+  ctx.font = "bold 16px sans-serif";
   ctx.fillStyle = badgeText;
   ctx.textAlign = "center";
-  ctx.fillText(badgeStr, badgeX + badgeW / 2, badgeY + 27);
+  ctx.fillText(badgeStr, badgeX + badgeW / 2, badgeY + 29);
+
+  // 5. Reafirmación inferior de asistencia
+  ctx.font = "13px sans-serif";
+  ctx.fillStyle = "#64748B";
+  ctx.textAlign = "center";
+  ctx.fillText("✓ Asiste sin pareja  •  ✓ Casa de Cultura", boxX + boxW / 2, boxY + 236);
 
   ctx.restore();
 }
@@ -2081,8 +2131,8 @@ function getOrCreateScheduleCanvas() {
     renderScheduleCanvasContent(canvas, ctx, safeLogoImg);
   } catch (err) {
     const freshCanvas = document.createElement("canvas");
-    freshCanvas.width = 2400;
-    freshCanvas.height = 1420;
+    freshCanvas.width = 1080;
+    freshCanvas.height = 1920;
     const freshCtx = freshCanvas.getContext("2d");
     renderScheduleCanvasContent(freshCanvas, freshCtx, null);
     return freshCanvas;
