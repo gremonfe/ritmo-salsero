@@ -532,19 +532,19 @@ function renderMobileDayCards(dayKey) {
  * Actualiza el banner "Hoy en Ritmo Salsero" de manera exacta según el día de la semana
  */
 function updateLiveTodayScheduleBanner() {
-  const today = new Date().getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
+  const now = new Date();
+  const today = now.getDay(); // 0 = Domingo, 1 = Lunes, ..., 6 = Sábado
   const dayData = currentSchedule.days[today];
   const dayNameEl = document.getElementById("live-day-name");
   const classesTextEl = document.getElementById("live-day-classes");
   const dayTagEl = document.getElementById("live-day-tag");
+  const statusPillEl = document.getElementById("live-status-pill");
+  const statusDotEl = document.getElementById("live-status-dot");
+  const countdownEl = document.getElementById("live-countdown-text");
   const actionBtnEl = document.getElementById("live-today-action-btn");
 
   const dayNames = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
   const currentDayName = dayNames[today] || (dayData ? dayData.name : "Hoy");
-
-  if (dayTagEl) {
-    dayTagEl.innerText = `HOY ${currentDayName.toUpperCase()}`;
-  }
 
   // Comprobar si hoy hay clases nocturnas programadas
   const hasClassesTonight = Boolean(dayData && dayData.hasClasses && dayData.classes && dayData.classes.length > 0);
@@ -562,6 +562,56 @@ function updateLiveTodayScheduleBanner() {
   }
 
   const nextClass = getNextClassDay(today);
+
+  // Calcular horarios y estado en tiempo real
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  const slot1Start = 19 * 60; // 7:00 PM (1140 min)
+  const slot1End = 20 * 60;   // 8:00 PM (1200 min)
+  const slot2End = 21 * 60;   // 9:00 PM (1260 min)
+
+  let statusTagText = `HOY ${currentDayName.toUpperCase()}`;
+  let statusPillClass = "inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+  let statusDotClass = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+  let countdownString = "";
+
+  if (hasClassesTonight) {
+    if (currentMinutes < slot1Start) {
+      const diff = slot1Start - currentMinutes;
+      const h = Math.floor(diff / 60);
+      const m = diff % 60;
+      countdownString = h > 0 ? `• Inicia en ${h}h ${m}m` : `• Inicia en ${m} min`;
+      statusTagText = `HOY ${currentDayName.toUpperCase()}`;
+      statusPillClass = "inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+      statusDotClass = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+    } else if (currentMinutes >= slot1Start && currentMinutes < slot1End) {
+      const rem = slot1End - currentMinutes;
+      countdownString = `• En curso ahora (Termina en ${rem}m)`;
+      statusTagText = `🔴 EN CURSO`;
+      statusPillClass = "inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40";
+      statusDotClass = "w-2 h-2 rounded-full bg-rose-500 animate-ping";
+    } else if (currentMinutes >= slot1End && currentMinutes < slot2End) {
+      const rem = slot2End - currentMinutes;
+      countdownString = `• Bloque 2 en curso (Termina en ${rem}m)`;
+      statusTagText = `🔴 EN CURSO`;
+      statusPillClass = "inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40";
+      statusDotClass = "w-2 h-2 rounded-full bg-rose-500 animate-ping";
+    } else {
+      countdownString = `• Próxima clase: ${nextClass.name} 7:00 PM`;
+      statusTagText = `🌙 CLASES CONCLUIDAS`;
+      statusPillClass = "inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700";
+      statusDotClass = "w-2 h-2 rounded-full bg-slate-500";
+    }
+  } else {
+    countdownString = `• Próxima clase: ${nextClass.name} 7:00 PM`;
+    statusTagText = `☕ DÍA DE DESCANSO`;
+    statusPillClass = "inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30";
+    statusDotClass = "w-2 h-2 rounded-full bg-amber-400";
+  }
+
+  if (dayTagEl) dayTagEl.innerText = statusTagText;
+  if (statusPillEl) statusPillEl.className = statusPillClass;
+  if (statusDotEl) statusDotEl.className = statusDotClass;
+  if (countdownEl) countdownEl.innerText = countdownString;
 
   if (dayNameEl) {
     if (today === 0) {
@@ -596,7 +646,7 @@ function updateLiveTodayScheduleBanner() {
     }
   }
 
-  // Actualizar Botón de Asistencia
+  // Actualizar Botón de Asistencia si existe
   if (actionBtnEl) {
     if (hasClassesTonight) {
       actionBtnEl.innerHTML = `
@@ -605,7 +655,7 @@ function updateLiveTodayScheduleBanner() {
         </svg>
         <span>Asistir Hoy</span>
       `;
-      actionBtnEl.setAttribute("onclick", `openBookingModal('Hoy (${currentDayName})')`);
+      actionBtnEl.setAttribute("onclick", `openBookingModal(\'Hoy (${currentDayName})\')`);
       actionBtnEl.title = `Apartar lugar para las clases de hoy ${currentDayName}`;
     } else {
       actionBtnEl.innerHTML = `
@@ -614,15 +664,151 @@ function updateLiveTodayScheduleBanner() {
         </svg>
         <span>Asistir el ${nextClass.name}</span>
       `;
-      actionBtnEl.setAttribute("onclick", `openBookingModal('${nextClass.name}')`);
+      actionBtnEl.setAttribute("onclick", `openBookingModal(\'${nextClass.name}\')`);
       actionBtnEl.title = `Apartar lugar para la próxima clase el ${nextClass.name}`;
     }
   }
 }
 
 /**
- * Abre el modal de detalle dinámico para una clase específica
+ * Comparte el horario de las clases de hoy por WhatsApp
  */
+function shareTodayClassWhatsApp() {
+  const today = new Date().getDay();
+  const dayNames = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+  const dayData = currentSchedule.days[today];
+  const hasClassesTonight = Boolean(dayData && dayData.hasClasses && dayData.classes && dayData.classes.length > 0);
+
+  function getNextClassDay(fromDayIndex) {
+    for (let offset = 1; offset <= 7; offset++) {
+      const nextIdx = (fromDayIndex + offset) % 7;
+      const d = currentSchedule.days[nextIdx];
+      if (d && d.hasClasses && d.classes && d.classes.length > 0) {
+        return { index: nextIdx, name: dayNames[nextIdx] || d.name, data: d };
+      }
+    }
+    return { index: 1, name: "Lunes", data: currentSchedule.days[1] };
+  }
+
+  let text = "";
+  if (hasClassesTonight) {
+    const classList = dayData.classes.map(c => `• ${c.slotIndex === 0 ? "7:00 PM" : "8:00 PM"}: ${c.title} (${c.level})`).join("\n");
+    text = `¡Hola! 👋 Hoy ${dayNames[today]} tenemos clase en Ritmo Salsero:\n\n${classList}\n\n📍 Casa de Cultura Neteotiloyan\n¿Vamos juntos a bailar hoy? 💃🕺\n\nConsulta los detalles y mapa aquí:\nhttps://ritmo-salsero.web.app/#horarios`;
+  } else {
+    const nextClass = getNextClassDay(today);
+    const classList = nextClass.data.classes.map(c => `• ${c.slotIndex === 0 ? "7:00 PM" : "8:00 PM"}: ${c.title} (${c.level})`).join("\n");
+    text = `¡Hola! 👋 Te paso los horarios de Ritmo Salsero para nuestra próxima clase de baile este ${nextClass.name}:\n\n${classList}\n\n📍 Casa de Cultura Neteotiloyan\n¿Te animas a ir? 💃🕺\n\nRevisa horarios y ubicación aquí:\nhttps://ritmo-salsero.web.app/#horarios`;
+  }
+
+  const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+  window.open(url, "_blank");
+}
+
+/**
+ * Modales y Funcionalidad de Calendario
+ */
+function openAddToCalendarModal() {
+  const modal = document.getElementById("calendar-modal");
+  if (modal) {
+    modal.style.display = "flex";
+    modal.classList.remove("hidden");
+  }
+}
+
+function closeCalendarModal() {
+  const modal = document.getElementById("calendar-modal");
+  if (modal) {
+    modal.style.display = "none";
+    modal.classList.add("hidden");
+  }
+}
+
+function addToGoogleCalendar() {
+  const title = "Clases de Baile • Ritmo Salsero";
+  const details = "Clases semanales de Salsa Cubana, Salsa en Línea y Cumbia en Casa de Cultura Neteotiloyan.\n\nHorario:\n• 7:00 PM a 8:00 PM (Primer bloque)\n• 8:00 PM a 9:00 PM (Segundo bloque)\n\n📍 Casa de Cultura Neteotiloyan, San Lucas Xolox, Tecámac\nWeb: https://ritmo-salsero.web.app/#horarios";
+  const location = "Casa de Cultura Neteotiloyan, San Lucas Xolox, Tecámac, Méx.";
+
+  const now = new Date();
+  const diff = (1 - now.getDay() + 7) % 7;
+  const nextMon = new Date(now);
+  nextMon.setDate(now.getDate() + (diff === 0 && now.getHours() >= 21 ? 7 : diff));
+
+  const pad = n => String(n).padStart(2, "0");
+  const y = nextMon.getFullYear();
+  const m = pad(nextMon.getMonth() + 1);
+  const d = pad(nextMon.getDate());
+
+  const startIso = `${y}${m}${d}T190000`;
+  const endIso = `${y}${m}${d}T210000`;
+
+  const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}&dates=${startIso}/${endIso}&recur=${encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY=MO,TU,TH,FR")}`;
+
+  window.open(url, "_blank");
+  closeCalendarModal();
+}
+
+function downloadIcsCalendar() {
+  const title = "Clases de Baile • Ritmo Salsero";
+  const details = "Clases semanales de Salsa Cubana, Salsa en Línea y Cumbia en Casa de Cultura Neteotiloyan. Llevar calzado cómodo y agua.";
+  const location = "Casa de Cultura Neteotiloyan, San Lucas Xolox, Tecámac, Méx.";
+
+  const now = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  const dtstamp = `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+
+  const diff = (1 - now.getDay() + 7) % 7;
+  const nextMon = new Date(now);
+  nextMon.setDate(now.getDate() + (diff === 0 && now.getHours() >= 21 ? 7 : diff));
+
+  const dtstart = `${nextMon.getFullYear()}${pad(nextMon.getMonth() + 1)}${pad(nextMon.getDate())}T190000`;
+  const dtend = `${nextMon.getFullYear()}${pad(nextMon.getMonth() + 1)}${pad(nextMon.getDate())}T210000`;
+
+  const icsLines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Ritmo Salsero//Horarios//ES",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:ritmo-salsero-${Date.now()}@ritmosalsero.com`,
+    `DTSTAMP:${dtstamp}`,
+    `DTSTART:${dtstart}`,
+    `DTEND:${dtend}`,
+    "RRULE:FREQ=WEEKLY;BYDAY=MO,TU,TH,FR",
+    `SUMMARY:${title}`,
+    `DESCRIPTION:${details}`,
+    `LOCATION:${location}`,
+    "STATUS:CONFIRMED",
+    "BEGIN:VALARM",
+    "TRIGGER:-PT45M",
+    "ACTION:DISPLAY",
+    "DESCRIPTION:¡Hoy tienes clase de baile en Ritmo Salsero!",
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ];
+
+  const blob = new Blob([icsLines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "Ritmo_Salsero_Clases.ics";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  if (typeof showToastNotification === "function") {
+    showToastNotification("📅 Archivo de calendario descargado. Tócalo para agregarlo a tu celular.");
+  }
+  closeCalendarModal();
+}
+
+window.shareTodayClassWhatsApp = shareTodayClassWhatsApp;
+window.openAddToCalendarModal = openAddToCalendarModal;
+window.closeCalendarModal = closeCalendarModal;
+window.addToGoogleCalendar = addToGoogleCalendar;
+window.downloadIcsCalendar = downloadIcsCalendar;
+
+
 function openClassDetailModalDynamic(dayIndex, slotIndex) {
   const dayData = currentSchedule.days[dayIndex];
   if (!dayData) return;
@@ -2088,9 +2274,17 @@ function normalizeFilterText(str) {
     .trim();
 }
 
-function setScheduleLevelFilter(filterKey) {
-  window.activeScheduleFilter = filterKey || "all";
-  applyScheduleLevelFilter(filterKey);
+window.activeScheduleFilter = window.activeScheduleFilter || "all";
+window.activeScheduleRhythm = window.activeScheduleRhythm || "all";
+
+function setScheduleLevelFilter(levelKey) {
+  window.activeScheduleFilter = levelKey || "all";
+  applyAllScheduleFilters();
+}
+
+function setScheduleRhythmFilter(rhythmKey) {
+  window.activeScheduleRhythm = rhythmKey || "all";
+  applyAllScheduleFilters();
 }
 
 function filterSchedule(filterKey) {
@@ -2098,39 +2292,75 @@ function filterSchedule(filterKey) {
 }
 
 function applyScheduleLevelFilter(key) {
-  const currentKey = key || window.activeScheduleFilter || "all";
-  window.activeScheduleFilter = currentKey;
+  if (key) window.activeScheduleFilter = key;
+  applyAllScheduleFilters();
+}
 
-  // Actualizar apariencia activa de los botones de filtro
+function applyAllScheduleFilters() {
+  const currentLevel = window.activeScheduleFilter || "all";
+  const currentRhythm = window.activeScheduleRhythm || "all";
+
+  // Actualizar apariencia activa de los botones de nivel
   document.querySelectorAll(".schedule-filter-btn, .filter-btn").forEach(btn => {
     const btnKey = btn.getAttribute("data-filter") || "";
-    if (btnKey === currentKey || (currentKey === "all" && btnKey === "all")) {
+    if (btnKey === currentLevel || (currentLevel === "all" && btnKey === "all")) {
       btn.className = "schedule-filter-btn active text-xs font-semibold px-3 py-1.5 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors shadow-sm cursor-pointer";
     } else {
       btn.className = "schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer";
     }
   });
 
-  const normKey = normalizeFilterText(currentKey);
-  const isAll = !currentKey || currentKey === "all" || normKey === "all" || normKey === "todos";
+  // Actualizar apariencia activa de los botones de ritmo
+  document.querySelectorAll(".schedule-rhythm-btn").forEach(btn => {
+    const btnKey = btn.getAttribute("data-rhythm") || "";
+    if (btnKey === currentRhythm || (currentRhythm === "all" && btnKey === "all")) {
+      btn.className = "schedule-rhythm-btn active text-xs font-semibold px-3 py-1.5 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors shadow-sm cursor-pointer";
+    } else {
+      btn.className = "schedule-rhythm-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer";
+    }
+  });
+
+  const normLevel = normalizeFilterText(currentLevel);
+  const normRhythm = normalizeFilterText(currentRhythm);
+  const isAllLevel = !currentLevel || currentLevel === "all" || normLevel === "all" || normLevel === "todos";
+  const isAllRhythm = !currentRhythm || currentRhythm === "all" || normRhythm === "all" || normRhythm === "todos";
+  const isAll = isAllLevel && isAllRhythm;
 
   function checkMatch(title, level, badge, type, fullText) {
     if (isAll) return true;
     const combined = normalizeFilterText(`${title} ${level} ${badge} ${type} ${fullText}`);
 
-    if (normKey === "principiante" || normKey === "basico" || normKey.includes("principiante") || normKey.includes("cero") || normKey.includes("basico")) {
-      return combined.includes("principiante") || combined.includes("basico") || combined.includes("cero") || combined.includes("inicial");
+    // Filtro por Nivel
+    let matchLevel = true;
+    if (!isAllLevel) {
+      if (normLevel === "principiante" || normLevel === "basico" || normLevel.includes("principiante") || normLevel.includes("cero") || normLevel.includes("basico")) {
+        matchLevel = combined.includes("principiante") || combined.includes("basico") || combined.includes("cero") || combined.includes("inicial");
+      } else if (normLevel === "intermedio" || normLevel.includes("intermedio")) {
+        matchLevel = combined.includes("intermedio");
+      } else if (normLevel === "avanzado" || normLevel.includes("avanzado")) {
+        matchLevel = combined.includes("avanzado") || combined.includes("master");
+      } else if (normLevel === "multinivel" || normLevel.includes("multinivel") || normLevel.includes("todos")) {
+        matchLevel = combined.includes("todos") || combined.includes("multinivel") || combined.includes("social") || combined.includes("cumbia");
+      } else {
+        matchLevel = combined.includes(normLevel);
+      }
     }
-    if (normKey === "intermedio" || normKey.includes("intermedio")) {
-      return combined.includes("intermedio");
+
+    // Filtro por Ritmo
+    let matchRhythm = true;
+    if (!isAllRhythm) {
+      if (normRhythm === "cubana" || normRhythm.includes("cuban") || normRhythm.includes("casino")) {
+        matchRhythm = combined.includes("cubana") || combined.includes("casino") || combined.includes("rueda");
+      } else if (normRhythm === "linea" || normRhythm.includes("linea") || normRhythm.includes("on 1") || normRhythm.includes("cross")) {
+        matchRhythm = combined.includes("linea") || combined.includes("on 1") || combined.includes("cross");
+      } else if (normRhythm === "cumbia" || normRhythm.includes("cumbia")) {
+        matchRhythm = combined.includes("cumbia");
+      } else {
+        matchRhythm = combined.includes(normRhythm);
+      }
     }
-    if (normKey === "avanzado" || normKey.includes("avanzado")) {
-      return combined.includes("avanzado") || combined.includes("master");
-    }
-    if (normKey === "multinivel" || normKey.includes("multinivel") || normKey.includes("todos")) {
-      return combined.includes("todos") || combined.includes("multinivel") || combined.includes("social") || combined.includes("cumbia");
-    }
-    return combined.includes(normKey);
+
+    return matchLevel && matchRhythm;
   }
 
   // 1. Filtrar en la tabla semanal (Parrilla)
@@ -2212,7 +2442,7 @@ function applyScheduleLevelFilter(key) {
     }
   });
 
-  // Notificación amigable si no hay clases del nivel en el día móvil activo
+  // Notificación amigable si no hay clases del filtro en el día móvil activo
   const emptyFilterMsg = document.getElementById("day-cards-filter-empty");
   const container = document.getElementById("day-cards-container");
   if (!isAll && visibleMobileCount === 0 && container && !container.innerText.includes("Descanso")) {
@@ -2222,8 +2452,8 @@ function applyScheduleLevelFilter(key) {
       msgEl.className = "col-span-full p-6 text-center rounded-2xl border theme-border bg-slate-900/80 shadow-lg";
       msgEl.innerHTML = `
         <span class="text-3xl block mb-2">🔍</span>
-        <h4 class="font-bold text-white text-base">No hay clases de este nivel el día seleccionado</h4>
-        <p class="text-xs text-slate-400 mt-1">Prueba seleccionando otro día en las pestañas superiores para encontrar tu clase ideal.</p>
+        <h4 class="font-bold text-white text-base">No hay clases con este filtro el día seleccionado</h4>
+        <p class="text-xs text-slate-400 mt-1">Prueba cambiando el nivel o ritmo, o seleccionando otro día en las pestañas superiores.</p>
       `;
       container.appendChild(msgEl);
     }
@@ -2232,8 +2462,12 @@ function applyScheduleLevelFilter(key) {
   }
 }
 
+
 // Exportar globalmente en window para acceso desde cualquier evento del DOM
 window.setScheduleLevelFilter = setScheduleLevelFilter;
+window.setScheduleRhythmFilter = setScheduleRhythmFilter;
+window.applyAllScheduleFilters = applyAllScheduleFilters;
+window.applyScheduleLevelFilter = applyAllScheduleFilters;
 window.filterSchedule = setScheduleLevelFilter;
 window.applyScheduleLevelFilter = applyScheduleLevelFilter;
 window.applyCurrentScheduleFilter = applyScheduleLevelFilter;
@@ -2253,6 +2487,9 @@ window.setSlotLevel = setSlotLevel;
 function renderAllScheduleComponents() {
   renderScheduleTable();
   updateLiveTodayScheduleBanner();
+  if (typeof window !== "undefined" && !window._liveScheduleInterval) {
+    window._liveScheduleInterval = setInterval(updateLiveTodayScheduleBanner, 30000);
+  }
   updateDetailsLegendUI();
 
   // Días de la semana para selección automática inteligente
