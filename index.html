@@ -476,6 +476,126 @@
       background: var(--theme-studio-glow) !important;
     }
 
+    /* Animaciones Cinematográficas del Logo y Reflectores */
+    @keyframes logoIntroSpin {
+      0% {
+        transform: rotate(-360deg) scale(0.85);
+        opacity: 0.3;
+      }
+      70% {
+        transform: rotate(15deg) scale(1.08);
+        opacity: 1;
+      }
+      85% {
+        transform: rotate(-5deg) scale(0.98);
+      }
+      100% {
+        transform: rotate(0deg) scale(1.05);
+        opacity: 1;
+      }
+    }
+
+    @keyframes logoInteractiveSpin {
+      0% {
+        transform: rotate(0deg) scale(1.05);
+      }
+      50% {
+        transform: rotate(190deg) scale(1.15);
+      }
+      80% {
+        transform: rotate(370deg) scale(1.02);
+      }
+      100% {
+        transform: rotate(360deg) scale(1.05);
+      }
+    }
+
+    .hero-logo-intro {
+      animation: logoIntroSpin 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-logo-spinning {
+      animation: logoInteractiveSpin 0.95s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+    }
+
+    /* Reflectores Teatrales Animados (Spotlights) */
+    .stage-spotlight {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      mix-blend-mode: screen;
+      border-radius: 9999px;
+    }
+
+    /* Reflector Izquierdo */
+    .stage-spotlight-left {
+      top: -30%;
+      left: -25%;
+      width: 140%;
+      height: 160%;
+      background: radial-gradient(ellipse at 20% 10%, rgba(245, 158, 11, 0.22) 0%, rgba(217, 119, 6, 0.08) 35%, transparent 70%);
+      transform-origin: 20% 10%;
+      filter: blur(14px);
+      animation: spotlightSwayLeft 6s ease-in-out infinite alternate;
+    }
+
+    /* Reflector Derecho */
+    .stage-spotlight-right {
+      top: -30%;
+      right: -25%;
+      width: 140%;
+      height: 160%;
+      background: radial-gradient(ellipse at 80% 10%, rgba(251, 191, 36, 0.22) 0%, rgba(217, 119, 6, 0.08) 35%, transparent 70%);
+      transform-origin: 80% 10%;
+      filter: blur(14px);
+      animation: spotlightSwayRight 6s ease-in-out infinite alternate 1.5s;
+    }
+
+    /* Reflector Cenital Enfocado */
+    .stage-spotlight-top {
+      top: -45%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120%;
+      height: 170%;
+      background: radial-gradient(ellipse at 50% 15%, rgba(251, 191, 36, 0.26) 0%, rgba(245, 158, 11, 0.06) 45%, transparent 75%);
+      filter: blur(18px);
+      animation: spotlightPulse 3.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes spotlightSwayLeft {
+      0% {
+        transform: rotate(-8deg) scale(0.95);
+        opacity: 0.6;
+      }
+      100% {
+        transform: rotate(8deg) scale(1.08);
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes spotlightSwayRight {
+      0% {
+        transform: rotate(8deg) scale(1.08);
+        opacity: 0.9;
+      }
+      100% {
+        transform: rotate(-8deg) scale(0.95);
+        opacity: 0.6;
+      }
+    }
+
+    @keyframes spotlightPulse {
+      0% {
+        opacity: 0.5;
+        transform: translateX(-50%) scale(0.95);
+      }
+      100% {
+        opacity: 0.85;
+        transform: translateX(-50%) scale(1.05);
+      }
+    }
+
     /* Soporte de Usabilidad Móvil y Safe Area en iOS / Android */
     .safe-area-bottom {
       padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px)) !important;
@@ -637,19 +757,25 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          <!-- Hero Graphic: Emblem Integrated with Studio Lighting (Primero en Móvil, Segundo en Desktop) -->
+          <!-- Hero Graphic: Emblem Integrated with Stage Spotlights & Interactive Spin (Primero en Móvil, Segundo en Desktop) -->
           <div class="order-1 lg:order-2 lg:col-span-5 flex flex-col items-center justify-center mb-2 lg:mb-0">
-            <div class="relative w-44 sm:w-64 md:w-80 lg:w-96 aspect-square flex items-center justify-center group">
+            <div id="hero-logo-wrapper" onclick="spinHeroLogo()" class="relative w-44 sm:w-64 md:w-80 lg:w-96 aspect-square flex items-center justify-center group cursor-pointer" title="¡Toca para girar el medallón!">
+              
+              <!-- Reflectores Teatrales de Escenario (Spotlights) -->
+              <div class="stage-spotlight stage-spotlight-left"></div>
+              <div class="stage-spotlight stage-spotlight-right"></div>
+              <div class="stage-spotlight stage-spotlight-top"></div>
+
               <!-- Iluminación de Estudio Ambiental Detrás del Medallón -->
-              <div id="hero-logo-halo" class="hero-studio-glow absolute -inset-4 sm:-inset-8 rounded-full blur-2xl opacity-40 pointer-events-none"></div>
+              <div id="hero-logo-halo" class="hero-studio-glow absolute -inset-4 sm:-inset-8 rounded-full blur-2xl opacity-50 pointer-events-none transition-all duration-700"></div>
               
               <!-- Imagen del Logotipo Oficial con Sombra Natural Elegante -->
               <div class="relative w-full h-full flex items-center justify-center p-2 z-10">
-                <img id="hero-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Oficial Ritmo Salsero" class="w-full h-full object-contain scale-105 sm:scale-115 transition-transform duration-500 filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.55)]">
+                <img id="hero-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Oficial Ritmo Salsero" class="hero-logo-intro w-full h-full object-contain scale-105 sm:scale-115 transition-transform duration-500 filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)] select-none">
               </div>
 
               <!-- Insignia Distintiva (Salsa & Cumbia) -->
-              <div class="absolute -top-1 sm:-top-2 -right-1 z-20 theme-accent-bg text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-lg shadow-md border theme-accent-border">
+              <div class="absolute -top-1 sm:-top-2 -right-1 z-20 theme-accent-bg text-[10px] sm:text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-lg shadow-md border theme-accent-border pointer-events-none">
                 Salsa & Cumbia
               </div>
             </div>
@@ -778,35 +904,16 @@
           </p>
         </div>
 
-        <!-- ESPACIO DESTACADO: DESCARGA DEL HORARIO (DISPONIBLE EN MÓVIL Y COMPUTADORA) -->
-        <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#0C152E]/95 via-[#132247]/95 to-[#0C152E]/95 border-2 border-amber-400/40 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5 w-full sm:w-auto">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 flex items-center justify-center text-xl shrink-0 shadow-md">
-              📥
-            </div>
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h3 class="font-serif-title font-bold text-white text-sm sm:text-base tracking-wide">
-                  Descargar Horario Oficial
-                </h3>
-                <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold uppercase tracking-widest border border-amber-400/30">
-                  Póster Vertical HD
-                </span>
-              </div>
-              <p class="text-xs text-slate-300 mt-0.5">
-                Guarda la imagen del horario 2×2 en tu celular o compártelo directo a WhatsApp
-              </p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-            <button type="button" onclick="downloadSchedulePngDirectly()" class="btn-gold flex-1 sm:flex-none justify-center py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider font-extrabold flex items-center gap-2 shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer">
-              <span>📥</span> Descargar Imagen
-            </button>
-            <button type="button" onclick="openShareScheduleModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-white/[0.12] hover:border-amber-400/40 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer">
-              <span>📲</span> Compartir
-            </button>
-          </div>
+        <!-- BARRA DISCRETA DE ACCIONES DEL HORARIO (DESCARGA Y COMPARTIR) -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
+          <button type="button" onclick="downloadSchedulePngDirectly()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 text-amber-300 hover:text-amber-200 border border-amber-400/30 hover:border-amber-400/60 text-xs font-semibold shadow-sm transition-all active:scale-95 cursor-pointer" title="Descargar cartel oficial del horario para celular">
+            <span>📥</span>
+            <span>Descargar Horario (PNG)</span>
+          </button>
+          <button type="button" onclick="shareScheduleImageViaWhatsApp()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-emerald-200 border border-emerald-500/30 hover:border-emerald-500/50 text-xs font-semibold shadow-sm transition-all active:scale-95 cursor-pointer" title="Compartir horario directo a WhatsApp">
+            <span>📲</span>
+            <span>Compartir por WhatsApp</span>
+          </button>
         </div>
 
         <!-- CONTROLES COMPLETOS EXCLUSIVOS PARA DESKTOP (PANTALLAS >= 768px) -->
@@ -1900,6 +2007,27 @@
       // renderAllScheduleComponents() en schedule_manager.js gestiona la vista y el día activo
     });
 
+    // Interacción dinámica del Logo Hero (Giro y Destello)
+    function spinHeroLogo() {
+      const img = document.getElementById("hero-logo");
+      const halo = document.getElementById("hero-logo-halo");
+      if (!img) return;
+
+      img.classList.remove("hero-logo-intro", "hero-logo-spinning");
+      void img.offsetWidth; // Force reflow
+      img.classList.add("hero-logo-spinning");
+
+      if (halo) {
+        halo.style.opacity = "0.95";
+        halo.style.transform = "scale(1.25)";
+        setTimeout(() => {
+          halo.style.opacity = "0.5";
+          halo.style.transform = "scale(1)";
+        }, 950);
+      }
+    }
+    window.spinHeroLogo = spinHeroLogo;
+
     // 1. Efecto de Estrellas en el cielo nocturno
     function initTwinkleStars() {
       const container = document.getElementById("stars-container");
@@ -2435,12 +2563,7 @@
         </p>
       </div>
 
-      <!-- Preview miniatura rápida del horario generado -->
-      <div id="share-modal-preview-container" class="rounded-xl overflow-hidden border border-white/[0.1] bg-black/50 p-1 hidden shadow-inner">
-        <img id="share-modal-preview-img" alt="Vista previa del horario" class="w-full h-auto rounded-lg object-contain max-h-[150px]">
-      </div>
-
-      <div class="space-y-2.5 pt-1">
+      <div class="space-y-2.5 pt-2">
         <!-- Opción 1: Enviar imagen directo a WhatsApp -->
         <button type="button" onclick="shareScheduleImageViaWhatsApp()" class="w-full p-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 hover:border-emerald-400 flex items-center justify-between text-left transition-all group cursor-pointer shadow-sm active:scale-95">
           <div class="flex items-center gap-3">
@@ -2453,19 +2576,7 @@
           <span class="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
         </button>
 
-        <!-- Opción 2: Descargar imagen PNG en alta resolución -->
-        <button type="button" onclick="downloadSchedulePngDirectly()" class="w-full p-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-white/[0.1] hover:border-amber-400/50 flex items-center justify-between text-left transition-all group cursor-pointer shadow-sm active:scale-95">
-          <div class="flex items-center gap-3">
-            <span class="text-2xl">📥</span>
-            <div>
-              <span class="block text-xs font-bold text-white group-hover:text-amber-300">Descargar Imagen PNG</span>
-              <span class="block text-[11px] text-slate-400">Guardar en tu galería o fotos (Cartel Vertical 1080×1920 px (Ideal Celular))</span>
-            </div>
-          </div>
-          <span class="text-xs text-slate-400 group-hover:translate-x-1 transition-transform">→</span>
-        </button>
-
-        <!-- Opción 3: Copiar imagen al portapapeles -->
+        <!-- Opción 2: Copiar imagen al portapapeles -->
         <button type="button" onclick="copyScheduleImageToClipboard()" class="w-full p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] flex items-center justify-between text-left transition-all group cursor-pointer active:scale-95">
           <div class="flex items-center gap-3">
             <span class="text-lg">📋</span>

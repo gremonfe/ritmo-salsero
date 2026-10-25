@@ -2182,19 +2182,11 @@ function openShareScheduleModal() {
     modal.classList.remove("hidden");
   }
 
-  // Generar vista previa miniatura en segundo plano
+  // Asegura que el canvas del horario esté listo en memoria
   setTimeout(() => {
     try {
-      const canvas = getOrCreateScheduleCanvas();
-      const previewImg = document.getElementById("share-modal-preview-img");
-      const previewContainer = document.getElementById("share-modal-preview-container");
-      if (previewImg && canvas) {
-        previewImg.src = canvas.toDataURL("image/png");
-        if (previewContainer) previewContainer.classList.remove("hidden");
-      }
-    } catch (e) {
-      console.warn("Vista previa no disponible:", e);
-    }
+      getOrCreateScheduleCanvas();
+    } catch (e) {}
   }, 50);
 }
 window.openShareScheduleModal = openShareScheduleModal;
