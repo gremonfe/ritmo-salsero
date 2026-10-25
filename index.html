@@ -754,7 +754,8 @@
   <script defer src="./assets/firebase_config.js"></script>
   <script defer src="./assets/schedule_manager.js?v=20261025_11"></script>
   <script defer src="./assets/site_config_loader.js?v=20261025_14"></script>
-  <script defer src="./assets/chatbot.js?v=20261025_02"></script>
+  <script defer src="./assets/chatbot.js?v=20261025_03"></script>
+  <script defer src="./assets/digital_pass.js?v=20261025_01"></script>
 </head>
 
 <body class="stars-bg min-h-screen flex flex-col pb-16 md:pb-0">
@@ -2505,11 +2506,19 @@
 
       const message = `¡Hola Ritmo Salsero! 💃🕺\nMi nombre es *${name}*.\nQuiero apartar mi lugar para la clase: *${chosenClass}*.\nAsistencia: *${companion}*.\nMi teléfono: ${phone}.\n¿Podrían confirmarme la disponibilidad en Casa de Cultura Neteotiloyan? ¡Muchas gracias!`;
       
-      const targetPhone = (window.SITE_CONFIG && window.SITE_CONFIG.whatsappNumber ? window.SITE_CONFIG.whatsappNumber : "525512345678").replace(/\D/g, "");
-      const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
-      window.open(whatsappUrl, '_blank');
-      
       closeBookingModal();
+      if (window.RitmoDigitalPass) {
+        window.RitmoDigitalPass.open({
+          name: name,
+          ritmo: chosenClass,
+          asistencia: companion,
+          nivel: "Principiante"
+        });
+      } else {
+        const targetPhone = (window.SITE_CONFIG && window.SITE_CONFIG.whatsappNumber ? window.SITE_CONFIG.whatsappNumber : "525512345678").replace(/\D/g, "");
+        const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+      }
       if (typeof showToastNotification === "function") {
         showToastNotification(`¡Muchas gracias, ${name}! Te hemos conectado con WhatsApp para confirmar tu lugar.`);
       }
