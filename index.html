@@ -97,6 +97,7 @@
       overflow-x: hidden;
       line-height: 1.6;
       transition: background-color 0.4s ease, color 0.4s ease;
+      scroll-behavior: smooth;
     }
 
     * {
@@ -378,10 +379,9 @@
       animation: pulse-subtle 3s infinite ease-in-out;
     }
 
-    /* Optimización de Carga: content-visibility para secciones debajo del pliegue */
+    /* Optimización de Navegación: visibilidad estable para cálculo exacto de scroll en móvil */
     .cv-auto {
-      content-visibility: auto;
-      contain-intrinsic-size: 1px 750px;
+      content-visibility: visible;
     }
 
     /* Scrollspy Nav Highlight */
@@ -2595,8 +2595,10 @@
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').then(() => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
           console.log('[PWA] Service Worker registrado exitosamente.');
+          // Comprobar de inmediato en el servidor si hay una nueva versión publicada
+          if (reg) reg.update().catch(() => {});
         }).catch((err) => {
           console.warn('[PWA] Error registrando Service Worker:', err);
         });
@@ -2729,21 +2731,89 @@
         }
       }, { passive: true });
 
-      // IntersectionObserver para iluminar sección activa en desktop nav
+      // Función para actualizar el botón activo en la barra móvil inferior
+      function updateActiveMobileBottomBar(activeId) {
+        const mobileLinks = document.querySelectorAll('#mobile-bottom-bar a');
+        if (!mobileLinks.length) return;
+
+        let targetHref = `#${activeId}`;
+        if (activeId === 'videos' || activeId === 'promociones' || activeId === 'testimonios') {
+          targetHref = '#ritmos';
+        }
+
+        mobileLinks.forEach((link) => {
+          const href = link.getAttribute('href');
+          const isTarget = href === targetHref;
+          const label = link.querySelector('span:last-child');
+          if (isTarget) {
+            link.classList.remove('text-slate-400');
+            link.classList.add('text-amber-300');
+            if (label) {
+              label.classList.remove('font-medium');
+              label.classList.add('font-bold');
+            }
+          } else {
+            link.classList.remove('text-amber-300');
+            link.classList.add('text-slate-400');
+            if (label) {
+              label.classList.remove('font-bold');
+              label.classList.add('font-medium');
+            }
+          }
+        });
+      }
+
+      // Desplazamiento táctil suave y exacto para la barra inferior móvil
+      const mobileNavLinks = document.querySelectorAll('#mobile-bottom-bar a[href^="#"]');
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (!href) return;
+          const targetId = href.substring(1);
+          e.preventDefault();
+
+          if (targetId === 'inicio') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            history.pushState(null, '', '#inicio');
+            updateActiveMobileBottomBar('inicio');
+            return;
+          }
+
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            const header = document.querySelector('header.sticky');
+            const headerHeight = header ? header.offsetHeight : 76;
+            const elementPosition = targetEl.getBoundingClientRect().top + window.pageYOffset;
+            const offsetPosition = Math.max(0, elementPosition - headerHeight - 10);
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+            history.pushState(null, '', `#${targetId}`);
+            updateActiveMobileBottomBar(targetId);
+          }
+        });
+      });
+
+      // IntersectionObserver para iluminar sección activa en desktop nav y barra móvil
       const sections = document.querySelectorAll('section[id]');
       const navLinks = document.querySelectorAll('#desktop-nav a.nav-link');
-      if ('IntersectionObserver' in window && sections.length && navLinks.length) {
+      if ('IntersectionObserver' in window && sections.length) {
         const observer = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               const currentId = entry.target.getAttribute('id');
-              navLinks.forEach((link) => {
-                if (link.getAttribute('href') === `#${currentId}`) {
-                  link.classList.add('active-nav');
-                } else {
-                  link.classList.remove('active-nav');
-                }
-              });
+              if (navLinks.length) {
+                navLinks.forEach((link) => {
+                  if (link.getAttribute('href') === `#${currentId}`) {
+                    link.classList.add('active-nav');
+                  } else {
+                    link.classList.remove('active-nav');
+                  }
+                });
+              }
+              updateActiveMobileBottomBar(currentId);
             }
           });
         }, { rootMargin: '-20% 0px -60% 0px' });
@@ -3008,13 +3078,13 @@
 
   <!-- BARRA DE NAVEGACIÓN INFERIOR NATIVA (MÓVIL) -->
   <nav id="mobile-bottom-bar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#070B19]/92 backdrop-blur-xl border-t border-white/[0.08] px-2 py-1 flex items-center justify-around shadow-2xl safe-area-bottom">
-    <a href="#inicio" class="flex flex-col items-center justify-center py-1 px-3 min-w-[56px] min-h-[44px] text-slate-400 hover:text-white transition-colors">
+    <a href="#inicio" class="flex flex-col items-center justify-center py-1 px-3 min-w-[56px] min-h-[44px] text-amber-300 transition-colors">
       <span class="text-base leading-none">🌟</span>
-      <span class="text-[10px] font-medium mt-1">Inicio</span>
+      <span class="text-[10px] font-bold mt-1">Inicio</span>
     </a>
-    <a href="#horarios" class="flex flex-col items-center justify-center py-1 px-3 min-w-[56px] min-h-[44px] text-amber-300 font-bold transition-colors">
+    <a href="#horarios" class="flex flex-col items-center justify-center py-1 px-3 min-w-[56px] min-h-[44px] text-slate-400 hover:text-white transition-colors">
       <span class="text-base leading-none">📅</span>
-      <span class="text-[10px] font-bold mt-1">Horarios</span>
+      <span class="text-[10px] font-medium mt-1">Horarios</span>
     </a>
     <a href="#ritmos" class="flex flex-col items-center justify-center py-1 px-3 min-w-[56px] min-h-[44px] text-slate-400 hover:text-white transition-colors">
       <span class="text-base leading-none">💃</span>
