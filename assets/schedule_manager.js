@@ -322,7 +322,7 @@ function refreshAllRapidosUI() {
   });
 }
 
-const STORAGE_KEY = "ritmo_salsero_schedule_v8";
+const STORAGE_KEY = "ritmo_salsero_schedule_v9";
 
 // Current Active State
 let currentSchedule = loadScheduleData();
@@ -1758,10 +1758,13 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
     drawRitmoSunEmblem(ctx, emblemX, emblemY, emblemSize);
   }
 
-  // Título: RITMO SALSERO (Elegante dorado champán)
+  // Tipografía moderna, redondeada y amigable para la vista (Plus Jakarta Sans / Clean Modern UI)
+  const FONT_FRIENDLY = "'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+
+  // Título: RITMO SALSERO (Elegante dorado champán, nítido y amigable)
   ctx.save();
   ctx.textAlign = "center";
-  ctx.font = "bold 54px serif";
+  ctx.font = "800 52px " + FONT_FRIENDLY;
   const titleGrad = ctx.createLinearGradient(W / 2 - 240, 190, W / 2 + 240, 235);
   titleGrad.addColorStop(0, "#FFF9E6");
   titleGrad.addColorStop(0.4, "#E5B84B");
@@ -1772,14 +1775,14 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   ctx.shadowBlur = 14;
   ctx.fillText("RITMO SALSERO", W / 2, 230);
 
-  // Eslogan sobrio
-  ctx.font = "bold 16px sans-serif";
+  // Eslogan sobrio y moderno
+  ctx.font = "700 15px " + FONT_FRIENDLY;
   ctx.fillStyle = "#D4AF37";
   ctx.shadowBlur = 4;
   ctx.fillText("ACADEMIA DE BAILE • SALSA & CUMBIA", W / 2, 264);
 
   // Sede Oficial sutil y clara
-  ctx.font = "15px sans-serif";
+  ctx.font = "500 14px " + FONT_FRIENDLY;
   ctx.fillStyle = "#CBD5E1";
   ctx.shadowBlur = 0;
   ctx.fillText("📍 Casa de Cultura Neteotiloyan • San Martín de las Pirámides", W / 2, 296);
@@ -1822,11 +1825,11 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   if (ctx.setLineDash) ctx.setLineDash([]);
 
   ctx.textAlign = "center";
-  ctx.font = "bold 21px serif";
+  ctx.font = "800 20px " + FONT_FRIENDLY;
   ctx.fillStyle = "#F3CA65";
   ctx.fillText("🌙  MIÉRCOLES  •  DESCANSO SEMANAL", W / 2, miercolesY + 31);
 
-  ctx.font = "14px sans-serif";
+  ctx.font = "500 14px " + FONT_FRIENDLY;
   ctx.fillStyle = "#94A3B8";
   ctx.fillText("Día sin clases presenciales  •  Recarga de energía para retomar Jueves y Viernes", W / 2, miercolesY + 53);
   ctx.restore();
@@ -1835,7 +1838,7 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   dayConfigs.forEach(dConf => {
     const dayData = currentSchedule.days ? currentSchedule.days[dConf.dayIndex] : null;
     if (!dayData || !dayData.classes) return;
-    render2x2DayCardOnCanvas(ctx, dConf.x, dConf.y, dConf.width, dConf.height, dConf.name, dayData, slots);
+    render2x2DayCardOnCanvas(ctx, dConf.x, dConf.y, dConf.width, dConf.height, dConf.name, dayData, slots, FONT_FRIENDLY);
   });
 
   // 5. PIE DE PÁGINA / MARCA DE AGUA ELEGANTE
@@ -1848,11 +1851,11 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   ctx.stroke();
 
   ctx.textAlign = "center";
-  ctx.font = "bold 16px sans-serif";
+  ctx.font = "700 15px " + FONT_FRIENDLY;
   ctx.fillStyle = "#E5B84B";
   ctx.fillText("✨ RITMO SALSERO  •  ACADEMIA DE BAILE  •  SAN MARTÍN DE LAS PIRÁMIDES ✨", W / 2, 1838);
 
-  ctx.font = "14px sans-serif";
+  ctx.font = "500 14px " + FONT_FRIENDLY;
   ctx.fillStyle = "#94A3B8";
   ctx.fillText("Informes e inscripciones por WhatsApp  •  ¡Aprende a bailar y vive el ritmo!", W / 2, 1864);
   ctx.restore();
@@ -1861,7 +1864,8 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
 /**
  * Dibuja una tarjeta de día completa en cuadrícula 2x2 (480px ancho x 660px alto)
  */
-function render2x2DayCardOnCanvas(ctx, x, y, width, height, dayName, dayData, slots) {
+function render2x2DayCardOnCanvas(ctx, x, y, width, height, dayName, dayData, slots, fontFriendly) {
+  const FF = fontFriendly || "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif";
   ctx.save();
 
   // Contenedor del Día (Obsidiana con borde dorado fino)
@@ -1875,13 +1879,13 @@ function render2x2DayCardOnCanvas(ctx, x, y, width, height, dayName, dayData, sl
   ctx.fill();
   ctx.stroke();
 
-  // Cabecera del Día
-  ctx.font = "bold 30px serif";
+  // Cabecera del Día (Amigable y nítida)
+  ctx.font = "800 28px " + FF;
   ctx.fillStyle = "#F3CA65";
   ctx.textAlign = "left";
   ctx.fillText("📅 " + dayName, x + 24, y + 40);
 
-  ctx.font = "bold 13px sans-serif";
+  ctx.font = "700 13px " + FF;
   ctx.fillStyle = "#94A3B8";
   ctx.textAlign = "right";
   ctx.fillText("2 Clases • 7 & 8 PM", x + width - 24, y + 38);
@@ -1908,19 +1912,15 @@ function render2x2DayCardOnCanvas(ctx, x, y, width, height, dayName, dayData, sl
     if (!classItem) return;
 
     const boxY = y + 70 + slotIdx * (boxH + gap);
-    render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, slot.time);
+    render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, slot.time, FF);
   });
 }
 
 /**
- * Dibuja una sub-tarjeta de clase con espacio generoso:
- * 1. Horario arriba
- * 2. Icono y Nombre del Baile grandes (32px)
- * 3. Enfoque o subtítulo concreto
- * 4. Insignia de Nivel amplia y destacada (botón/píldora centrada)
- * 5. Reafirmación de asistencia
+ * Dibuja una sub-tarjeta de clase con espacio generoso y tipografía amigable
  */
-function render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, timeStr) {
+function render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, timeStr, fontFriendly) {
+  const FF = fontFriendly || "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif";
   ctx.save();
 
   const normTitle = (classItem.title || "").toLowerCase();
@@ -1977,20 +1977,20 @@ function render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, timeS
 
   // 1. Horario en la parte superior izquierda
   ctx.textAlign = "left";
-  ctx.font = "bold 17px sans-serif";
+  ctx.font = "700 17px " + FF;
   ctx.fillStyle = "#E2E8F0";
   ctx.fillText("⏰ " + timeStr, boxX + 20, boxY + 36);
 
-  // 2. Nombre del Baile + Icono en tipografía grande y clara (32px serif)
+  // 2. Nombre del Baile + Icono en tipografía grande, amigable y clara
   ctx.font = "32px sans-serif";
   ctx.fillText(classItem.icon || "💃", boxX + 20, boxY + 94);
 
-  ctx.font = "bold 32px serif";
+  ctx.font = "800 30px " + FF;
   ctx.fillStyle = "#FFFFFF";
   ctx.fillText(classItem.title || "Salsa", boxX + 66, boxY + 94);
 
   // 3. Subtítulo / Enfoque sutil en tono dorado suave
-  ctx.font = "bold 14px sans-serif";
+  ctx.font = "700 14px " + FF;
   ctx.fillStyle = "#D4AF37";
   const focusText = classItem.focus ? classItem.focus : rhythmTag;
   ctx.fillText(focusText, boxX + 22, boxY + 130);
@@ -2009,13 +2009,13 @@ function render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, timeS
   ctx.fill();
   ctx.stroke();
 
-  ctx.font = "bold 16px sans-serif";
+  ctx.font = "800 15px " + FF;
   ctx.fillStyle = badgeText;
   ctx.textAlign = "center";
   ctx.fillText(badgeStr, badgeX + badgeW / 2, badgeY + 29);
 
   // 5. Reafirmación inferior de asistencia
-  ctx.font = "13px sans-serif";
+  ctx.font = "500 13px " + FF;
   ctx.fillStyle = "#64748B";
   ctx.textAlign = "center";
   ctx.fillText("✓ Asiste sin pareja  •  ✓ Casa de Cultura", boxX + boxW / 2, boxY + 236);
