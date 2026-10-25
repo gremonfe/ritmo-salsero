@@ -753,7 +753,7 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
   <script defer src="./assets/firebase_config.js"></script>
   <script defer src="./assets/schedule_manager.js?v=20261025_11"></script>
-  <script defer src="./assets/site_config_loader.js?v=20261025_13"></script>
+  <script defer src="./assets/site_config_loader.js?v=20261025_14"></script>
   <script defer src="./assets/chatbot.js?v=20261025_02"></script>
 </head>
 
@@ -2701,8 +2701,12 @@
         if (!mobileLinks.length) return;
 
         let targetHref = `#${activeId}`;
-        if (activeId === 'videos' || activeId === 'promociones' || activeId === 'testimonios') {
-          targetHref = '#ritmos';
+        const hasDirectMatch = Array.from(mobileLinks).some(l => l.getAttribute('href') === targetHref);
+        if (!hasDirectMatch) {
+          if (activeId === 'videos' || activeId === 'promociones' || activeId === 'testimonios') {
+            const ritmosLink = Array.from(mobileLinks).find(l => l.getAttribute('href') === '#ritmos');
+            if (ritmosLink) targetHref = '#ritmos';
+          }
         }
 
         mobileLinks.forEach((link) => {

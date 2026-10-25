@@ -935,6 +935,81 @@ function applySiteConfigToDOM(config = null) {
       faqSection.style.display = "none";
     }
   }
+
+  // 14. Barra de Navegación Inferior Móvil Dinámica (Oculta botones de secciones desactivadas)
+  updateMobileBottomBar(cfg);
+}
+
+/**
+ * Sincroniza dinámicamente la barra de navegación inferior móvil.
+ * Si una sección (como Ritmos) es desactivada en el panel, el botón se oculta
+ * automáticamente y se reemplaza por otra sección activa (Maestro / Precios).
+ */
+function updateMobileBottomBar(cfg) {
+  const bar = document.getElementById("mobile-bottom-bar");
+  if (!bar) return;
+
+  const isSched = cfg.scheduleSectionEnabled !== false;
+  const isRitmos = cfg.ritmosSectionEnabled !== false;
+  const isTeacher = cfg.teacherSectionEnabled !== false;
+  const isPricing = cfg.pricingSectionEnabled !== false;
+  const isVenue = cfg.venueSectionEnabled !== false;
+
+  const items = [
+    { id: "inicio", href: "#inicio", icon: "🌟", label: "Inicio" }
+  ];
+
+  if (isSched) {
+    items.push({ id: "horarios", href: "#horarios", icon: "📅", label: "Horarios" });
+  }
+
+  if (isRitmos) {
+    items.push({ id: "ritmos", href: "#ritmos", icon: "💃", label: "Ritmos" });
+  } else if (isTeacher) {
+    items.push({ id: "profesor", href: "#profesor", icon: "👨‍🏫", label: "Maestro" });
+  } else if (isPricing) {
+    items.push({ id: "precios", href: "#precios", icon: "💰", label: "Precios" });
+  }
+
+  if (isVenue) {
+    items.push({ id: "ubicacion", href: "#ubicacion", icon: "📍", label: "Sede" });
+  } else if (items.length < 4 && isPricing && !items.some(i => i.id === "precios")) {
+    items.push({ id: "precios", href: "#precios", icon: "💰", label: "Precios" });
+  }
+
+  bar.innerHTML = items.map((item, idx) => `
+    <a href="${item.href}" class="flex flex-col items-center justify-center py-1 px-3 min-w-[56px] min-h-[44px] ${idx === 0 ? 'text-amber-300' : 'text-slate-400 hover:text-white'} transition-colors">
+      <span class="text-base leading-none">${item.icon}</span>
+      <span class="text-[10px] ${idx === 0 ? 'font-bold' : 'font-medium'} mt-1">${item.label}</span>
+    </a>
+  `).join("");
+
+  // Vincular eventos táctiles suaves
+  bar.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (!href) return;
+      const targetId = href.substring(1);
+      e.preventDefault();
+
+      if (targetId === 'inicio') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        history.pushState(null, '', '#inicio');
+        if (typeof updateActiveMobileBottomBar === 'function') updateActiveMobileBottomBar('inicio');
+        return;
+      }
+
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        const header = document.querySelector('header.sticky');
+        const headerHeight = header ? header.offsetHeight : 76;
+        const targetPosition = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+        window.scrollTo({ top: Math.max(0, targetPosition), behavior: 'smooth' });
+        history.pushState(null, '', `#${targetId}`);
+        if (typeof updateActiveMobileBottomBar === 'function') updateActiveMobileBottomBar(targetId);
+      }
+    });
+  });
 }
 
 /**
