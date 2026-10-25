@@ -322,7 +322,7 @@ function refreshAllRapidosUI() {
   });
 }
 
-const STORAGE_KEY = "ritmo_salsero_schedule_v3";
+const STORAGE_KEY = "ritmo_salsero_schedule_v4";
 
 // Current Active State
 let currentSchedule = loadScheduleData();
@@ -1686,32 +1686,32 @@ function drawRitmoSunEmblem(ctx, x, y, size) {
  */
 function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   const W = canvas.width;
-  const H = canvas.height;
+  const H = canvas.height; // 1420 px
 
-  // 1. FONDO DEGRADADO NOCTURNO PROFUNDO
+  // 1. FONDO DEGRADADO NOCTURNO PROFUNDO (OBSIDIAN & GOLD)
   const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
   bgGrad.addColorStop(0, "#040714");
-  bgGrad.addColorStop(0.25, "#081229");
-  bgGrad.addColorStop(0.65, "#060E21");
-  bgGrad.addColorStop(1, "#02040A");
+  bgGrad.addColorStop(0.3, "#08132B");
+  bgGrad.addColorStop(0.7, "#060E22");
+  bgGrad.addColorStop(1, "#03060E");
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
   // Halo de luz dorada ambiental superior
-  const ambient = ctx.createRadialGradient(W / 2, 220, 60, W / 2, 250, 1100);
-  ambient.addColorStop(0, "rgba(229, 184, 75, 0.18)");
-  ambient.addColorStop(0.5, "rgba(229, 184, 75, 0.04)");
+  const ambient = ctx.createRadialGradient(W / 2, 200, 50, W / 2, 240, 1100);
+  ambient.addColorStop(0, "rgba(229, 184, 75, 0.20)");
+  ambient.addColorStop(0.5, "rgba(229, 184, 75, 0.05)");
   ambient.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = ambient;
   ctx.fillRect(0, 0, W, H);
 
   // Puntos estelares sutiles en el fondo
   ctx.save();
-  ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
   const starSeeds = [
-    [150, 120, 2], [320, 240, 1.5], [600, 100, 2.5], [920, 190, 1.5],
-    [1200, 80, 2], [1450, 220, 1.5], [1780, 130, 2.5], [2100, 200, 1.8],
-    [2300, 90, 2], [100, 900, 1.5], [2250, 850, 2], [1150, 1480, 2]
+    [120, 100, 2], [310, 220, 1.5], [580, 90, 2.5], [890, 180, 1.5],
+    [1200, 75, 2], [1480, 210, 1.5], [1750, 110, 2.5], [2120, 190, 1.8],
+    [2280, 85, 2], [90, 850, 1.5], [2280, 800, 2], [1180, 1380, 2]
   ];
   starSeeds.forEach(([sx, sy, sr]) => {
     ctx.beginPath();
@@ -1729,16 +1729,16 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   borderGrad.addColorStop(0.7, "#99711A");
   borderGrad.addColorStop(1, "#FDF3C7");
   ctx.strokeStyle = borderGrad;
-  drawCanvasRoundRect(ctx, 35, 35, W - 70, H - 70, 28);
+  drawCanvasRoundRect(ctx, 35, 35, W - 70, H - 70, 26);
   ctx.stroke();
 
   // Marco interior fino
   ctx.lineWidth = 1.5;
   ctx.strokeStyle = "rgba(229, 184, 75, 0.45)";
-  drawCanvasRoundRect(ctx, 48, 48, W - 96, H - 96, 22);
+  drawCanvasRoundRect(ctx, 48, 48, W - 96, H - 96, 20);
   ctx.stroke();
 
-  // Acentos en las esquinas
+  // Acentos en las 4 esquinas
   const drawCornerAccent = (cx, cy) => {
     ctx.save();
     ctx.fillStyle = "#E5B84B";
@@ -1763,21 +1763,21 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
       ctx.save();
       ctx.shadowColor = "rgba(0, 0, 0, 0.7)";
       ctx.shadowBlur = 18;
-      ctx.drawImage(logoImg, 80, 52, 195, 195);
+      ctx.drawImage(logoImg, 75, 55, 175, 175);
       ctx.restore();
     } catch (e) {
-      drawRitmoSunEmblem(ctx, 80, 52, 195);
+      drawRitmoSunEmblem(ctx, 75, 55, 175);
     }
   } else {
-    drawRitmoSunEmblem(ctx, 80, 52, 195);
+    drawRitmoSunEmblem(ctx, 75, 55, 175);
   }
 
   // Título Principal de la Academia
   ctx.save();
-  const titleX = 300;
+  const titleX = 280;
   
   // Nombre de la academia
-  ctx.font = "bold 64px serif";
+  ctx.font = "bold 66px serif";
   const titleGrad = ctx.createLinearGradient(titleX, 70, titleX + 650, 140);
   titleGrad.addColorStop(0, "#FFF9E6");
   titleGrad.addColorStop(0.35, "#F3CA65");
@@ -1786,62 +1786,52 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   ctx.fillStyle = titleGrad;
   ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
   ctx.shadowBlur = 16;
-  ctx.fillText("RITMO SALSERO", titleX, 126);
+  ctx.fillText("RITMO SALSERO", titleX, 122);
 
   // Eslogan de la academia
   ctx.font = "bold 20px sans-serif";
   ctx.fillStyle = "#E5B84B";
   ctx.shadowBlur = 6;
-  ctx.fillText("ACADEMIA DE BAILE • SALSA & CUMBIA", titleX + 4, 164);
+  ctx.fillText("ACADEMIA DE BAILE • SALSA & CUMBIA", titleX + 4, 160);
 
   // Título del programa oficial
-  ctx.font = "bold 30px sans-serif";
+  ctx.font = "bold 28px sans-serif";
   ctx.fillStyle = "#FFFFFF";
   ctx.shadowBlur = 10;
-  ctx.fillText("HORARIO OFICIAL DE CLASES PRESENCIALES", titleX + 4, 212);
+  ctx.fillText("HORARIO OFICIAL DE CLASES PRESENCIALES", titleX + 4, 204);
   ctx.restore();
 
-  // Badges informativos en la cabecera derecha
-  const rightBadgeX = 1620;
-  const rightBadgeW = 700;
+  // Único Badge Elegante en la cabecera derecha: Sede Oficial (Sin 'clases desde cero ambiente familiar')
+  const rightBadgeX = 1600;
+  const rightBadgeW = 725;
+  const rightBadgeH = 88;
+  const rightBadgeY = 88;
   
-  // Badge 1: Sede
   ctx.save();
-  ctx.fillStyle = "rgba(12, 22, 48, 0.9)";
-  ctx.strokeStyle = "rgba(229, 184, 75, 0.45)";
+  ctx.fillStyle = "rgba(12, 22, 48, 0.92)";
+  ctx.strokeStyle = "rgba(229, 184, 75, 0.55)";
   ctx.lineWidth = 1.5;
-  drawCanvasRoundRect(ctx, rightBadgeX, 72, rightBadgeW, 64, 14);
+  drawCanvasRoundRect(ctx, rightBadgeX, rightBadgeY, rightBadgeW, rightBadgeH, 16);
   ctx.fill();
   ctx.stroke();
 
-  ctx.font = "bold 18px sans-serif";
+  ctx.font = "bold 20px sans-serif";
   ctx.fillStyle = "#FDE68A";
-  ctx.fillText("📍 SEDE: Casa de Cultura Neteotiloyan", rightBadgeX + 22, 100);
-  ctx.font = "15px sans-serif";
+  ctx.fillText("📍 SEDE: Casa de Cultura Neteotiloyan", rightBadgeX + 26, rightBadgeY + 36);
+  
+  ctx.font = "16px sans-serif";
   ctx.fillStyle = "#CBD5E1";
-  ctx.fillText("Av. 16 de Septiembre s/n, San Martín de las Pirámides", rightBadgeX + 22, 123);
-
-  // Badge 2: Filosofía & WhatsApp
-  drawCanvasRoundRect(ctx, rightBadgeX, 148, rightBadgeW, 64, 14);
-  ctx.fill();
-  ctx.stroke();
-
-  ctx.font = "bold 18px sans-serif";
-  ctx.fillStyle = "#25D366";
-  ctx.fillText("💬 CONTACTO & REGISTRO DIRECTO POR WHATSAPP", rightBadgeX + 22, 177);
-  ctx.font = "15px sans-serif";
-  ctx.fillStyle = "#CBD5E1";
-  ctx.fillText("¡Clases desde cero! Sin pareja obligatoria • Ambiente familiar", rightBadgeX + 22, 199);
+  ctx.fillText("Av. 16 de Septiembre s/n, San Martín de las Pirámides, Edo. Méx.", rightBadgeX + 26, rightBadgeY + 65);
   ctx.restore();
 
-  // 4. PARRILLA / TABLA DE HORARIOS
-  const startY = 270;
-  const colTimeW = 320;
+  // 4. PARRILLA DE HORARIOS (Rediseñada para ocupar armoniosamente el lienzo sin footer abajo)
+  const startY = 260;
+  const colTimeW = 300;
   const gap = 16;
   const numDays = 5;
   const startX = 75;
-  const totalTableW = W - 150;
-  const colDayW = Math.floor((totalTableW - colTimeW - (numDays * gap)) / numDays);
+  const totalTableW = W - 150; // 2250 px
+  const colDayW = Math.floor((totalTableW - colTimeW - (numDays * gap)) / numDays); // ~374 px
 
   // 4.1 Encabezados de Columna
   ctx.save();
@@ -1880,7 +1870,7 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
     { label: "8:00 PM", sublabel: "a 9:00 PM", duration: "60 minutos", time: "8:00 PM a 9:00 PM" }
   ];
 
-  const slotH = 460;
+  const slotH = 490; // Mayor altura para llenar elegantemente el canvas
   const slotGap = 20;
 
   slots.forEach((slot, slotIndex) => {
@@ -1896,22 +1886,22 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
     ctx.stroke();
 
     // Texto de la hora
-    ctx.font = "bold 44px serif";
+    ctx.font = "bold 46px serif";
     ctx.fillStyle = "#FDE68A";
     ctx.textAlign = "center";
-    ctx.fillText(slot.label, startX + colTimeW / 2, rowY + 175);
+    ctx.fillText(slot.label, startX + colTimeW / 2, rowY + 185);
 
-    ctx.font = "bold 22px sans-serif";
+    ctx.font = "bold 24px sans-serif";
     ctx.fillStyle = "#94A3B8";
-    ctx.fillText(slot.sublabel, startX + colTimeW / 2, rowY + 220);
+    ctx.fillText(slot.sublabel, startX + colTimeW / 2, rowY + 235);
 
     // Duración
     ctx.fillStyle = "rgba(229, 184, 75, 0.16)";
-    drawCanvasRoundRect(ctx, startX + 45, rowY + 265, colTimeW - 90, 42, 10);
+    drawCanvasRoundRect(ctx, startX + 45, rowY + 285, colTimeW - 90, 44, 10);
     ctx.fill();
     ctx.font = "bold 16px sans-serif";
     ctx.fillStyle = "#F5D580";
-    ctx.fillText("⏱️ " + slot.duration, startX + colTimeW / 2, rowY + 292);
+    ctx.fillText("⏱️ " + slot.duration, startX + colTimeW / 2, rowY + 313);
     ctx.restore();
 
     // Columnas de Días
@@ -1932,20 +1922,20 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
         if (ctx.setLineDash) ctx.setLineDash([]);
 
         ctx.textAlign = "center";
-        ctx.font = "54px sans-serif";
-        ctx.fillText("🌙", dx + colDayW / 2, rowY + 160);
+        ctx.font = "56px sans-serif";
+        ctx.fillText("🌙", dx + colDayW / 2, rowY + 175);
 
         ctx.font = "bold 26px serif";
         ctx.fillStyle = "#CBD5E1";
-        ctx.fillText("DÍA DE DESCANSO", dx + colDayW / 2, rowY + 225);
+        ctx.fillText("DÍA DE DESCANSO", dx + colDayW / 2, rowY + 245);
 
         ctx.font = "bold 17px sans-serif";
         ctx.fillStyle = "#94A3B8";
-        ctx.fillText("Sin clases presenciales hoy", dx + colDayW / 2, rowY + 265);
+        ctx.fillText("Sin clases presenciales hoy", dx + colDayW / 2, rowY + 285);
 
         ctx.font = "15px sans-serif";
         ctx.fillStyle = "#64748B";
-        ctx.fillText("¡Te esperamos con todo el ritmo!", dx + colDayW / 2, rowY + 300);
+        ctx.fillText("¡Te esperamos con todo el ritmo!", dx + colDayW / 2, rowY + 320);
         ctx.restore();
       } else {
         // Clase programada
@@ -1972,43 +1962,11 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
     }
   });
 
-  // 5. PIE DE PÁGINA INFORMATIVO
-  const footerY = 1350;
-  ctx.save();
-  ctx.fillStyle = "rgba(8, 15, 34, 0.95)";
-  ctx.strokeStyle = "rgba(229, 184, 75, 0.6)";
-  ctx.lineWidth = 2;
-  drawCanvasRoundRect(ctx, startX, footerY, totalTableW, 70, 16);
-  ctx.fill();
-  ctx.stroke();
-
-  const phone = (window.siteConfig && (window.siteConfig.whatsappDisplay || window.siteConfig.whatsappNumber))
-    || (window.SITE_CONFIG && window.SITE_CONFIG.contact && window.SITE_CONFIG.contact.whatsapp)
-    || "55 1234 5678";
-
-  // WhatsApp Pill destacado en verde oficial
-  ctx.fillStyle = "#25D366";
-  ctx.font = "bold 22px sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText("💬 WHATSAPP OFICIAL:", startX + 30, footerY + 43);
-
-  ctx.font = "bold 24px sans-serif";
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(phone, startX + 295, footerY + 43);
-
-  ctx.font = "bold 16px sans-serif";
-  ctx.fillStyle = "#FDE68A";
-  ctx.fillText("• ¡Pide tu Clase Muestra!", startX + 495, footerY + 43);
-
-  ctx.textAlign = "right";
-  ctx.font = "bold 18px sans-serif";
-  ctx.fillStyle = "#E2E8F0";
-  ctx.fillText("📍 Casa de Cultura • San Martín de las Pirámides • ritmo-salsero.web.app", startX + totalTableW - 30, footerY + 43);
-  ctx.restore();
+  // NOTA: Se eliminó completamente la barra inferior de informes y reservaciones según lo solicitado.
 }
 
 /**
- * Dibuja una tarjeta individual de clase en el Canvas de alta resolución
+ * Dibuja una tarjeta individual de clase en el Canvas de alta resolución (Rediseñada, limpia y sin redundancias)
  */
 function renderClassCardOnCanvas(ctx, x, y, width, height, classItem, dayName, timeStr) {
   ctx.save();
@@ -2066,105 +2024,101 @@ function renderClassCardOnCanvas(ctx, x, y, width, height, classItem, dayName, t
     accentColor = "#22D3EE";
   }
 
-  // Fondo de la tarjeta
+  // Fondo de la tarjeta con gradiente elegante
   const cardGrad = ctx.createLinearGradient(x, y, x + width, y + height);
   cardGrad.addColorStop(0, bgGradStart);
   cardGrad.addColorStop(1, bgGradEnd);
   ctx.fillStyle = cardGrad;
   ctx.strokeStyle = borderColor;
   ctx.lineWidth = 2.5;
-  drawCanvasRoundRect(ctx, x, y, width, height, 18);
+  drawCanvasRoundRect(ctx, x, y, width, height, 20);
   ctx.fill();
   ctx.stroke();
 
   // Badge de Nivel (Píldora superior)
   const badgeStr = classItem.badge || classItem.level || "Nivel Base";
   ctx.font = "bold 15px sans-serif";
-  const badgeWidth = Math.min(width - 90, ctx.measureText(badgeStr.toUpperCase()).width + 24);
+  const badgeWidth = Math.min(width - 90, ctx.measureText(badgeStr.toUpperCase()).width + 26);
 
   ctx.fillStyle = badgeBg;
   ctx.strokeStyle = borderColor;
   ctx.lineWidth = 1;
-  drawCanvasRoundRect(ctx, x + 20, y + 22, badgeWidth, 32, 8);
+  drawCanvasRoundRect(ctx, x + 22, y + 24, badgeWidth, 34, 10);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = badgeText;
   ctx.textAlign = "left";
-  ctx.fillText(badgeStr.toUpperCase(), x + 32, y + 43);
+  ctx.fillText(badgeStr.toUpperCase(), x + 35, y + 47);
 
-  // Icono en esquina derecha
-  ctx.font = "28px sans-serif";
+  // Icono en esquina superior derecha
+  ctx.font = "32px sans-serif";
   ctx.textAlign = "right";
-  ctx.fillText(classItem.icon || "💃", x + width - 24, y + 46);
+  ctx.fillText(classItem.icon || "💃", x + width - 24, y + 50);
 
   // Título de la disciplina
   ctx.textAlign = "left";
-  ctx.font = "bold 34px serif";
+  ctx.font = "bold 38px serif";
   ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(classItem.title || "Salsa", x + 22, y + 105);
+  ctx.fillText(classItem.title || "Salsa", x + 24, y + 115);
 
   // Subtítulo de enfoque
-  ctx.font = "bold 17px sans-serif";
+  ctx.font = "bold 18px sans-serif";
   ctx.fillStyle = accentColor;
   const focusText = classItem.focus ? "Enfoque: " + classItem.focus : (classItem.level || "");
-  ctx.fillText(focusText, x + 22, y + 138);
+  ctx.fillText(focusText, x + 24, y + 152);
 
   // Línea divisoria fina
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(x + 22, y + 158);
-  ctx.lineTo(x + width - 22, y + 158);
+  ctx.moveTo(x + 24, y + 175);
+  ctx.lineTo(x + width - 24, y + 175);
   ctx.stroke();
 
-  // Puntos clave de la clase (hasta 3)
+  // Descripción concreta de la clase
+  if (classItem.desc) {
+    ctx.font = "italic 16px sans-serif";
+    ctx.fillStyle = "#E2E8F0";
+    let descLine = classItem.desc;
+    if (ctx.measureText(descLine).width > width - 48) {
+      while (descLine.length > 10 && ctx.measureText(descLine + "…").width > width - 48) {
+        descLine = descLine.slice(0, -1);
+      }
+      descLine += "…";
+    }
+    ctx.fillText(descLine, x + 24, y + 210);
+  }
+
+  // Puntos clave de la clase (hasta 3 puntos concretos)
   const points = (classItem.points && classItem.points.length > 0)
     ? classItem.points
     : ["Técnica y paso básico", "Musicalidad y ritmo", "Baile social en pareja"];
 
-  ctx.font = "15px sans-serif";
-  ctx.fillStyle = "#E2E8F0";
-  let pointY = y + 195;
+  ctx.font = "16px sans-serif";
+  let pointY = y + 258;
   points.slice(0, 3).forEach((pt) => {
     let line = pt;
-    if (ctx.measureText(line).width > width - 60) {
-      while (line.length > 10 && ctx.measureText(line + "…").width > width - 60) {
+    if (ctx.measureText(line).width > width - 65) {
+      while (line.length > 10 && ctx.measureText(line + "…").width > width - 65) {
         line = line.slice(0, -1);
       }
       line += "…";
     }
+    // Viñeta distintiva
     ctx.fillStyle = accentColor;
-    ctx.fillText("•", x + 24, pointY);
+    ctx.beginPath();
+    ctx.arc(x + 30, pointY - 5, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+
     ctx.fillStyle = "#CBD5E1";
-    ctx.fillText(line, x + 40, pointY);
-    pointY += 34;
+    ctx.fillText(line, x + 44, pointY);
+    pointY += 40;
   });
-
-  // Pie de la tarjeta: Día y Horario
-  const cardFooterY = y + height - 26;
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
-  ctx.beginPath();
-  ctx.moveTo(x + 22, cardFooterY - 24);
-  ctx.lineTo(x + width - 22, cardFooterY - 24);
-  ctx.stroke();
-
-  ctx.font = "bold 15px sans-serif";
-  ctx.fillStyle = "#94A3B8";
-  ctx.fillText(dayName, x + 24, cardFooterY);
-
-  if (timeStr) {
-    ctx.textAlign = "right";
-    ctx.fillStyle = "#FDE68A";
-    ctx.fillText("⏰ " + timeStr, x + width - 24, cardFooterY);
-  }
 
   ctx.restore();
 }
 
-/**
- * Comprueba si una imagen cargada puede utilizarse en Canvas sin contaminarlo (tainting)
- */
 function canUseImageWithoutTainting(img) {
   if (!img || !img.complete || img.naturalWidth === 0) return false;
   if (window.location.protocol === "file:") return false; // file:// siempre contamina el canvas en navegadores
@@ -2259,7 +2213,7 @@ function downloadDynamicScheduleImage() {
 function getOrCreateScheduleCanvas() {
   const canvas = document.createElement("canvas");
   canvas.width = 2400;
-  canvas.height = 1550;
+  canvas.height = 1420;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
@@ -2274,7 +2228,7 @@ function getOrCreateScheduleCanvas() {
   } catch (err) {
     const freshCanvas = document.createElement("canvas");
     freshCanvas.width = 2400;
-    freshCanvas.height = 1550;
+    freshCanvas.height = 1420;
     const freshCtx = freshCanvas.getContext("2d");
     renderScheduleCanvasContent(freshCanvas, freshCtx, null);
     return freshCanvas;
