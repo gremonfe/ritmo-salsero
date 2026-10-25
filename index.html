@@ -495,7 +495,7 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
   <script defer src="./assets/firebase_config.js"></script>
   <script defer src="./assets/schedule_manager.js?v=20261025_11"></script>
-  <script defer src="./assets/site_config_loader.js?v=20261025_08"></script>
+  <script defer src="./assets/site_config_loader.js?v=20261025_09"></script>
 </head>
 
 <body class="stars-bg min-h-screen flex flex-col pb-16 md:pb-0">
@@ -846,60 +846,15 @@
           </div>
         </div>
 
-        <!-- CONTROLES COMPACTOS MÓVILES (md:hidden) -->
-        <div class="md:hidden space-y-2.5 mb-4">
-          <!-- 1. Segmented Day Selector Bar -->
-          <div class="flex items-center p-1 rounded-2xl bg-[#070B19]/90 border border-white/[0.08] backdrop-blur-md shadow-lg">
-            <button onclick="selectDayCard('lunes')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all min-h-[40px] flex items-center justify-center theme-accent-bg text-black shadow-md" data-day="lunes">Lun</button>
-            <button onclick="selectDayCard('martes')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04]" data-day="martes">Mar</button>
-            <button onclick="selectDayCard('miercoles')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04]" data-day="miercoles">Mié</button>
-            <button onclick="selectDayCard('jueves')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04]" data-day="jueves">Jue</button>
-            <button onclick="selectDayCard('viernes')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04]" data-day="viernes">Vie</button>
-          </div>
-
-          <!-- 2. Minimalist Utility Bar -->
-          <div class="flex items-center justify-between gap-1.5 px-0.5">
-            <button type="button" onclick="toggleMobileFilterTray()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-xs font-semibold text-slate-300 hover:text-white hover:border-amber-400/50 transition-all active:scale-95 shadow-sm">
-              <span>⚡ Filtros</span>
-              <span id="mobile-filter-active-dot" class="hidden w-2 h-2 rounded-full bg-amber-400"></span>
-              <svg id="mobile-filter-chevron" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="openAddToCalendarModal()" class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1 active:scale-95">
-                <span>📅</span> <span>Cal</span>
-              </button>
-              <button type="button" onclick="openShareScheduleModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-[11px] font-semibold text-emerald-300 hover:text-white transition-colors flex items-center gap-1 active:scale-95" title="Compartir horario por WhatsApp o descargar PNG">
-                <span>📲</span> <span>WhatsApp</span>
-              </button>
-              <button type="button" id="mobile-view-toggle-btn" onclick="toggleMobileScheduleViewMode()" class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1 active:scale-95">
-                <span>🗂</span> <span>Tabla</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 3. Collapsible Filter Tray (Zero vertical space when hidden) -->
-          <div id="mobile-filter-tray" class="hidden p-3 rounded-2xl bg-[#090D1A]/95 border border-white/[0.1] shadow-xl space-y-2.5 transition-all">
-            <!-- Nivel -->
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Nivel:</span>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="setScheduleLevelFilter('all')" class="schedule-filter-btn active text-[11px] font-semibold px-2.5 py-1 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors" data-filter="all">Todos</button>
-                <button type="button" onclick="setScheduleLevelFilter('principiante')" class="schedule-filter-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-filter="principiante">Principiantes</button>
-                <button type="button" onclick="setScheduleLevelFilter('intermedio')" class="schedule-filter-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-filter="intermedio">Intermedio</button>
-                <button type="button" onclick="setScheduleLevelFilter('multinivel')" class="schedule-filter-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-filter="multinivel">Multinivel</button>
-              </div>
-            </div>
-            <!-- Ritmo -->
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Ritmo:</span>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" onclick="setScheduleRhythmFilter('all')" class="schedule-rhythm-btn active text-[11px] font-semibold px-2.5 py-1 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors" data-rhythm="all">Todos</button>
-                <button type="button" onclick="setScheduleRhythmFilter('cubana')" class="schedule-rhythm-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-rhythm="cubana">Cubana</button>
-                <button type="button" onclick="setScheduleRhythmFilter('linea')" class="schedule-rhythm-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-rhythm="linea">Línea</button>
-                <button type="button" onclick="setScheduleRhythmFilter('cumbia')" class="schedule-rhythm-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-rhythm="cumbia">Cumbia</button>
-              </div>
-            </div>
+        <!-- BARRA DE DÍAS STICKY FLOTANTE MÓVIL (md:hidden) -->
+        <div class="md:hidden sticky top-20 z-30 py-2.5 -mx-4 px-4 bg-[#050814]/95 backdrop-blur-md mb-3 shadow-md border-b border-white/[0.04]">
+          <!-- Segmented Day Selector Bar -->
+          <div class="flex items-center p-1 rounded-2xl bg-[#081024]/95 border border-white/[0.1] backdrop-blur-md shadow-xl">
+            <button onclick="selectDayCard('lunes')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all min-h-[40px] flex items-center justify-center theme-accent-bg text-black shadow-md cursor-pointer" data-day="lunes">Lun</button>
+            <button onclick="selectDayCard('martes')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04] cursor-pointer" data-day="martes">Mar</button>
+            <button onclick="selectDayCard('miercoles')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04] cursor-pointer" data-day="miercoles">Mié</button>
+            <button onclick="selectDayCard('jueves')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04] cursor-pointer" data-day="jueves">Jue</button>
+            <button onclick="selectDayCard('viernes')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04] cursor-pointer" data-day="viernes">Vie</button>
           </div>
         </div>
 

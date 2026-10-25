@@ -909,14 +909,6 @@ function renderSocialVideos(cfg) {
     return `
       <div class="glass-panel p-5 sm:p-6 rounded-3xl border border-slate-800/90 theme-hover-border transition-all duration-300 flex flex-col justify-between group shadow-2xl bg-gradient-to-b from-slate-900/80 via-slate-950/90 to-slate-900/80 hover:-translate-y-1.5">
         <div>
-          <div class="flex items-center justify-between mb-3.5">
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full border ${info.badgeClass} flex items-center gap-1.5 shadow-sm">
-              <span>${info.icon}</span> ${info.platformName}
-            </span>
-            <span class="inline-flex items-center gap-1.5 text-[10px] uppercase font-black tracking-wider px-2.5 py-0.5 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> Clase en Acción
-            </span>
-          </div>
           <h3 class="font-serif-title font-bold text-lg text-white mb-1.5 theme-hover-accent transition-colors">${item.title}</h3>
           ${item.desc ? `<p class="text-xs text-slate-400 mb-3.5 line-clamp-2 leading-relaxed">${item.desc}</p>` : ''}
           
