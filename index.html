@@ -494,7 +494,7 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
   <script defer src="./assets/firebase_config.js"></script>
-  <script defer src="./assets/schedule_manager.js?v=20261025_10"></script>
+  <script defer src="./assets/schedule_manager.js?v=20261025_11"></script>
   <script defer src="./assets/site_config_loader.js?v=20261025_08"></script>
 </head>
 
@@ -1095,20 +1095,51 @@
           </table>
         </div>
 
-        <!-- 2. VISTA POR DÍAS (OPTIMIZADA PARA MÓVILES) -->
-        <div id="schedule-cards-view" class="hidden space-y-4 sm:space-y-6">
+        <!-- 2. VISTA POR DÍAS EN CARRUSEL DESLIZABLE (OPTIMIZADA PARA MÓVILES Y DESKTOP) -->
+        <div id="schedule-cards-view" class="hidden space-y-3 sm:space-y-4">
           <!-- Desktop day selector (only shown on desktop when cards view is selected) -->
-          <div class="hidden md:flex items-center gap-2 overflow-x-auto pb-2 justify-center no-scrollbar">
-            <button onclick="selectDayCard('lunes')" class="day-tab-btn active px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all" data-day="lunes">Lunes</button>
-            <button onclick="selectDayCard('martes')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="martes">Martes</button>
-            <button onclick="selectDayCard('miercoles')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="miercoles">Miércoles</button>
-            <button onclick="selectDayCard('jueves')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="jueves">Jueves</button>
-            <button onclick="selectDayCard('viernes')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="viernes">Viernes</button>
+          <div class="hidden md:flex items-center gap-2 overflow-x-auto pb-1 justify-center no-scrollbar">
+            <button onclick="selectDayCard('lunes')" class="day-tab-btn active px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all cursor-pointer" data-day="lunes">Lunes</button>
+            <button onclick="selectDayCard('martes')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all cursor-pointer" data-day="martes">Martes</button>
+            <button onclick="selectDayCard('miercoles')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all cursor-pointer" data-day="miercoles">Miércoles</button>
+            <button onclick="selectDayCard('jueves')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all cursor-pointer" data-day="jueves">Jueves</button>
+            <button onclick="selectDayCard('viernes')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all cursor-pointer" data-day="viernes">Viernes</button>
           </div>
 
-          <!-- Dynamic Day Content Container -->
-          <div id="day-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
-            <!-- Injected by JavaScript -->
+          <!-- Carrusel Deslizable por Días -->
+          <div class="relative max-w-4xl mx-auto">
+            <!-- Barra de control del carrusel: Botón anterior, Indicadores/Dots, Botón siguiente -->
+            <div class="flex items-center justify-between px-1 mb-2.5">
+              <button type="button" onclick="scrollDayCarousel(-1)" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 hover:text-white active:scale-95 transition-all text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-sm" aria-label="Día anterior">
+                <span class="text-base font-bold leading-none">‹</span>
+                <span class="text-[11px] font-medium">Anterior</span>
+              </button>
+
+              <!-- Indicadores de punto (Dots) -->
+              <div class="flex items-center gap-1.5" id="carousel-dots-indicator">
+                <button type="button" onclick="selectDayCard('lunes')" class="carousel-dot w-6 h-2 rounded-full theme-accent-bg transition-all cursor-pointer" data-day="lunes" title="Lunes"></button>
+                <button type="button" onclick="selectDayCard('martes')" class="carousel-dot w-2 h-2 rounded-full bg-white/20 transition-all cursor-pointer" data-day="martes" title="Martes"></button>
+                <button type="button" onclick="selectDayCard('miercoles')" class="carousel-dot w-2 h-2 rounded-full bg-white/20 transition-all cursor-pointer" data-day="miercoles" title="Miércoles"></button>
+                <button type="button" onclick="selectDayCard('jueves')" class="carousel-dot w-2 h-2 rounded-full bg-white/20 transition-all cursor-pointer" data-day="jueves" title="Jueves"></button>
+                <button type="button" onclick="selectDayCard('viernes')" class="carousel-dot w-2 h-2 rounded-full bg-white/20 transition-all cursor-pointer" data-day="viernes" title="Viernes"></button>
+              </div>
+
+              <button type="button" onclick="scrollDayCarousel(1)" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-slate-300 hover:text-white active:scale-95 transition-all text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-sm" aria-label="Día siguiente">
+                <span class="text-[11px] font-medium">Siguiente</span>
+                <span class="text-base font-bold leading-none">›</span>
+              </button>
+            </div>
+
+            <!-- Contenedor Deslizable Snap-X -->
+            <div id="schedule-day-carousel" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar gap-4 pb-2 px-1">
+              <!-- Las 5 diapositivas (Lunes a Viernes) inyectadas dinámicamente -->
+            </div>
+
+            <!-- Pista visual de deslizamiento con el dedo (solo en móvil) -->
+            <div class="sm:hidden text-center mt-2 text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+              <span>↔</span>
+              <span>Desliza con el dedo para cambiar de día</span>
+            </div>
           </div>
         </div>
 
@@ -1915,29 +1946,54 @@
     }
     window.switchScheduleView = switchScheduleView;
 
-    // 4. Render Day Cards (Mobile & Desktop)
-    function selectDayCard(dayKey) {
+    // 4. Render Day Cards & Swipeable Carousel Navigation
+    function selectDayCard(dayKey, scrollCarousel = true) {
       document.querySelectorAll(".day-tab-btn").forEach(btn => {
         const isTarget = btn.getAttribute("data-day") === dayKey;
         if (btn.classList.contains("mobile-day-pill")) {
           if (isTarget) {
-            btn.className = "day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all min-h-[40px] flex items-center justify-center theme-accent-bg text-black shadow-md";
+            btn.className = "day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all min-h-[40px] flex items-center justify-center theme-accent-bg text-black shadow-md cursor-pointer";
           } else {
-            btn.className = "day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04]";
+            btn.className = "day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04] cursor-pointer";
           }
         } else {
           if (isTarget) {
-            btn.className = "day-tab-btn active px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all";
+            btn.className = "day-tab-btn active px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all cursor-pointer";
           } else {
-            btn.className = "day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all";
+            btn.className = "day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all cursor-pointer";
           }
         }
       });
-      if (typeof renderMobileDayCards === 'function') {
-        renderMobileDayCards(dayKey);
+
+      // Actualizar indicadores tipo dot del carrusel
+      document.querySelectorAll(".carousel-dot").forEach(dot => {
+        const isTarget = dot.getAttribute("data-day") === dayKey;
+        if (isTarget) {
+          dot.className = "carousel-dot w-6 h-2 rounded-full theme-accent-bg transition-all cursor-pointer";
+        } else {
+          dot.className = "carousel-dot w-2 h-2 rounded-full bg-white/20 transition-all cursor-pointer";
+        }
+      });
+
+      // Desplazar el carrusel a la diapositiva del día seleccionado
+      if (scrollCarousel) {
+        const carousel = document.getElementById("schedule-day-carousel");
+        const targetSlide = document.getElementById(`slide-day-${dayKey}`);
+        if (carousel && targetSlide) {
+          const left = targetSlide.offsetLeft - carousel.offsetLeft;
+          carousel.scrollTo({ left, behavior: "smooth" });
+        }
       }
     }
     window.selectDayCard = selectDayCard;
+
+    function scrollDayCarousel(direction) {
+      const carousel = document.getElementById("schedule-day-carousel");
+      if (!carousel) return;
+      const slideWidth = carousel.offsetWidth || 320;
+      carousel.scrollBy({ left: direction * slideWidth, behavior: "smooth" });
+    }
+    window.scrollDayCarousel = scrollDayCarousel;
 
     // Controladores Móviles de Horarios
     function toggleMobileFilterTray() {

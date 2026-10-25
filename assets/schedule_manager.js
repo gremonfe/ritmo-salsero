@@ -322,7 +322,7 @@ function refreshAllRapidosUI() {
   });
 }
 
-const STORAGE_KEY = "ritmo_salsero_schedule_v9";
+const STORAGE_KEY = "ritmo_salsero_schedule_v10";
 
 // Current Active State
 let currentSchedule = loadScheduleData();
@@ -466,80 +466,169 @@ function renderScheduleTable() {
 }
 
 /**
- * Renderiza la vista por días (Móvil)
+ * Renderiza el carrusel deslizable con los 5 días de la semana (Lunes a Viernes)
  */
-function renderMobileDayCards(dayKey) {
-  const container = document.getElementById("day-cards-container");
+function renderMobileDayCards(initialActiveDay) {
+  const container = document.getElementById("schedule-day-carousel") || document.getElementById("day-cards-container");
   if (!container) return;
 
-  const dayMap = { 'lunes': 1, 'martes': 2, 'miercoles': 3, 'jueves': 4, 'viernes': 5 };
-  const dayIndex = dayMap[dayKey] || 1;
-  const dayData = currentSchedule.days[dayIndex];
-
-  if (!dayData || !dayData.hasClasses || !dayData.classes || dayData.classes.length === 0) {
-    container.innerHTML = `
-      <div class="col-span-full glass-panel p-8 text-center rounded-2xl border border-dashed border-slate-700 shadow-md">
-        <span class="text-4xl block mb-2">${dayData?.restIcon || "🌙"}</span>
-        <h4 class="font-serif-title font-bold text-white text-lg">${dayData?.restTitle || "Día de Descanso y Ensayo Libre"}</h4>
-        <p class="text-slate-400 text-xs sm:text-sm mt-1.5 max-w-md mx-auto leading-relaxed">
-          ${dayData?.restDesc || "No hay clases formales programadas hoy. Te invitamos a acompañarnos en la siguiente sesión."}
-        </p>
-      </div>
-    `;
-    return;
-  }
+  const dayMap = [
+    { key: 'lunes', index: 1, name: 'Lunes' },
+    { key: 'martes', index: 2, name: 'Martes' },
+    { key: 'miercoles', index: 3, name: 'Miércoles' },
+    { key: 'jueves', index: 4, name: 'Jueves' },
+    { key: 'viernes', index: 5, name: 'Viernes' }
+  ];
 
   const slots = currentSchedule.slots || DEFAULT_SCHEDULE_CONFIG.slots;
 
-  container.innerHTML = dayData.classes.map(c => {
-    const slot = slots[c.slotIndex] || { time: "7:00 PM a 8:00 PM" };
-    const theme = THEME_STYLES[c.theme] || THEME_STYLES.blue;
+  let slidesHtml = "";
 
-    return `
-      <div class="mobile-class-card glass-panel p-5 rounded-2xl border ${theme.border} ${theme.bg} theme-hover-border transition-all relative flex flex-col justify-between shadow-lg" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
-        <div>
-          <!-- Cabecera de Tarjeta: Horario y Nivel -->
-          <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/[0.08]">
-            <div class="flex items-center gap-1.5 font-bold text-sm text-white">
-              <span class="w-2 h-2 rounded-full theme-accent-bg shrink-0"></span>
-              <span class="tracking-wide">⏰ ${slot.time}</span>
-            </div>
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${theme.badgeBg}">
-              ${c.badge || c.level}
-            </span>
+  dayMap.forEach(d => {
+    const dayData = currentSchedule.days ? currentSchedule.days[d.index] : null;
+    const isRest = !dayData || !dayData.hasClasses || !dayData.classes || dayData.classes.length === 0;
+
+    slidesHtml += `
+      <div class="schedule-carousel-slide min-w-full w-full snap-center shrink-0 space-y-3" data-day="${d.key}" id="slide-day-${d.key}">
+        <!-- Cabecera del Día en el Carrusel -->
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-[#0C152E]/90 border border-white/[0.08] rounded-2xl shadow-sm">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full theme-accent-bg"></span>
+            <span class="font-serif-title font-extrabold text-base sm:text-lg text-white uppercase tracking-wider">${d.name}</span>
           </div>
-
-          <!-- Ritmo e Icono -->
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h4 class="font-serif-title font-extrabold text-xl text-white tracking-tight leading-snug">${c.title}</h4>
-              ${c.focus ? `<p class="theme-accent-text font-semibold text-xs mt-0.5">${c.focus}</p>` : ''}
-            </div>
-            <span class="text-2xl p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] shrink-0 leading-none">${c.icon || "💃"}</span>
-          </div>
-
-          <!-- Descripción / Enfoque Concreto -->
-          ${c.desc ? `<p class="text-slate-300 text-xs sm:text-sm mt-2.5 leading-relaxed">${c.desc}</p>` : ''}
-
-          <!-- Puntos Clave Concretos (Chips claros y compactos) -->
-          ${(c.points && c.points.length > 0) ? `
-            <div class="mt-3 pt-2.5 border-t border-white/[0.06] flex flex-wrap gap-1.5">
-              ${c.points.map(p => `
-                <span class="text-[11px] px-2.5 py-1 rounded-lg bg-black/40 border border-white/[0.06] text-slate-300 font-medium flex items-center gap-1.5">
-                  <span class="theme-accent-text text-xs">•</span> ${p}
-                </span>
-              `).join('')}
-            </div>
-          ` : ''}
+          <span class="text-xs text-slate-300 font-medium">
+            ${isRest ? "🌙 Descanso Semanal" : "2 Clases • Casa de Cultura"}
+          </span>
         </div>
+    `;
+
+    if (isRest) {
+      slidesHtml += `
+        <div class="glass-panel p-6 sm:p-8 text-center rounded-2xl border border-dashed border-slate-700/80 shadow-md">
+          <span class="text-4xl block mb-2">${dayData?.restIcon || "🌙"}</span>
+          <h4 class="font-serif-title font-bold text-white text-lg">${dayData?.restTitle || "Día de Descanso y Ensayo Libre"}</h4>
+          <p class="text-slate-400 text-xs sm:text-sm mt-1.5 max-w-md mx-auto leading-relaxed">
+            ${dayData?.restDesc || "Día sin clases formales presenciales. Recarga energías para retomar jueves y viernes a las 7:00 PM."}
+          </p>
+        </div>
+      `;
+    } else {
+      slidesHtml += `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      `;
+
+      dayData.classes.forEach(c => {
+        const slot = slots[c.slotIndex] || { time: c.slotIndex === 0 ? "7:00 PM a 8:00 PM" : "8:00 PM a 9:00 PM" };
+        const theme = THEME_STYLES[c.theme] || THEME_STYLES.blue;
+
+        slidesHtml += `
+          <div onclick="openClassDetailModal('${c.type || 'salsa'}', '${d.name}', '${slot.time}')" class="mobile-class-card glass-panel p-5 rounded-2xl border ${theme.border} ${theme.bg} theme-hover-border transition-all relative flex flex-col justify-between shadow-lg cursor-pointer hover:border-amber-400/50 group" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
+            <div>
+              <!-- Cabecera de Tarjeta: Horario y Nivel -->
+              <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/[0.08]">
+                <div class="flex items-center gap-1.5 font-bold text-sm text-white">
+                  <span class="w-2 h-2 rounded-full theme-accent-bg shrink-0"></span>
+                  <span class="tracking-wide">⏰ ${slot.time}</span>
+                </div>
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${theme.badgeBg}">
+                  ${c.badge || c.level}
+                </span>
+              </div>
+
+              <!-- Ritmo e Icono -->
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h4 class="font-serif-title font-extrabold text-xl text-white tracking-tight leading-snug group-hover:text-amber-300 transition-colors">${c.title}</h4>
+                  ${c.focus ? `<p class="theme-accent-text font-semibold text-xs mt-0.5">${c.focus}</p>` : ''}
+                </div>
+                <span class="text-2xl p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] shrink-0 leading-none">${c.icon || "💃"}</span>
+              </div>
+
+              <!-- Descripción corta -->
+              ${c.desc ? `<p class="text-slate-300 text-xs sm:text-sm mt-2.5 leading-relaxed">${c.desc}</p>` : ''}
+
+              <!-- Chips de puntos clave -->
+              ${(c.points && c.points.length > 0) ? `
+                <div class="mt-3 pt-2.5 border-t border-white/[0.06] flex flex-wrap gap-1.5">
+                  ${c.points.map(p => `
+                    <span class="text-[11px] px-2.5 py-1 rounded-lg bg-black/40 border border-white/[0.06] text-slate-300 font-medium flex items-center gap-1.5">
+                      <span class="theme-accent-text text-xs">•</span> ${p}
+                    </span>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Pie de tarjeta táctil -->
+            <div class="mt-3 pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400">
+              <span>Casa de Cultura</span>
+              <span class="theme-accent-text font-semibold group-hover:text-white transition-colors">Ver detalles →</span>
+            </div>
+          </div>
+        `;
+      });
+
+      slidesHtml += `
+        </div>
+      `;
+    }
+
+    slidesHtml += `
       </div>
     `;
-  }).join('');
+  });
+
+  container.innerHTML = slidesHtml;
+
+  // Inicializar observador de desplazamiento touch para sincronizar pestañas
+  initDayCarouselScrollListener();
+
+  // Desplazar suavemente a la diapositiva inicial
+  const targetDay = initialActiveDay || 'lunes';
+  if (typeof window.selectDayCard === 'function') {
+    setTimeout(() => {
+      window.selectDayCard(targetDay, true);
+    }, 60);
+  }
 
   if (typeof applyCurrentScheduleFilter === 'function') {
     applyCurrentScheduleFilter();
   }
 }
+
+/**
+ * Escucha el deslizamiento del carrusel para actualizar automáticamente el selector de días
+ */
+function initDayCarouselScrollListener() {
+  const carousel = document.getElementById("schedule-day-carousel");
+  if (!carousel || carousel._scrollListenerAttached) return;
+  carousel._scrollListenerAttached = true;
+
+  let timeoutId = null;
+  carousel.addEventListener("scroll", () => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => {
+      const dayKeys = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'];
+      const slideWidth = carousel.offsetWidth || 1;
+      const scrollPos = carousel.scrollLeft;
+      const index = Math.round(scrollPos / slideWidth);
+      const clampedIndex = Math.max(0, Math.min(dayKeys.length - 1, index));
+      const activeDayKey = dayKeys[clampedIndex];
+      if (typeof window.selectDayCard === 'function') {
+        window.selectDayCard(activeDayKey, false); // No provocar bucle de scroll
+      }
+    }, 60);
+  }, { passive: true });
+}
+
+function scrollDayCarousel(direction) {
+  const carousel = document.getElementById("schedule-day-carousel");
+  if (!carousel) return;
+  const slideWidth = carousel.offsetWidth || 320;
+  carousel.scrollBy({ left: direction * slideWidth, behavior: "smooth" });
+}
+window.scrollDayCarousel = scrollDayCarousel;
+window.renderMobileDayCards = renderMobileDayCards;
 
 
 /**
@@ -2516,6 +2605,9 @@ function renderAllScheduleComponents() {
   // Si hoy es lunes a viernes, activar el día de hoy; si es fin de semana, sugerir lunes
   const targetDay = (todayNum >= 1 && todayNum <= 5) ? dayKeys[todayNum] : 'lunes';
 
+  // Renderizar las diapositivas del carrusel de días
+  renderMobileDayCards(targetDay);
+
   // Añadir distintivo visual "(Hoy)" en el selector de días
   document.querySelectorAll(".day-tab-btn").forEach(btn => {
     const dKey = btn.getAttribute("data-day");
@@ -2528,14 +2620,12 @@ function renderAllScheduleComponents() {
     }
   });
 
-  // Activar la pestaña y renderizar tarjetas del día objetivo
+  // Activar la pestaña del día objetivo
   if (typeof window.selectDayCard === 'function') {
-    window.selectDayCard(targetDay);
-  } else {
-    renderMobileDayCards(targetDay);
+    window.selectDayCard(targetDay, true);
   }
 
-  // En versión móvil (< 768px), activar por defecto la vista vertical por días
+  // En versión móvil (< 768px), activar por defecto la vista por días (carrusel)
   const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
   if (isMobile && typeof window.switchScheduleView === 'function') {
     window.switchScheduleView('cards');
