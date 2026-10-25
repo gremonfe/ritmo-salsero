@@ -476,46 +476,172 @@
       background: var(--theme-studio-glow) !important;
     }
 
-    /* Animaciones Cinematográficas del Logo y Reflectores */
-    @keyframes logoIntroSpin {
+    /* ============================================================== */
+    /* ANIMACIÓN: MONEDA GIRANDO SOBRE LA MESA (COIN SPIN & WOBBLE)   */
+    /* ============================================================== */
+    .coin-3d-wrapper {
+      perspective: 1200px;
+      perspective-origin: 50% 50%;
+      transform-style: preserve-3d;
+    }
+
+    .coin-element {
+      transform-style: preserve-3d;
+      will-change: transform;
+      backface-visibility: visible;
+    }
+
+    /* Giro de Entrada (Moneda girando sobre la mesa al cargar) */
+    @keyframes coinSpinTableIntro {
       0% {
-        transform: rotate(-360deg) scale(0.85);
+        transform: rotateX(32deg) rotateY(1800deg) rotateZ(-12deg) scale(0.85);
         opacity: 0.3;
       }
-      70% {
-        transform: rotate(15deg) scale(1.08);
+      35% {
+        transform: rotateX(25deg) rotateY(1080deg) rotateZ(8deg) scale(1.06);
         opacity: 1;
       }
+      60% {
+        transform: rotateX(18deg) rotateY(540deg) rotateZ(-6deg) scale(1.03);
+      }
+      75% {
+        transform: rotateX(-12deg) rotateY(220deg) rotateZ(5deg) scale(1.02);
+      }
       85% {
-        transform: rotate(-5deg) scale(0.98);
+        transform: rotateX(8deg) rotateY(70deg) rotateZ(-3deg) scale(1.01);
+      }
+      92% {
+        transform: rotateX(-4deg) rotateY(15deg) rotateZ(2deg) scale(1.03);
+      }
+      96% {
+        transform: rotateX(2deg) rotateY(-3deg) rotateZ(-1deg) scale(1.04);
       }
       100% {
-        transform: rotate(0deg) scale(1.05);
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.05);
         opacity: 1;
       }
     }
 
-    @keyframes logoInteractiveSpin {
+    /* Giro Interactivo al Clic / Tap (Efecto de girar la moneda con los dedos) */
+    @keyframes coinSpinTableClick {
       0% {
-        transform: rotate(0deg) scale(1.05);
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.05);
       }
-      50% {
-        transform: rotate(190deg) scale(1.15);
+      15% {
+        transform: rotateX(28deg) rotateY(360deg) rotateZ(-10deg) scale(1.14);
       }
-      80% {
-        transform: rotate(370deg) scale(1.02);
+      45% {
+        transform: rotateX(22deg) rotateY(900deg) rotateZ(8deg) scale(1.10);
+      }
+      70% {
+        transform: rotateX(-14deg) rotateY(1260deg) rotateZ(-6deg) scale(1.05);
+      }
+      82% {
+        transform: rotateX(9deg) rotateY(1380deg) rotateZ(4deg) scale(1.03);
+      }
+      90% {
+        transform: rotateX(-5deg) rotateY(1425deg) rotateZ(-2deg) scale(1.02);
+      }
+      96% {
+        transform: rotateX(2deg) rotateY(1437deg) rotateZ(1deg) scale(1.04);
       }
       100% {
-        transform: rotate(360deg) scale(1.05);
+        transform: rotateX(0deg) rotateY(1440deg) rotateZ(0deg) scale(1.05);
       }
     }
 
     .hero-logo-intro {
-      animation: logoIntroSpin 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: coinSpinTableIntro 2.4s cubic-bezier(0.18, 0.89, 0.32, 1) forwards;
     }
 
     .hero-logo-spinning {
-      animation: logoInteractiveSpin 0.95s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+      animation: coinSpinTableClick 1.4s cubic-bezier(0.18, 0.89, 0.32, 1) forwards;
+    }
+
+    /* ============================================================== */
+    /* PULSO RÍTMICO DE SALSA (1, 2, 3... 5, 6, 7) EN EL HALO DORADO  */
+    /* ============================================================== */
+    @keyframes salsaBeatPulse {
+      /* Cuenta 1 */
+      0% {
+        transform: scale(1);
+        opacity: 0.42;
+      }
+      5% {
+        transform: scale(1.10);
+        opacity: 0.78;
+        filter: blur(24px);
+      }
+      10% {
+        transform: scale(1.02);
+        opacity: 0.48;
+      }
+      /* Cuenta 2 */
+      13% {
+        transform: scale(1.10);
+        opacity: 0.78;
+        filter: blur(24px);
+      }
+      18% {
+        transform: scale(1.02);
+        opacity: 0.48;
+      }
+      /* Cuenta 3 (Acento marcado del paso salsa) */
+      25% {
+        transform: scale(1.22);
+        opacity: 0.92;
+        filter: blur(30px);
+      }
+      32% {
+        transform: scale(1.03);
+        opacity: 0.50;
+      }
+      /* Cuenta 4: Pausa / Suspenso del paso básico */
+      36%, 47% {
+        transform: scale(1);
+        opacity: 0.40;
+        filter: blur(20px);
+      }
+      /* Cuenta 5 */
+      50% {
+        transform: scale(1.10);
+        opacity: 0.78;
+        filter: blur(24px);
+      }
+      55% {
+        transform: scale(1.02);
+        opacity: 0.48;
+      }
+      /* Cuenta 6 */
+      58% {
+        transform: scale(1.10);
+        opacity: 0.78;
+        filter: blur(24px);
+      }
+      63% {
+        transform: scale(1.02);
+        opacity: 0.48;
+      }
+      /* Cuenta 7 (Acento marcado del paso salsa) */
+      75% {
+        transform: scale(1.22);
+        opacity: 0.92;
+        filter: blur(30px);
+      }
+      82% {
+        transform: scale(1.03);
+        opacity: 0.50;
+      }
+      /* Cuenta 8: Pausa / Suspenso del paso básico */
+      86%, 100% {
+        transform: scale(1);
+        opacity: 0.40;
+        filter: blur(20px);
+      }
+    }
+
+    .hero-salsa-beat {
+      animation: salsaBeatPulse 3.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
     /* Reflectores Teatrales Animados (Spotlights) */
@@ -757,21 +883,21 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
-          <!-- Hero Graphic: Emblem Integrated with Stage Spotlights & Interactive Spin (Primero en Móvil, Segundo en Desktop) -->
+          <!-- Hero Graphic: Emblem Integrated with Stage Spotlights & Interactive Coin Spin (Primero en Móvil, Segundo en Desktop) -->
           <div class="order-1 lg:order-2 lg:col-span-5 flex flex-col items-center justify-center mb-2 lg:mb-0">
-            <div id="hero-logo-wrapper" onclick="spinHeroLogo()" class="relative w-44 sm:w-64 md:w-80 lg:w-96 aspect-square flex items-center justify-center group cursor-pointer" title="¡Toca para girar el medallón!">
+            <div id="hero-logo-wrapper" onclick="spinHeroLogo()" class="coin-3d-wrapper relative w-44 sm:w-64 md:w-80 lg:w-96 aspect-square flex items-center justify-center group cursor-pointer" title="¡Toca para girar la moneda!">
               
               <!-- Reflectores Teatrales de Escenario (Spotlights) -->
               <div class="stage-spotlight stage-spotlight-left"></div>
               <div class="stage-spotlight stage-spotlight-right"></div>
               <div class="stage-spotlight stage-spotlight-top"></div>
 
-              <!-- Iluminación de Estudio Ambiental Detrás del Medallón -->
-              <div id="hero-logo-halo" class="hero-studio-glow absolute -inset-4 sm:-inset-8 rounded-full blur-2xl opacity-50 pointer-events-none transition-all duration-700"></div>
+              <!-- Iluminación de Estudio Ambiental con Pulso Rítmico de Salsa -->
+              <div id="hero-logo-halo" class="hero-studio-glow hero-salsa-beat absolute -inset-4 sm:-inset-8 rounded-full blur-2xl opacity-50 pointer-events-none transition-all duration-700"></div>
               
-              <!-- Imagen del Logotipo Oficial con Sombra Natural Elegante -->
-              <div class="relative w-full h-full flex items-center justify-center p-2 z-10">
-                <img id="hero-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Oficial Ritmo Salsero" class="hero-logo-intro w-full h-full object-contain scale-105 sm:scale-115 transition-transform duration-500 filter drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)] select-none">
+              <!-- Imagen del Logotipo Oficial con Efecto Moneda 3D -->
+              <div class="relative w-full h-full flex items-center justify-center p-2 z-10 coin-3d-wrapper">
+                <img id="hero-logo" src="./assets/logo_opcion_4_transparente.png" alt="Logo Oficial Ritmo Salsero" class="coin-element hero-logo-intro w-full h-full object-contain scale-105 sm:scale-115 filter drop-shadow-[0_14px_30px_rgba(0,0,0,0.7)] select-none">
               </div>
 
               <!-- Insignia Distintiva (Salsa & Cumbia) -->
@@ -2007,7 +2133,7 @@
       // renderAllScheduleComponents() en schedule_manager.js gestiona la vista y el día activo
     });
 
-    // Interacción dinámica del Logo Hero (Giro y Destello)
+    // Interacción dinámica del Logo Hero (Giro 3D tipo moneda sobre la mesa)
     function spinHeroLogo() {
       const img = document.getElementById("hero-logo");
       const halo = document.getElementById("hero-logo-halo");
@@ -2018,12 +2144,14 @@
       img.classList.add("hero-logo-spinning");
 
       if (halo) {
+        halo.classList.remove("hero-salsa-beat");
         halo.style.opacity = "0.95";
         halo.style.transform = "scale(1.25)";
         setTimeout(() => {
-          halo.style.opacity = "0.5";
-          halo.style.transform = "scale(1)";
-        }, 950);
+          halo.style.opacity = "";
+          halo.style.transform = "";
+          halo.classList.add("hero-salsa-beat");
+        }, 1400);
       }
     }
     window.spinHeroLogo = spinHeroLogo;
