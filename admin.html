@@ -222,40 +222,37 @@
           </div>
 
           <nav class="space-y-1 text-xs font-semibold">
-            <button onclick="switchTab('hero')" id="tab-btn-hero" class="nav-tab active w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
+            <button onclick="switchTab('hero')" id="tab-btn-hero" class="nav-tab active w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">🌟</span> Encabezado & Hero
             </button>
-            <button onclick="switchTab('banner')" id="tab-btn-banner" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
+            <button onclick="switchTab('banner')" id="tab-btn-banner" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">📢</span> Aviso Promocional
             </button>
-            <button onclick="switchTab('logos')" id="tab-btn-logos" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
+            <button onclick="switchTab('logos')" id="tab-btn-logos" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">🎨</span> Logotipo & Paletas
             </button>
-            <button onclick="switchTab('schedule')" id="tab-btn-schedule" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
-              <span class="text-base">📅</span> Horarios & Niveles
+            <button onclick="switchTab('schedule')" id="tab-btn-schedule" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center justify-between text-slate-300 hover:text-white cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <span class="text-base">📅</span> Horarios de Clase
+              </div>
+              <span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400 text-slate-950">Fácil</span>
             </button>
-            <button onclick="switchTab('ritmos')" id="tab-btn-ritmos" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
+            <button onclick="switchTab('ritmos')" id="tab-btn-ritmos" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">💃</span> Ritmos y Niveles
             </button>
-            <button onclick="switchTab('pricing')" id="tab-btn-pricing" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
+            <button onclick="switchTab('pricing')" id="tab-btn-pricing" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">💳</span> Precios & Planes
             </button>
-            <button onclick="switchTab('videos')" id="tab-btn-videos" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
-              <span class="text-base">🎬</span> Videos de Redes
+            <button onclick="switchTab('social')" id="tab-btn-social" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
+              <span class="text-base">💬</span> Contacto & Redes
             </button>
-            <button onclick="switchTab('whatsapp')" id="tab-btn-whatsapp" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
-              <span class="text-base">💬</span> WhatsApp Oficial
-            </button>
-            <button onclick="switchTab('social')" id="tab-btn-social" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
-              <span class="text-base">🌐</span> Redes Sociales
-            </button>
-            <button onclick="switchTab('brand')" id="tab-btn-brand" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
+            <button onclick="switchTab('brand')" id="tab-btn-brand" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">🏢</span> Sede & Ubicación
             </button>
-            <button onclick="switchTab('security')" id="tab-btn-security" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white">
+            <button onclick="switchTab('security')" id="tab-btn-security" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">🔐</span> Seguridad & Respaldos
             </button>
-            <button onclick="switchTab('cloud')" id="tab-btn-cloud" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-amber-300 hover:text-white">
+            <button onclick="switchTab('cloud')" id="tab-btn-cloud" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-amber-300 hover:text-white cursor-pointer">
               <span class="text-base">☁️</span> Nube & Móviles (Firebase)
             </button>
           </nav>
@@ -471,37 +468,51 @@
           </div>
         </section>
 
-        <!-- TAB 4: HORARIOS SEMANALES -->
+        <!-- TAB 4: HORARIOS SEMANALES (ESTUDIO REDISEÑADO FÁCIL) -->
         <section id="tab-schedule" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
-                <span>📅</span> Horarios Semanales
-              </h2>
+          <div class="glass-panel p-5 sm:p-7 rounded-3xl border border-white/[0.08] space-y-6">
+            
+            <!-- Encabezado con Acciones Principales -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-lg sm:text-xl font-serif-title font-bold text-white flex items-center gap-2">
+                    <span>📅</span> Horarios de Clase
+                  </h2>
+                  <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">Editor Fácil</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">Edita ritmos, horarios y niveles por día. Los cambios se sincronizan en vivo en la web.</p>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" onclick="downloadDynamicScheduleImage()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400/50 text-slate-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer" title="Descargar imagen PNG para WhatsApp">
+                  <span>📥</span> Descargar PNG
+                </button>
+                <button type="button" onclick="saveDirectScheduleFromAdmin()" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs transition-all flex items-center gap-1.5 shadow-lg shadow-amber-500/20 hover:scale-105 active:scale-95 cursor-pointer">
+                  <span>💾 Guardar Horarios</span>
+                </button>
+              </div>
             </div>
 
+            <!-- Insignia Superior -->
+            <div class="p-3.5 rounded-2xl bg-slate-900/40 border border-slate-800/80">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Insignia Superior (Encabezado de Horarios en la Web)</label>
+              <input type="text" id="cfg-scheduleBadge" placeholder="Ej: ✨ Clases Activas 2026 (deja vacío para ocultar)" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
+            </div>
+
+            <!-- Selector de Días de la Semana -->
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Insignia Superior (Opcional)</label>
-              <input type="text" id="cfg-scheduleBadge" placeholder="Ej: ✨ Clases Activas 2026 (vacío para ocultar)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
+              <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Selecciona el día a modificar:</label>
+              <div class="flex items-center gap-2 overflow-x-auto pb-2" id="admin-schedule-day-tabs">
+                <!-- Inyectado por renderAdminScheduleStudio() -->
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <button onclick="openScheduleEditorModal(1)" class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 hover:border-amber-400 text-left transition-all group flex items-center justify-between">
-                <div>
-                  <span class="text-sm font-bold text-white block group-hover:text-amber-300 transition-colors">✏️ Editar Horarios de Clase</span>
-                  <span class="text-[11px] text-slate-400">Modificar días, ritmos, horarios y niveles</span>
-                </div>
-                <span class="text-amber-400 font-bold">&rarr;</span>
-              </button>
-
-              <button onclick="downloadDynamicScheduleImage()" class="p-4 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-amber-400 text-left transition-all group flex items-center justify-between">
-                <div>
-                  <span class="text-sm font-bold text-white block group-hover:text-amber-300 transition-colors">📥 Descargar Horario en PNG</span>
-                  <span class="text-[11px] text-slate-400">Imagen 2400×1550 px para WhatsApp y redes</span>
-                </div>
-                <span class="text-amber-400 font-bold">&rarr;</span>
-              </button>
+            <!-- Panel de Clases para el Día Activo -->
+            <div id="admin-schedule-active-day-panel" class="space-y-4">
+              <!-- Inyectado por renderAdminScheduleStudio() -->
             </div>
+
           </div>
         </section>
 
@@ -772,285 +783,93 @@
         <!-- ========================================== -->
         <!-- TAB: VIDEOS DE REDES SOCIALES -->
         <!-- ========================================== -->
-        <section id="tab-videos" class="tab-content hidden space-y-5">
-          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+        <!-- TAB: CONTACTO & REDES SOCIALES -->
+        <!-- ========================================== -->
+        <section id="tab-social" class="tab-content hidden space-y-6">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-6">
             <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
-                <span>🎬</span> Videos de Redes
-              </h2>
-              <div class="flex items-center gap-3">
-                <span id="cfg-videoSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
-                <label class="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" id="cfg-videoSectionEnabled" class="sr-only peer" checked onchange="updateVideoSectionVisibilityBadge(this.checked); saveAllConfigAndPublish();">
-                  <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-400"></div>
+              <div>
+                <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                  <span>💬</span> Contacto & Redes Oficiales
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">Configura el canal oficial de WhatsApp y los enlaces a redes sociales.</p>
+              </div>
+            </div>
+
+            <!-- BLOQUE: WHATSAPP OFICIAL -->
+            <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 space-y-4">
+              <h3 class="text-sm font-bold text-emerald-400 flex items-center gap-2 border-b border-slate-800/80 pb-2">
+                <span>📱</span> Canal Oficial de WhatsApp
+              </h3>
+
+              <!-- Selector de Modo: Chat Directo o Grupo -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-emerald-500/50 cursor-pointer transition-all">
+                  <input type="radio" name="cfg-whatsappType" value="direct" id="cfg-waType-direct" class="text-emerald-500 focus:ring-0" onchange="toggleWaTypeFields()">
+                  <div>
+                    <span class="block text-xs font-bold text-white">Chat Directo</span>
+                    <span class="block text-[11px] text-slate-400">Mensaje privado al número oficial de informes.</span>
+                  </div>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-emerald-500/50 cursor-pointer transition-all">
+                  <input type="radio" name="cfg-whatsappType" value="group" id="cfg-waType-group" class="text-emerald-500 focus:ring-0" onchange="toggleWaTypeFields()">
+                  <div>
+                    <span class="block text-xs font-bold text-white">Grupo de Informes</span>
+                    <span class="block text-[11px] text-slate-400">Enlace de invitación a grupo de WhatsApp.</span>
+                  </div>
                 </label>
               </div>
-            </div>
 
-            <!-- Encabezado de la Sección -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <!-- Campo Grupo -->
+              <div id="wa-group-field-box" class="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/30">
+                <label class="block text-xs font-semibold text-emerald-200 mb-1">Enlace de Invitación al Grupo</label>
+                <input type="url" id="cfg-whatsappGroupUrl" placeholder="https://chat.whatsapp.com/..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-emerald-400 focus:outline-none">
+              </div>
+
+              <!-- Campos Chat Directo -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Número (Lada internacional, sin espacios)</label>
+                  <input type="text" id="cfg-whatsappNumber" placeholder="525512345678" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Número Visible en Pantalla</label>
+                  <input type="text" id="cfg-whatsappDisplay" placeholder="55 1234 5678" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+              </div>
+
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Insignia</label>
-                <input type="text" id="cfg-videoSectionBadge" placeholder="🎬 Pasión en la Pista" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Título</label>
-                <input type="text" id="cfg-videoSectionTitle" placeholder="Nuestras Clases en Acción" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo</label>
-                <input type="text" id="cfg-videoSectionSubtitle" placeholder="Descubre el ambiente..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Mensaje Predeterminado al Hacer Clic</label>
+                <textarea id="cfg-whatsappMessage" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none"></textarea>
               </div>
             </div>
 
-            <!-- Grid de Videos -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <!-- Video 1 -->
-              <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px] font-bold">1</span>
-                    <span class="text-xs font-bold text-white">Video 1</span>
-                    <span id="cfg-video1TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">Instagram</span>
-                  </div>
-                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
-                    <input type="checkbox" id="cfg-video1Enabled" class="rounded bg-slate-800 border-slate-700 text-amber-400 focus:ring-0" checked>
-                    <span>Activo</span>
-                  </label>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-0.5">Plataforma</label>
-                    <select id="cfg-video1Type" onchange="updateVideoCardTypeUI(1, this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                      <option value="instagram">Instagram Reel / Post</option>
-                      <option value="facebook">Facebook Video</option>
-                      <option value="direct">Video MP4 Directo</option>
-                      <option value="youtube">YouTube Short / Video</option>
-                      <option value="tiktok">TikTok</option>
-                      <option value="auto">Auto-detectar</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-0.5">Título</label>
-                    <input type="text" id="cfg-video1Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-0.5">Enlace o URL</label>
-                  <input type="text" id="cfg-video1Url" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
-                  <input type="text" id="cfg-video1Desc" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                </div>
-              </div>
-
-              <!-- Video 2 -->
-              <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px] font-bold">2</span>
-                    <span class="text-xs font-bold text-white">Video 2</span>
-                    <span id="cfg-video2TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">Instagram</span>
-                  </div>
-                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
-                    <input type="checkbox" id="cfg-video2Enabled" class="rounded bg-slate-800 border-slate-700 text-amber-400 focus:ring-0" checked>
-                    <span>Activo</span>
-                  </label>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-0.5">Plataforma</label>
-                    <select id="cfg-video2Type" onchange="updateVideoCardTypeUI(2, this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                      <option value="instagram">Instagram Reel / Post</option>
-                      <option value="facebook">Facebook Video</option>
-                      <option value="direct">Video MP4 Directo</option>
-                      <option value="youtube">YouTube Short / Video</option>
-                      <option value="tiktok">TikTok</option>
-                      <option value="auto">Auto-detectar</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-0.5">Título</label>
-                    <input type="text" id="cfg-video2Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-0.5">Enlace o URL</label>
-                  <input type="text" id="cfg-video2Url" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
-                  <input type="text" id="cfg-video2Desc" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                </div>
-              </div>
-
-              <!-- Video 3 -->
-              <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px] font-bold">3</span>
-                    <span class="text-xs font-bold text-white">Video 3</span>
-                    <span id="cfg-video3TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">Facebook</span>
-                  </div>
-                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
-                    <input type="checkbox" id="cfg-video3Enabled" class="rounded bg-slate-800 border-slate-700 text-amber-400 focus:ring-0" checked>
-                    <span>Activo</span>
-                  </label>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-0.5">Plataforma</label>
-                    <select id="cfg-video3Type" onchange="updateVideoCardTypeUI(3, this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                      <option value="facebook">Facebook Video</option>
-                      <option value="instagram">Instagram Reel / Post</option>
-                      <option value="direct">Video MP4 Directo</option>
-                      <option value="youtube">YouTube Short / Video</option>
-                      <option value="tiktok">TikTok</option>
-                      <option value="auto">Auto-detectar</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-0.5">Título</label>
-                    <input type="text" id="cfg-video3Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-0.5">Enlace o URL</label>
-                  <input type="text" id="cfg-video3Url" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
-                  <input type="text" id="cfg-video3Desc" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                </div>
-              </div>
-
-              <!-- Video 4 -->
-              <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px] font-bold">4</span>
-                    <span class="text-xs font-bold text-white">Video 4</span>
-                    <span id="cfg-video4TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">Instagram</span>
-                  </div>
-                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
-                    <input type="checkbox" id="cfg-video4Enabled" class="rounded bg-slate-800 border-slate-700 text-amber-400 focus:ring-0">
-                    <span>Activo</span>
-                  </label>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-0.5">Plataforma</label>
-                    <select id="cfg-video4Type" onchange="updateVideoCardTypeUI(4, this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                      <option value="instagram">Instagram Reel / Post</option>
-                      <option value="facebook">Facebook Video</option>
-                      <option value="direct">Video MP4 Directo</option>
-                      <option value="youtube">YouTube Short / Video</option>
-                      <option value="tiktok">TikTok</option>
-                      <option value="auto">Auto-detectar</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-0.5">Título</label>
-                    <input type="text" id="cfg-video4Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-0.5">Enlace o URL</label>
-                  <input type="text" id="cfg-video4Url" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
-                  <input type="text" id="cfg-video4Desc" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB: WHATSAPP OFICIAL -->
-        <!-- ========================================== -->
-        <section id="tab-whatsapp" class="tab-content hidden space-y-5">
-          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
-                <span>💬</span> WhatsApp Oficial
-              </h2>
-            </div>
-
-            <!-- Selector de Modo -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-emerald-500/50 cursor-pointer transition-all">
-                <input type="radio" name="cfg-whatsappType" value="direct" id="cfg-waType-direct" class="text-emerald-500 focus:ring-0" onchange="toggleWaTypeFields()">
-                <div>
-                  <span class="block text-xs font-bold text-white">Chat Directo</span>
-                  <span class="block text-[11px] text-slate-400">Mensaje privado al número oficial.</span>
-                </div>
-              </label>
-              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-emerald-500/50 cursor-pointer transition-all">
-                <input type="radio" name="cfg-whatsappType" value="group" id="cfg-waType-group" class="text-emerald-500 focus:ring-0" onchange="toggleWaTypeFields()">
-                <div>
-                  <span class="block text-xs font-bold text-white">Grupo de Informes</span>
-                  <span class="block text-[11px] text-slate-400">Enlace de invitación grupal.</span>
-                </div>
-              </label>
-            </div>
-
-            <!-- Campo Grupo -->
-            <div id="wa-group-field-box" class="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/30">
-              <label class="block text-xs font-semibold text-emerald-200 mb-1">Enlace de Invitación al Grupo</label>
-              <input type="url" id="cfg-whatsappGroupUrl" placeholder="https://chat.whatsapp.com/..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-emerald-400 focus:outline-none">
-            </div>
-
-            <!-- Campos Chat Directo -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Número (Lada internacional, sin espacios)</label>
-                <input type="text" id="cfg-whatsappNumber" placeholder="525512345678" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Número Visible en Pantalla</label>
-                <input type="text" id="cfg-whatsappDisplay" placeholder="55 1234 5678" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Mensaje Predeterminado</label>
-              <textarea id="cfg-whatsappMessage" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs"></textarea>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB: REDES SOCIALES -->
-        <!-- ========================================== -->
-        <section id="tab-social" class="tab-content hidden space-y-5">
-          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+            <!-- BLOQUE: REDES SOCIALES -->
+            <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 space-y-4">
+              <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 border-b border-slate-800/80 pb-2">
                 <span>🌐</span> Redes Sociales
-              </h2>
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Facebook</label>
+                  <input type="text" id="cfg-facebookUrl" placeholder="https://facebook.com/..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Instagram</label>
+                  <input type="text" id="cfg-instagramUrl" placeholder="https://instagram.com/..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">TikTok</label>
+                  <input type="text" id="cfg-tiktokUrl" placeholder="https://tiktok.com/@..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">YouTube</label>
+                  <input type="text" id="cfg-youtubeUrl" placeholder="https://youtube.com/@..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Facebook</label>
-                <input type="text" id="cfg-facebookUrl" placeholder="https://facebook.com/..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Instagram</label>
-                <input type="text" id="cfg-instagramUrl" placeholder="https://instagram.com/..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">TikTok</label>
-                <input type="text" id="cfg-tiktokUrl" placeholder="https://tiktok.com/@..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">YouTube</label>
-                <input type="text" id="cfg-youtubeUrl" placeholder="https://youtube.com/@..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1320,61 +1139,6 @@
     </div>
   </div>
 
-  <!-- MODAL: PANEL DE EDICIÓN DINÁMICO DE HORARIOS -->
-  <div id="schedule-editor-modal" style="display: none;" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md" onclick="if (event.target === this) closeScheduleEditorModal();">
-    <div class="bg-[#0B1226] border border-amber-500/40 rounded-3xl max-w-4xl w-full p-5 sm:p-7 shadow-2xl relative max-h-[92vh] flex flex-col">
-      
-      <!-- Encabezado del Modal -->
-      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/30 text-amber-400 flex items-center justify-center text-lg">✏️</span>
-          <div>
-            <h3 class="text-lg sm:text-xl font-serif-title font-bold text-white">Edición de Horarios</h3>
-          </div>
-        </div>
-        <button onclick="closeScheduleEditorModal()" class="text-slate-400 hover:text-white p-2 rounded-full hover:bg-slate-800 transition-colors">✕</button>
-      </div>
-
-      <!-- Selector de Día en Pestañas -->
-      <div class="flex items-center gap-1.5 overflow-x-auto py-3 border-b border-slate-800 text-xs font-bold">
-        <button type="button" onclick="selectEditorDay(1)" id="editor-day-tab-1" class="editor-day-tab active px-4 py-2 rounded-xl bg-amber-400 text-slate-950 shadow">Lunes</button>
-        <button type="button" onclick="selectEditorDay(2)" id="editor-day-tab-2" class="editor-day-tab px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:border-amber-400/40">Martes</button>
-        <button type="button" onclick="selectEditorDay(3)" id="editor-day-tab-3" class="editor-day-tab px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:border-amber-400/40">Miércoles (Descanso)</button>
-        <button type="button" onclick="selectEditorDay(4)" id="editor-day-tab-4" class="editor-day-tab px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:border-amber-400/40">Jueves</button>
-        <button type="button" onclick="selectEditorDay(5)" id="editor-day-tab-5" class="editor-day-tab px-4 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-800 hover:border-amber-400/40">Viernes</button>
-      </div>
-
-      <!-- Formulario de Edición (Scrollable) -->
-      <div class="overflow-y-auto py-4 space-y-6 flex-1 pr-1 custom-scrollbar">
-        <div id="editor-day-fields-container" class="space-y-6">
-          <!-- Inyectado dinámicamente por schedule_manager.js -->
-        </div>
-      </div>
-
-      <!-- Barra Inferior de Acciones -->
-      <div class="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="resetScheduleToDefault()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold border border-slate-700 transition-colors">
-            🔄 Restablecer por Defecto
-          </button>
-          <button type="button" onclick="downloadDynamicScheduleImage()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold border border-amber-500/40 transition-all flex items-center gap-1.5 hover:scale-105" title="Genera y descarga la imagen web del horario con tus cambios">
-            <span>📥</span> Descargar Imagen (PNG)
-          </button>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="closeScheduleEditorModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold transition-colors">
-            Cancelar
-          </button>
-          <button type="button" onclick="saveScheduleEditor()" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black shadow-lg shadow-amber-500/20 transition-all flex items-center gap-1.5 hover:scale-105">
-            <span>💾 Guardar Cambios</span>
-          </button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
   <!-- Toast Notification Flotante -->
   <div id="admin-toast" class="fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-2xl bg-amber-400 text-slate-950 font-bold text-xs shadow-2xl transition-all transform duration-300 translate-y-24 opacity-0 flex items-center gap-2 border border-amber-300">
     <span id="admin-toast-icon">✨</span>
@@ -1384,7 +1148,18 @@
   <!-- SCRIPT DE LÓGICA ADMINISTRATIVA -->
   <script>
     // Algoritmo puro SHA-256 (funciona de forma 100% independiente en file://, http:// y https://)
-    function pureSha256(ascii) {
+        // Sanitización XSS
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+function pureSha256(ascii) {
       function rightRotate(value, amount) {
         return (value >>> amount) | (value << (32 - amount));
       }
@@ -1491,30 +1266,62 @@
         if (typeof updateCloudUIStatus === "function") updateCloudUIStatus();
         if (typeof syncCloudDataToAdminIfNewer === "function") syncCloudDataToAdminIfNewer();
         updateCloudUserUI();
+        if (typeof renderAdminScheduleStudio === "function") renderAdminScheduleStudio();
       } else {
         loginScreen.classList.remove("hidden");
         dashboard.classList.add("hidden");
       }
     }
 
-    // Login Handler con contraseña maestra local (admin123)
+    // Rate limiting / Brute-force protection
+    let failedLoginAttempts = parseInt(sessionStorage.getItem("admin_login_fails") || "0", 10);
+    let loginLockoutTime = parseInt(sessionStorage.getItem("admin_login_lockout") || "0", 10);
+
+    // Login Handler con contraseña maestra local (admin123) y protección anti fuerza bruta
     function handleAdminLogin(e) {
       e.preventDefault();
       const input = document.getElementById("admin-pass-input");
       const err = document.getElementById("login-error-msg");
       const val = input.value.trim();
 
+      const now = Date.now();
+      if (loginLockoutTime > now) {
+        const remainingSec = Math.ceil((loginLockoutTime - now) / 1000);
+        if (err) {
+          err.textContent = "🛑 Demasiados intentos fallidos. Bloqueado temporalmente. Espera " + remainingSec + " segundos.";
+          err.classList.remove("hidden");
+        }
+        return;
+      }
+
       const storedHash = localStorage.getItem(PASS_STORAGE_KEY) || DEFAULT_PASS_HASH;
       const hashedInput = pureSha256(val);
 
       if (val === "admin123" || hashedInput === storedHash) {
+        failedLoginAttempts = 0;
+        sessionStorage.removeItem("admin_login_fails");
+        sessionStorage.removeItem("admin_login_lockout");
         sessionStorage.setItem(SESSION_KEY, "true");
         if (err) err.classList.add("hidden");
         input.value = "";
         checkAuthStatus();
         showAdminToast("¡Sesión iniciada correctamente! Bienvenido al panel.", "🎉");
       } else {
-        if (err) err.classList.remove("hidden");
+        failedLoginAttempts++;
+        sessionStorage.setItem("admin_login_fails", failedLoginAttempts);
+        if (failedLoginAttempts >= 5) {
+          loginLockoutTime = Date.now() + 30000;
+          sessionStorage.setItem("admin_login_lockout", loginLockoutTime);
+          if (err) {
+            err.textContent = "🛑 5 intentos fallidos consecutivos. Bloqueado temporalmente durante 30 segundos por seguridad.";
+            err.classList.remove("hidden");
+          }
+        } else {
+          if (err) {
+            err.textContent = "⚠️ Contraseña incorrecta (Intento " + failedLoginAttempts + "/5). Por defecto es: admin123";
+            err.classList.remove("hidden");
+          }
+        }
       }
     }
 
@@ -1688,6 +1495,7 @@
 
     // Navegación de pestañas
     function switchTab(tabId) {
+      if (tabId === "whatsapp") tabId = "social";
       document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
       document.querySelectorAll(".nav-tab").forEach(el => el.classList.remove("active"));
 
@@ -1695,7 +1503,360 @@
       const btn = document.getElementById(`tab-btn-${tabId}`);
       if (target) target.classList.remove("hidden");
       if (btn) btn.classList.add("active");
+
+      if (tabId === "schedule" && typeof renderAdminScheduleStudio === "function") {
+        renderAdminScheduleStudio();
+      }
     }
+
+    // ============================================================
+    // ESTUDIO MODERNO Y DIRECTO DE HORARIOS (EN PÁGINA)
+    // ============================================================
+    let adminScheduleActiveDay = 1;
+
+    const SCHEDULE_DAY_NAMES = {
+      1: "Lunes",
+      2: "Martes",
+      3: "Miércoles",
+      4: "Jueves",
+      5: "Viernes",
+      6: "Sábado",
+      0: "Domingo"
+    };
+
+    function selectAdminScheduleDay(dayIdx) {
+      adminScheduleActiveDay = parseInt(dayIdx, 10);
+      renderAdminScheduleStudio();
+    }
+
+    function renderAdminScheduleStudio() {
+      if (typeof currentSchedule === "undefined" || !currentSchedule || !currentSchedule.days) {
+        if (typeof loadScheduleData === "function") {
+          currentSchedule = loadScheduleData();
+        } else {
+          return;
+        }
+      }
+
+      // Render Day Tabs
+      const tabsContainer = document.getElementById("admin-schedule-day-tabs");
+      if (tabsContainer) {
+        const dayKeys = [1, 2, 3, 4, 5, 6, 0];
+        tabsContainer.innerHTML = dayKeys.map(k => {
+          const d = currentSchedule.days[k] || { name: SCHEDULE_DAY_NAMES[k], hasClasses: false, classes: [] };
+          const isActive = (k === adminScheduleActiveDay);
+          const hasCls = d.hasClasses !== false && d.classes && d.classes.length > 0;
+          const count = d.classes ? d.classes.length : 0;
+          const statusBadge = hasCls 
+            ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${isActive ? 'bg-black/20 text-slate-900' : 'bg-emerald-500/20 text-emerald-400'}"><span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-slate-950' : 'bg-emerald-400'}"></span>${count} cl</span>`
+            : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${isActive ? 'bg-black/20 text-slate-900' : 'bg-slate-800 text-slate-400'}">Descanso</span>`;
+
+          return `
+            <button type="button" onclick="selectAdminScheduleDay(${k})" 
+              class="flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 border cursor-pointer ${
+                isActive 
+                  ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-md shadow-amber-400/20 scale-102' 
+                  : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-700 hover:bg-slate-800/80'
+              }">
+              <span>${SCHEDULE_DAY_NAMES[k]}</span>
+              ${statusBadge}
+            </button>
+          `;
+        }).join("");
+      }
+
+      // Render Active Day Panel
+      const panel = document.getElementById("admin-schedule-active-day-panel");
+      if (!panel) return;
+
+      const activeDayData = currentSchedule.days[adminScheduleActiveDay] || {
+        name: SCHEDULE_DAY_NAMES[adminScheduleActiveDay],
+        key: SCHEDULE_DAY_NAMES[adminScheduleActiveDay].toLowerCase(),
+        hasClasses: false,
+        classes: []
+      };
+
+      const hasClasses = activeDayData.hasClasses !== false;
+      const classes = activeDayData.classes || [];
+
+      let htmlContent = "";
+
+      // Day Header & Toggle
+      htmlContent += `
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-base font-bold text-white">${SCHEDULE_DAY_NAMES[adminScheduleActiveDay]}</h3>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${hasClasses ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-slate-800 text-slate-400 border border-slate-700'}">
+                ${hasClasses ? `${classes.length} Clase(s) programada(s)` : 'Día de descanso'}
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5">Activa o desactiva clases para este día de la semana.</p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold ${hasClasses ? 'text-emerald-400' : 'text-slate-400'}">
+              ${hasClasses ? 'Con Clases' : 'Descanso'}
+            </span>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" class="sr-only peer" ${hasClasses ? 'checked' : ''} onchange="toggleAdminDayHasClasses(this.checked)">
+              <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+            </label>
+          </div>
+        </div>
+      `;
+
+      if (!hasClasses) {
+        // Rest Day fields
+        htmlContent += `
+          <div class="p-5 rounded-2xl bg-slate-900/30 border border-slate-800/80 space-y-3">
+            <h4 class="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+              <span>💤</span> Mensaje de Día de Descanso
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Título de Descanso</label>
+                <input type="text" value="${escapeHtml(activeDayData.restTitle || 'Día de Descanso')}" 
+                  onchange="setAdminDayRestField('restTitle', this.value)"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Subtítulo</label>
+                <input type="text" value="${escapeHtml(activeDayData.restSubtitle || 'Sin clases presenciales hoy')}" 
+                  onchange="setAdminDayRestField('restSubtitle', this.value)"
+                  class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Mensaje Explicativo</label>
+              <textarea rows="2" onchange="setAdminDayRestField('restDesc', this.value)"
+                class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">${escapeHtml(activeDayData.restDesc || '')}</textarea>
+            </div>
+          </div>
+        `;
+      } else {
+        // Classes list
+        if (classes.length === 0) {
+          htmlContent += `
+            <div class="p-6 rounded-2xl bg-slate-900/30 border border-dashed border-slate-800 text-center space-y-2">
+              <p class="text-xs text-slate-400">No hay clases configuradas para este día todavía.</p>
+              <button type="button" onclick="addAdminClassToDay()" class="px-4 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/40 text-xs font-bold transition-all cursor-pointer">
+                ➕ Agregar Primera Clase
+              </button>
+            </div>
+          `;
+        } else {
+          htmlContent += `<div class="space-y-4">`;
+          classes.forEach((cls, idx) => {
+            const timeVal = cls.time || (currentSchedule.slots && currentSchedule.slots[cls.slotIndex] ? currentSchedule.slots[cls.slotIndex].time : (idx === 0 ? '7:00 PM a 8:00 PM' : '8:00 PM a 9:00 PM'));
+            const pointsText = Array.isArray(cls.points) ? cls.points.join("\n") : (cls.points || "");
+
+            htmlContent += `
+              <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-800/90 hover:border-amber-500/40 transition-all space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-amber-400/10 border border-amber-400/30 text-amber-400 font-bold text-sm flex items-center justify-center">
+                      ${cls.icon || '💃'}
+                    </span>
+                    <div>
+                      <h4 class="text-sm font-bold text-white">${escapeHtml(cls.title || 'Clase')}</h4>
+                      <p class="text-[10px] text-amber-300 font-mono">${escapeHtml(timeVal)} • ${escapeHtml(cls.level || 'Todos los Niveles')}</p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="removeAdminClassFromDay(${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-950/40 border border-transparent hover:border-rose-800 transition-colors cursor-pointer" title="Eliminar clase">
+                    🗑️ <span class="text-xs hidden sm:inline">Eliminar</span>
+                  </button>
+                </div>
+
+                <!-- Chips Rápidos de Ritmo (1 Clic) -->
+                <div>
+                  <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">⚡ Asignar Ritmo Rápido:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="setAdminClassRhythm(${idx}, 'Salsa Cubana', '⚡', 'blue')" class="px-2.5 py-1 rounded-lg bg-blue-950/60 hover:bg-blue-900/60 text-blue-300 border border-blue-800 text-[11px] font-semibold transition-all cursor-pointer">
+                      🇨🇺 Salsa Cubana
+                    </button>
+                    <button type="button" onclick="setAdminClassRhythm(${idx}, 'Salsa en Línea', '🔥', 'rose')" class="px-2.5 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/60 text-rose-300 border border-rose-800 text-[11px] font-semibold transition-all cursor-pointer">
+                      🔥 Salsa en Línea
+                    </button>
+                    <button type="button" onclick="setAdminClassRhythm(${idx}, 'Cumbia', '🥁', 'amber')" class="px-2.5 py-1 rounded-lg bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800 text-[11px] font-semibold transition-all cursor-pointer">
+                      🥁 Cumbia
+                    </button>
+                    <button type="button" onclick="setAdminClassRhythm(${idx}, 'Bachata', '🎸', 'purple')" class="px-2.5 py-1 rounded-lg bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800 text-[11px] font-semibold transition-all cursor-pointer">
+                      🎸 Bachata
+                    </button>
+                    <button type="button" onclick="setAdminClassRhythm(${idx}, 'Estilo y Pasos', '💃', 'emerald')" class="px-2.5 py-1 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-300 border border-emerald-800 text-[11px] font-semibold transition-all cursor-pointer">
+                      💃 Estilo y Pasos
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Chips Rápidos de Nivel (1 Clic) -->
+                <div>
+                  <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">🌱 Asignar Nivel:</span>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="setAdminClassLevel(${idx}, 'Nivel Básico', '¡Desde Cero!')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/30 text-[11px] font-semibold transition-all cursor-pointer">
+                      🌱 ¡Desde Cero!
+                    </button>
+                    <button type="button" onclick="setAdminClassLevel(${idx}, 'Nivel Principiante', 'Principiante')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/30 text-[11px] font-semibold transition-all cursor-pointer">
+                      ✨ Principiante
+                    </button>
+                    <button type="button" onclick="setAdminClassLevel(${idx}, 'Nivel Intermedio', 'Intermedio')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/30 text-[11px] font-semibold transition-all cursor-pointer">
+                      ⚡ Intermedio
+                    </button>
+                    <button type="button" onclick="setAdminClassLevel(${idx}, 'Todos los Niveles', 'Todos los Niveles')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 text-[11px] font-semibold transition-all cursor-pointer">
+                      🌟 Todos los Niveles
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Campos Editables -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Horario (ej: 7:00 PM a 8:00 PM)</label>
+                    <input type="text" value="${escapeHtml(timeVal)}" oninput="setAdminClassField(${idx}, 'time', this.value)" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-amber-300 font-mono text-xs focus:border-amber-400 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nombre del Ritmo</label>
+                    <input type="text" value="${escapeHtml(cls.title || '')}" oninput="setAdminClassField(${idx}, 'title', this.value)" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:border-amber-400 focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Enfoque / Tema</label>
+                    <input type="text" value="${escapeHtml(cls.focus || '')}" oninput="setAdminClassField(${idx}, 'focus', this.value)" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Descripción Breve</label>
+                    <textarea rows="2" oninput="setAdminClassField(${idx}, 'desc', this.value)" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">${escapeHtml(cls.desc || '')}</textarea>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-slate-300 mb-1">Puntos Clave (1 por línea)</label>
+                    <textarea rows="2" oninput="setAdminClassField(${idx}, 'points', this.value)" class="w-full px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-200 text-xs font-mono focus:border-amber-400 focus:outline-none">${escapeHtml(pointsText)}</textarea>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+          htmlContent += `</div>`;
+
+          // Botón agregar otra clase
+          htmlContent += `
+            <div class="pt-2">
+              <button type="button" onclick="addAdminClassToDay()" class="w-full py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-850 text-slate-300 hover:text-amber-300 border border-dashed border-slate-700 hover:border-amber-400/50 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span>➕</span> Agregar otra clase a este día
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      panel.innerHTML = htmlContent;
+    }
+
+    function toggleAdminDayHasClasses(hasClasses) {
+      if (!currentSchedule.days[adminScheduleActiveDay]) {
+        currentSchedule.days[adminScheduleActiveDay] = {
+          name: SCHEDULE_DAY_NAMES[adminScheduleActiveDay],
+          key: SCHEDULE_DAY_NAMES[adminScheduleActiveDay].toLowerCase(),
+          hasClasses: false,
+          classes: []
+        };
+      }
+      currentSchedule.days[adminScheduleActiveDay].hasClasses = hasClasses;
+      if (hasClasses && (!currentSchedule.days[adminScheduleActiveDay].classes || currentSchedule.days[adminScheduleActiveDay].classes.length === 0)) {
+        currentSchedule.days[adminScheduleActiveDay].classes = [
+          {
+            slotIndex: 0,
+            time: "7:00 PM a 8:00 PM",
+            title: "Salsa Cubana",
+            level: "Nivel Básico",
+            badge: "¡Desde Cero!",
+            focus: "Bases y Tiempos",
+            desc: "Aprende los fundamentos y la cadencia del baile con conteo claro.",
+            points: ["Paso básico", "Tiempos musicales", "Práctica en pareja"],
+            icon: "🌱",
+            theme: "emerald"
+          }
+        ];
+      }
+      renderAdminScheduleStudio();
+    }
+
+    function setAdminDayRestField(field, val) {
+      if (!currentSchedule.days[adminScheduleActiveDay]) return;
+      currentSchedule.days[adminScheduleActiveDay][field] = val;
+    }
+
+    function setAdminClassField(classIdx, field, val) {
+      const day = currentSchedule.days[adminScheduleActiveDay];
+      if (!day || !day.classes || !day.classes[classIdx]) return;
+      if (field === "points") {
+        day.classes[classIdx].points = val.split("\n").map(s => s.trim()).filter(Boolean);
+      } else {
+        day.classes[classIdx][field] = val;
+      }
+    }
+
+    function setAdminClassRhythm(classIdx, title, icon, theme) {
+      const day = currentSchedule.days[adminScheduleActiveDay];
+      if (!day || !day.classes || !day.classes[classIdx]) return;
+      day.classes[classIdx].title = title;
+      day.classes[classIdx].icon = icon;
+      day.classes[classIdx].theme = theme;
+      renderAdminScheduleStudio();
+    }
+
+    function setAdminClassLevel(classIdx, level, badge) {
+      const day = currentSchedule.days[adminScheduleActiveDay];
+      if (!day || !day.classes || !day.classes[classIdx]) return;
+      day.classes[classIdx].level = level;
+      day.classes[classIdx].badge = badge;
+      renderAdminScheduleStudio();
+    }
+
+    function addAdminClassToDay() {
+      const day = currentSchedule.days[adminScheduleActiveDay];
+      if (!day) return;
+      if (!day.classes) day.classes = [];
+      const count = day.classes.length;
+      const nextTime = count === 0 ? "7:00 PM a 8:00 PM" : (count === 1 ? "8:00 PM a 9:00 PM" : "9:00 PM a 10:00 PM");
+      day.classes.push({
+        slotIndex: count,
+        time: nextTime,
+        title: "Cumbia",
+        level: "Todos los Niveles",
+        badge: "Todos los Niveles",
+        focus: "Vueltas y Pasos Sociales",
+        desc: "Práctica divertida para soltar el cuerpo y bailar con ritmo.",
+        points: ["Vueltas continuas", "Coordinación de pareja", "Práctica con música"],
+        icon: "🥁",
+        theme: "amber"
+      });
+      day.hasClasses = true;
+      renderAdminScheduleStudio();
+    }
+
+    function removeAdminClassFromDay(idx) {
+      const day = currentSchedule.days[adminScheduleActiveDay];
+      if (!day || !day.classes) return;
+      day.classes.splice(idx, 1);
+      if (day.classes.length === 0) {
+        day.hasClasses = false;
+      }
+      renderAdminScheduleStudio();
+    }
+
+    function saveDirectScheduleFromAdmin() {
+      if (typeof saveScheduleData === "function") {
+        saveScheduleData(currentSchedule);
+        showAdminToast("¡Horarios actualizados y publicados en vivo! ✨", "📅");
+      } else {
+        localStorage.setItem("ritmo_salsero_schedule_v10", JSON.stringify(currentSchedule));
+        showAdminToast("Horarios guardados localmente.", "💾");
+      }
+    }
+
 
     // Logo Manager en Admin
     let selectedLogoKey = "opcion4";
@@ -1822,27 +1983,6 @@
         setVal("cfg-p3-period", cfg.plan3.period);
         setVal("cfg-p3-badge", cfg.plan3.badge);
         setVal("cfg-p3-desc", cfg.plan3.desc);
-      }
-
-      // Videos de Redes Sociales
-      const videoSectionCheck = document.getElementById("cfg-videoSectionEnabled");
-      if (videoSectionCheck) {
-        videoSectionCheck.checked = (cfg.videoSectionEnabled !== false);
-        updateVideoSectionVisibilityBadge(videoSectionCheck.checked);
-      }
-      setVal("cfg-videoSectionBadge", cfg.videoSectionBadge || "🎬 Pasión en la Pista");
-      setVal("cfg-videoSectionTitle", cfg.videoSectionTitle || "Nuestras Clases en Acción");
-      setVal("cfg-videoSectionSubtitle", cfg.videoSectionSubtitle || "Descubre el ambiente, la energía y el progreso de nuestros alumnos en Casa de Cultura.");
-
-      for (let i = 1; i <= 4; i++) {
-        const enCheck = document.getElementById(`cfg-video${i}Enabled`);
-        if (enCheck) enCheck.checked = (cfg[`video${i}Enabled`] !== false && (i <= 3 || cfg[`video${i}Enabled`] === true));
-        const typeVal = cfg[`video${i}Type`] || (i === 3 ? "facebook" : "instagram");
-        setVal(`cfg-video${i}Type`, typeVal);
-        if (typeof updateVideoCardTypeUI === "function") updateVideoCardTypeUI(i, typeVal);
-        setVal(`cfg-video${i}Title`, cfg[`video${i}Title`] || "");
-        setVal(`cfg-video${i}Url`, cfg[`video${i}Url`] || "");
-        setVal(`cfg-video${i}Desc`, cfg[`video${i}Desc`] || "");
       }
 
       // WhatsApp
@@ -2041,32 +2181,7 @@
         callBtnText: getVal("cfg-callBtnText", "📞 Llamar a la Escuela"),
         callBtnPhone: phoneVal,
 
-        // Galería de Videos de Redes Sociales
-        videoSectionEnabled: document.getElementById("cfg-videoSectionEnabled") ? document.getElementById("cfg-videoSectionEnabled").checked : true,
-        videoSectionBadge: getVal("cfg-videoSectionBadge", "🎬 Pasión en la Pista"),
-        videoSectionTitle: getVal("cfg-videoSectionTitle", "Nuestras Clases en Acción"),
-        videoSectionSubtitle: getVal("cfg-videoSectionSubtitle", "Descubre el ambiente, la energía y el progreso de nuestros alumnos en Casa de Cultura."),
-        video1Type: getVal("cfg-video1Type", "instagram"),
-        video1Enabled: document.getElementById("cfg-video1Enabled") ? document.getElementById("cfg-video1Enabled").checked : true,
-        video1Title: getVal("cfg-video1Title", ""),
-        video1Url: getVal("cfg-video1Url", ""),
-        video1Desc: getVal("cfg-video1Desc", ""),
-        video2Type: getVal("cfg-video2Type", "instagram"),
-        video2Enabled: document.getElementById("cfg-video2Enabled") ? document.getElementById("cfg-video2Enabled").checked : true,
-        video2Title: getVal("cfg-video2Title", ""),
-        video2Url: getVal("cfg-video2Url", ""),
-        video2Desc: getVal("cfg-video2Desc", ""),
-        video3Type: getVal("cfg-video3Type", "facebook"),
-        video3Enabled: document.getElementById("cfg-video3Enabled") ? document.getElementById("cfg-video3Enabled").checked : true,
-        video3Title: getVal("cfg-video3Title", ""),
-        video3Url: getVal("cfg-video3Url", ""),
-        video3Desc: getVal("cfg-video3Desc", ""),
-        video4Type: getVal("cfg-video4Type", "instagram"),
-        video4Enabled: document.getElementById("cfg-video4Enabled") ? document.getElementById("cfg-video4Enabled").checked : false,
-        video4Title: getVal("cfg-video4Title", ""),
-        video4Url: getVal("cfg-video4Url", ""),
-        video4Desc: getVal("cfg-video4Desc", "")
-      };
+        };
 
       saveSiteConfig(updated);
       try {
@@ -2212,42 +2327,6 @@
       } else {
         badge.textContent = "Oculto";
         badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30";
-      }
-    }
-
-    // Actualizar insignia visual de estado para Galería de Videos
-    function updateVideoSectionVisibilityBadge(isChecked) {
-      const badge = document.getElementById("cfg-videoSectionEnabled-badge");
-      if (!badge) return;
-      if (isChecked) {
-        badge.textContent = "Visible";
-        badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
-      } else {
-        badge.textContent = "Oculta";
-        badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30";
-      }
-    }
-
-    // Actualizar insignia visual y placeholder según la plataforma elegida para cada video
-    function updateVideoCardTypeUI(num, val) {
-      const badge = document.getElementById(`cfg-video${num}TypeBadge`);
-      const urlInput = document.getElementById(`cfg-video${num}Url`);
-      if (!badge) return;
-
-      const map = {
-        instagram: { text: "📸 Instagram Reel", cls: "bg-pink-500/20 text-pink-300 border-pink-500/30", placeholder: "https://www.instagram.com/reel/... o <iframe src=...>" },
-        facebook: { text: "📘 Facebook Video", cls: "bg-blue-500/20 text-blue-300 border-blue-500/30", placeholder: "https://www.facebook.com/reel/... o <iframe src=...>" },
-        direct: { text: "🎥 Video Directo MP4", cls: "bg-emerald-500/20 text-emerald-300 border-emerald-500/30", placeholder: "assets/videos/mi_video.mp4 o https://.../video.mp4" },
-        youtube: { text: "▶️ YouTube", cls: "bg-red-500/20 text-red-300 border-red-500/30", placeholder: "https://www.youtube.com/watch?v=... o shorts" },
-        tiktok: { text: "🎵 TikTok", cls: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30", placeholder: "https://www.tiktok.com/@.../video/..." },
-        auto: { text: "⚡ Auto-detectar", cls: "bg-amber-500/20 text-amber-300 border-amber-500/30", placeholder: "Pega enlace de Instagram, Facebook, YouTube, TikTok o iframe" }
-      };
-
-      const item = map[val] || map.auto;
-      badge.textContent = item.text;
-      badge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border ${item.cls}`;
-      if (urlInput && !urlInput.value) {
-        urlInput.placeholder = item.placeholder;
       }
     }
 
@@ -2739,14 +2818,6 @@
       if (pricingToggle) {
         pricingToggle.addEventListener("change", (e) => {
           updatePricingVisibilityBadge(e.target.checked);
-        });
-      }
-
-      // Listeners para Videos
-      const videoToggle = document.getElementById("cfg-videoSectionEnabled");
-      if (videoToggle) {
-        videoToggle.addEventListener("change", (e) => {
-          updateVideoSectionVisibilityBadge(e.target.checked);
         });
       }
 
