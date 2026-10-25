@@ -322,7 +322,7 @@ function refreshAllRapidosUI() {
   });
 }
 
-const STORAGE_KEY = "ritmo_salsero_schedule_v6";
+const STORAGE_KEY = "ritmo_salsero_schedule_v7";
 
 // Current Active State
 let currentSchedule = loadScheduleData();
@@ -1686,32 +1686,32 @@ function drawRitmoSunEmblem(ctx, x, y, size) {
  */
 function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   const W = 1080;
-  const H = 1920; // Formato Vertical 9:16 de Gran Legibilidad (Sin necesidad de zoom en móvil)
+  const H = 1920; // Formato Vertical 9:16 Minimalista (Obsidian & Gold de Lujo, Sin Saturación de Color)
 
-  // 1. FONDO NOCTURNO PROFUNDO (OBSIDIAN & GOLD)
+  // 1. FONDO NOCTURNO ELEGANTE Y SUAVE (OBSIDIANA SUAVE, NO DAÑA LA VISTA)
   const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-  bgGrad.addColorStop(0, "#030612");
-  bgGrad.addColorStop(0.25, "#07132C");
-  bgGrad.addColorStop(0.65, "#050E22");
-  bgGrad.addColorStop(1, "#020409");
+  bgGrad.addColorStop(0, "#050814");
+  bgGrad.addColorStop(0.25, "#081024");
+  bgGrad.addColorStop(0.65, "#060D1E");
+  bgGrad.addColorStop(1, "#030610");
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // Halo de luz dorada ambiental superior
-  const ambient = ctx.createRadialGradient(W / 2, 210, 40, W / 2, 240, 750);
-  ambient.addColorStop(0, "rgba(229, 184, 75, 0.25)");
-  ambient.addColorStop(0.5, "rgba(229, 184, 75, 0.06)");
+  // Halo de iluminación tenue y cálida en la cabecera
+  const ambient = ctx.createRadialGradient(W / 2, 190, 30, W / 2, 220, 650);
+  ambient.addColorStop(0, "rgba(229, 184, 75, 0.16)");
+  ambient.addColorStop(0.6, "rgba(229, 184, 75, 0.03)");
   ambient.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = ambient;
   ctx.fillRect(0, 0, W, H);
 
-  // Puntos estelares sutiles
+  // Puntos estelares sutiles y delicados
   ctx.save();
-  ctx.fillStyle = "rgba(255, 255, 255, 0.4)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
   const starSeeds = [
-    [80, 80, 2], [220, 150, 1.5], [440, 85, 2.5], [740, 130, 1.5],
-    [980, 70, 2], [120, 520, 1.5], [990, 600, 2], [100, 1080, 1.8],
-    [980, 1220, 1.5], [75, 1620, 2], [990, 1700, 2], [540, 1885, 1.5]
+    [90, 80, 1.8], [240, 150, 1.2], [460, 90, 2], [730, 130, 1.2],
+    [970, 75, 1.8], [110, 520, 1.2], [980, 590, 1.8], [95, 1080, 1.5],
+    [975, 1220, 1.2], [85, 1620, 1.8], [980, 1700, 1.8], [540, 1890, 1.2]
   ];
   starSeeds.forEach(([sx, sy, sr]) => {
     ctx.beginPath();
@@ -1720,52 +1720,35 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   });
   ctx.restore();
 
-  // 2. MARCO DORADO DE GALA CON BISEL
+  // 2. MARCO DORADO FINO Y ELEGANTE
   ctx.save();
-  ctx.lineWidth = 4;
+  ctx.lineWidth = 3;
   const borderGrad = ctx.createLinearGradient(0, 0, W, H);
-  borderGrad.addColorStop(0, "#FFF3BA");
-  borderGrad.addColorStop(0.35, "#E5B84B");
-  borderGrad.addColorStop(0.7, "#99711A");
-  borderGrad.addColorStop(1, "#FDF3C7");
+  borderGrad.addColorStop(0, "#F7E5A9");
+  borderGrad.addColorStop(0.35, "#D8A738");
+  borderGrad.addColorStop(0.7, "#8C6314");
+  borderGrad.addColorStop(1, "#F7E5A9");
   ctx.strokeStyle = borderGrad;
-  drawCanvasRoundRect(ctx, 28, 28, W - 56, H - 56, 26);
+  drawCanvasRoundRect(ctx, 30, 30, W - 60, H - 60, 24);
   ctx.stroke();
 
-  // Marco interior fino
-  ctx.lineWidth = 1.5;
-  ctx.strokeStyle = "rgba(229, 184, 75, 0.45)";
-  drawCanvasRoundRect(ctx, 40, 40, W - 80, H - 80, 20);
+  // Marco interior sutil
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = "rgba(229, 184, 75, 0.35)";
+  drawCanvasRoundRect(ctx, 42, 42, W - 84, H - 84, 18);
   ctx.stroke();
-
-  // Acentos en las esquinas
-  const drawCornerAccent = (cx, cy) => {
-    ctx.save();
-    ctx.fillStyle = "#E5B84B";
-    ctx.beginPath();
-    ctx.arc(cx, cy, 6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = "#FFF3BA";
-    ctx.stroke();
-    ctx.restore();
-  };
-  drawCornerAccent(48, 48);
-  drawCornerAccent(W - 48, 48);
-  drawCornerAccent(48, H - 48);
-  drawCornerAccent(W - 48, H - 48);
   ctx.restore();
 
-  // 3. ENCABEZADO CENTRADO CON TIPOGRAFÍA GRANDE Y CLARA
-  // Logo / Emblema
-  const emblemSize = 135;
+  // 3. ENCABEZADO MINIMALISTA CENTRADO
+  // Logotipo / Emblema
+  const emblemSize = 125;
   const emblemX = (W - emblemSize) / 2;
-  const emblemY = 55;
+  const emblemY = 60;
   if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
     try {
       ctx.save();
-      ctx.shadowColor = "rgba(0, 0, 0, 0.75)";
-      ctx.shadowBlur = 20;
+      ctx.shadowColor = "rgba(0, 0, 0, 0.7)";
+      ctx.shadowBlur = 16;
       ctx.drawImage(logoImg, emblemX, emblemY, emblemSize, emblemSize);
       ctx.restore();
     } catch (e) {
@@ -1775,121 +1758,107 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
     drawRitmoSunEmblem(ctx, emblemX, emblemY, emblemSize);
   }
 
-  // Título: RITMO SALSERO (Grande: 58px)
+  // Título: RITMO SALSERO (Elegante dorado champán)
   ctx.save();
   ctx.textAlign = "center";
-  ctx.font = "bold 58px serif";
-  const titleGrad = ctx.createLinearGradient(W / 2 - 280, 200, W / 2 + 280, 250);
+  ctx.font = "bold 54px serif";
+  const titleGrad = ctx.createLinearGradient(W / 2 - 240, 190, W / 2 + 240, 235);
   titleGrad.addColorStop(0, "#FFF9E6");
-  titleGrad.addColorStop(0.35, "#F3CA65");
-  titleGrad.addColorStop(0.7, "#C79527");
-  titleGrad.addColorStop(1, "#FFEBA8");
+  titleGrad.addColorStop(0.4, "#E5B84B");
+  titleGrad.addColorStop(0.8, "#B8861B");
+  titleGrad.addColorStop(1, "#FDF3C7");
   ctx.fillStyle = titleGrad;
-  ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
-  ctx.shadowBlur = 18;
-  ctx.fillText("RITMO SALSERO", W / 2, 238);
+  ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
+  ctx.shadowBlur = 14;
+  ctx.fillText("RITMO SALSERO", W / 2, 230);
 
-  // Eslogan
-  ctx.font = "bold 18px sans-serif";
-  ctx.fillStyle = "#E5B84B";
-  ctx.shadowBlur = 6;
-  ctx.fillText("ACADEMIA DE BAILE • SALSA & CUMBIA", W / 2, 274);
-  ctx.restore();
-
-  // Sede Oficial (Píldora destacada)
-  const sedePillW = 860;
-  const sedePillH = 50;
-  const sedePillX = (W - sedePillW) / 2;
-  const sedePillY = 300;
-
-  ctx.save();
-  ctx.fillStyle = "rgba(12, 22, 48, 0.94)";
-  ctx.strokeStyle = "rgba(229, 184, 75, 0.6)";
-  ctx.lineWidth = 1.5;
-  drawCanvasRoundRect(ctx, sedePillX, sedePillY, sedePillW, sedePillH, 16);
-  ctx.fill();
-  ctx.stroke();
-
+  // Eslogan sobrio
   ctx.font = "bold 16px sans-serif";
-  ctx.fillStyle = "#FDE68A";
-  ctx.textAlign = "center";
-  ctx.fillText("📍 SEDE OFICIAL: Casa de Cultura Neteotiloyan • San Martín de las Pirámides", W / 2, sedePillY + 31);
+  ctx.fillStyle = "#D4AF37";
+  ctx.shadowBlur = 4;
+  ctx.fillText("ACADEMIA DE BAILE • SALSA & CUMBIA", W / 2, 264);
+
+  // Sede Oficial sutil y clara
+  ctx.font = "15px sans-serif";
+  ctx.fillStyle = "#CBD5E1";
+  ctx.shadowBlur = 0;
+  ctx.fillText("📍 Casa de Cultura Neteotiloyan • San Martín de las Pirámides", W / 2, 296);
   ctx.restore();
 
-  // 4. DISTRIBUCIÓN VERTICAL DE LOS DÍAS (MÁXIMA LEGIBILIDAD)
+  // 4. DISTRIBUCIÓN VERTICAL DE DÍAS (MÁXIMA CLARIDAD Y SIN ELEMENTOS ENCIMADOS)
   const cardW = 960;
   const cardX = (W - cardW) / 2; // 60px
-  const cardH = 335;
+  const cardH = 325;
   const slots = currentSchedule.slots || [
     { label: "7:00 PM", sublabel: "a 8:00 PM", time: "7:00 PM a 8:00 PM" },
     { label: "8:00 PM", sublabel: "a 9:00 PM", time: "8:00 PM a 9:00 PM" }
   ];
 
   const dayConfigs = [
-    { dayIndex: 1, name: "LUNES", y: 368 },
-    { dayIndex: 2, name: "MARTES", y: 724 },
-    { dayIndex: 4, name: "JUEVES", y: 1136 },
-    { dayIndex: 5, name: "VIERNES", y: 1492 }
+    { dayIndex: 1, name: "LUNES", y: 350 },
+    { dayIndex: 2, name: "MARTES", y: 695 },
+    { dayIndex: 4, name: "JUEVES", y: 1105 },
+    { dayIndex: 5, name: "VIERNES", y: 1450 }
   ];
 
-  // Separador Miércoles de Descanso
-  const miercolesY = 1074;
-  const miercolesW = 820;
+  // Separador Miércoles de Descanso (Sutil y sin colores chillantes)
+  const miercolesY = 1040;
+  const miercolesW = 760;
   const miercolesX = (W - miercolesW) / 2;
   ctx.save();
-  ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-  ctx.strokeStyle = "rgba(148, 163, 184, 0.5)";
-  ctx.lineWidth = 1.5;
-  if (ctx.setLineDash) ctx.setLineDash([8, 8]);
-  drawCanvasRoundRect(ctx, miercolesX, miercolesY, miercolesW, 46, 14);
+  ctx.fillStyle = "rgba(12, 19, 36, 0.75)";
+  ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+  ctx.lineWidth = 1;
+  if (ctx.setLineDash) ctx.setLineDash([6, 6]);
+  drawCanvasRoundRect(ctx, miercolesX, miercolesY, miercolesW, 44, 12);
   ctx.fill();
   ctx.stroke();
   if (ctx.setLineDash) ctx.setLineDash([]);
 
-  ctx.font = "bold 16px sans-serif";
-  ctx.fillStyle = "#CBD5E1";
+  ctx.font = "bold 15px sans-serif";
+  ctx.fillStyle = "#94A3B8";
   ctx.textAlign = "center";
-  ctx.fillText("🌙 MIÉRCOLES: Día de descanso semanal y ensayo libre", W / 2, miercolesY + 29);
+  ctx.fillText("🌙 MIÉRCOLES: Descanso semanal y ensayo libre", W / 2, miercolesY + 28);
   ctx.restore();
 
-  // Dibujar cada Día en Bloque Grande
+  // Dibujar cada Día con Tarjetas Limpias y Concretas
   dayConfigs.forEach(dConf => {
     const dayData = currentSchedule.days ? currentSchedule.days[dConf.dayIndex] : null;
     if (!dayData || !dayData.classes) return;
 
     const y = dConf.y;
 
-    // Contenedor del Día
+    // Contenedor del Día (Fondo obsidiana con borde dorado tenue)
     ctx.save();
-    ctx.fillStyle = "rgba(8, 16, 36, 0.92)";
-    ctx.strokeStyle = "rgba(229, 184, 75, 0.55)";
+    ctx.fillStyle = "rgba(8, 15, 32, 0.88)";
+    ctx.strokeStyle = "rgba(229, 184, 75, 0.38)";
     ctx.lineWidth = 1.5;
-    drawCanvasRoundRect(ctx, cardX, y, cardW, cardH, 22);
+    drawCanvasRoundRect(ctx, cardX, y, cardW, cardH, 20);
     ctx.fill();
     ctx.stroke();
 
-    // Cabecera del Día (Tipografía 30px serif)
-    ctx.font = "bold 30px serif";
+    // Cabecera del Día
+    ctx.font = "bold 26px serif";
     ctx.fillStyle = "#F3CA65";
     ctx.textAlign = "left";
-    ctx.fillText("📅 " + dConf.name, cardX + 24, y + 40);
+    ctx.fillText("📅 " + dConf.name, cardX + 24, y + 36);
 
-    ctx.font = "bold 15px sans-serif";
-    ctx.fillStyle = "#94A3B8";
+    ctx.font = "14px sans-serif";
+    ctx.fillStyle = "#64748B";
     ctx.textAlign = "right";
-    ctx.fillText("2 Sesiones Presenciales", cardX + cardW - 24, y + 38);
+    ctx.fillText("Casa de Cultura • 7:00 y 8:00 PM", cardX + cardW - 24, y + 35);
 
-    // Línea divisoria
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+    // Línea divisoria cabecera
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(cardX + 20, y + 55);
-    ctx.lineTo(cardX + cardW - 20, y + 55);
+    ctx.moveTo(cardX + 20, y + 48);
+    ctx.lineTo(cardX + cardW - 20, y + 48);
     ctx.stroke();
     ctx.restore();
 
-    // Las 2 Clases del Día (7 PM y 8 PM) con ALTURA Y TEXTOS GRANDES
-    const classRowH = 126;
+    // Las 2 Clases del Día (7 PM y 8 PM) - Únicamente: Horario, Nombre y Nivel
+    const classRowH = 120;
     const rowGap = 12;
 
     [0, 1].forEach(slotIdx => {
@@ -1897,68 +1866,64 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
       const classItem = dayData.classes.find(c => c.slotIndex === slotIdx);
       if (!classItem) return;
 
-      const rowY = y + 66 + slotIdx * (classRowH + rowGap);
-      renderVerticalClassRowOnCanvas(ctx, cardX + 16, rowY, cardW - 32, classRowH, classItem, slot.time);
+      const rowY = y + 60 + slotIdx * (classRowH + rowGap);
+      renderMinimalClassRowOnCanvas(ctx, cardX + 16, rowY, cardW - 32, classRowH, classItem, slot.time);
     });
   });
 }
 
 /**
- * Dibuja una fila individual de clase con TIPOGRAFÍA GRANDE Y ALTO CONTRASTE (Sin zoom necesario)
+ * Dibuja una fila de clase MINIMALISTA: Horario, Nombre del Baile y Nivel.
+ * Sin textos largos, sin encimados y con paleta de lujo Obsidian & Gold suave a la vista.
  */
-function renderVerticalClassRowOnCanvas(ctx, x, y, width, height, classItem, timeStr) {
+function renderMinimalClassRowOnCanvas(ctx, x, y, width, height, classItem, timeStr) {
   ctx.save();
 
+  // Colores sofisticados y templados (Cero neón chillante)
   const theme = classItem.theme || "blue";
-  let bgGradStart = "#0E2454";
-  let bgGradEnd = "#071228";
-  let borderColor = "rgba(56, 189, 248, 0.85)";
-  let badgeBg = "rgba(56, 189, 248, 0.30)";
-  let badgeText = "#BAE6FD";
-  let accentColor = "#38BDF8";
+  let bgGradStart = "rgba(18, 28, 54, 0.75)";
+  let bgGradEnd = "rgba(8, 14, 28, 0.85)";
+  let borderColor = "rgba(148, 163, 184, 0.25)";
+  let badgeBg = "rgba(229, 184, 75, 0.12)";
+  let badgeBorder = "rgba(229, 184, 75, 0.40)";
+  let badgeText = "#FDE68A";
 
-  if (theme === "emerald") {
-    bgGradStart = "#0C321E";
-    bgGradEnd = "#04180E";
-    borderColor = "rgba(16, 185, 129, 0.9)";
-    badgeBg = "rgba(16, 185, 129, 0.30)";
-    badgeText = "#A7F3D0";
-    accentColor = "#34D399";
-  } else if (theme === "amber") {
-    bgGradStart = "#362006";
-    bgGradEnd = "#1A0E02";
-    borderColor = "rgba(245, 158, 11, 0.9)";
-    badgeBg = "rgba(245, 158, 11, 0.30)";
+  const normTitle = (classItem.title || "").toLowerCase();
+  const normLevel = (classItem.level || "").toLowerCase();
+
+  if (normTitle.includes("cumbia")) {
+    bgGradStart = "rgba(32, 22, 10, 0.75)";
+    bgGradEnd = "rgba(16, 10, 4, 0.85)";
+    borderColor = "rgba(229, 184, 75, 0.30)";
+    badgeBg = "rgba(229, 184, 75, 0.14)";
+    badgeBorder = "rgba(229, 184, 75, 0.45)";
     badgeText = "#FDE68A";
-    accentColor = "#FBBF24";
-  } else if (theme === "rose") {
-    bgGradStart = "#380D1C";
-    bgGradEnd = "#1A040C";
-    borderColor = "rgba(244, 63, 94, 0.9)";
-    badgeBg = "rgba(244, 63, 94, 0.30)";
+  } else if (normTitle.includes("línea") || normTitle.includes("linea")) {
+    bgGradStart = "rgba(32, 14, 22, 0.75)";
+    bgGradEnd = "rgba(16, 6, 11, 0.85)";
+    borderColor = "rgba(244, 114, 138, 0.28)";
+    badgeBg = "rgba(244, 114, 138, 0.12)";
+    badgeBorder = "rgba(244, 114, 138, 0.40)";
     badgeText = "#FECDD3";
-    accentColor = "#FB7185";
-  } else if (theme === "purple") {
-    bgGradStart = "#2B0D4A";
-    bgGradEnd = "#120422";
-    borderColor = "rgba(168, 85, 247, 0.9)";
-    badgeBg = "rgba(168, 85, 247, 0.30)";
-    badgeText = "#E9D5FF";
-    accentColor = "#C084FC";
-  } else if (theme === "orange") {
-    bgGradStart = "#3E1B05";
-    bgGradEnd = "#1C0B02";
-    borderColor = "rgba(249, 115, 22, 0.9)";
-    badgeBg = "rgba(249, 115, 22, 0.30)";
-    badgeText = "#FED7AA";
-    accentColor = "#FB923C";
-  } else if (theme === "cyan") {
-    bgGradStart = "#09333F";
-    bgGradEnd = "#03171E";
-    borderColor = "rgba(6, 182, 212, 0.9)";
-    badgeBg = "rgba(6, 182, 212, 0.30)";
-    badgeText = "#CFFAFE";
-    accentColor = "#22D3EE";
+  } else {
+    // Salsa Cubana
+    bgGradStart = "rgba(14, 26, 52, 0.75)";
+    bgGradEnd = "rgba(7, 13, 26, 0.85)";
+    borderColor = "rgba(56, 189, 248, 0.28)";
+    badgeBg = "rgba(56, 189, 248, 0.12)";
+    badgeBorder = "rgba(56, 189, 248, 0.40)";
+    badgeText = "#BAE6FD";
+  }
+
+  // Estilo específico del badge según nivel
+  if (normLevel.includes("cero") || normLevel.includes("básico") || normLevel.includes("basico")) {
+    badgeBg = "rgba(16, 185, 129, 0.14)";
+    badgeBorder = "rgba(16, 185, 129, 0.40)";
+    badgeText = "#A7F3D0";
+  } else if (normLevel.includes("todos")) {
+    badgeBg = "rgba(255, 255, 255, 0.08)";
+    badgeBorder = "rgba(255, 255, 255, 0.25)";
+    badgeText = "#F1F5F9";
   }
 
   // Fondo de la sub-tarjeta
@@ -1967,69 +1932,43 @@ function renderVerticalClassRowOnCanvas(ctx, x, y, width, height, classItem, tim
   rowGrad.addColorStop(1, bgGradEnd);
   ctx.fillStyle = rowGrad;
   ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 1.8;
+  ctx.lineWidth = 1.2;
   drawCanvasRoundRect(ctx, x, y, width, height, 16);
   ctx.fill();
   ctx.stroke();
 
-  // 1. Horario (Tipografía Grande: 20px bold)
-  ctx.font = "bold 20px sans-serif";
-  ctx.fillStyle = "#FDE68A";
+  // 1. Horario en la parte superior izquierda
+  ctx.font = "bold 17px sans-serif";
+  ctx.fillStyle = "#CBD5E1";
   ctx.textAlign = "left";
-  ctx.fillText("⏰ " + timeStr, x + 20, y + 36);
+  ctx.fillText("⏰ " + timeStr, x + 24, y + 40);
 
-  // 2. Insignia de Nivel (Píldora grande y nítida a la derecha: 16px bold)
+  // 2. Nombre del Baile + Icono en tipografía grande y clara (34px serif)
+  ctx.font = "30px sans-serif";
+  ctx.fillText(classItem.icon || "💃", x + 24, y + 88);
+
+  ctx.font = "bold 34px serif";
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillText(classItem.title || "Salsa", x + 68, y + 88);
+
+  // 3. Insignia de Nivel al lado derecho (Centrada verticalmente)
   const badgeStr = (classItem.badge || classItem.level || "Nivel Base").toUpperCase();
-  ctx.font = "bold 15px sans-serif";
-  const badgeW = ctx.measureText(badgeStr).width + 30;
-  const badgeX = x + width - badgeW - 18;
-  const badgeH = 32;
+  ctx.font = "bold 16px sans-serif";
+  const badgeW = ctx.measureText(badgeStr).width + 36;
+  const badgeH = 42;
+  const badgeX = x + width - badgeW - 24;
+  const badgeY = y + (height - badgeH) / 2;
 
   ctx.fillStyle = badgeBg;
-  ctx.strokeStyle = borderColor;
+  ctx.strokeStyle = badgeBorder;
   ctx.lineWidth = 1.2;
-  drawCanvasRoundRect(ctx, badgeX, y + 15, badgeW, badgeH, 10);
+  drawCanvasRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 12);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = badgeText;
   ctx.textAlign = "center";
-  ctx.fillText(badgeStr, badgeX + badgeW / 2, y + 36);
-
-  // 3. Icono + Título del Ritmo (Tipografía Grande: 32px serif)
-  ctx.font = "30px sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText(classItem.icon || "💃", x + 20, y + 78);
-
-  ctx.font = "bold 32px serif";
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(classItem.title || "Salsa", x + 62, y + 78);
-
-  // 4. Enfoque Concreto (Tipografía Grande: 17px bold)
-  ctx.font = "bold 17px sans-serif";
-  ctx.fillStyle = accentColor;
-  const focusStr = classItem.focus ? "🎯 Enfoque: " + classItem.focus : "";
-  ctx.fillText(focusStr, x + 20, y + 110);
-
-  // Resumen / Puntos concisos en texto blanco claro (16px)
-  let detailStr = classItem.desc || (classItem.points ? classItem.points.slice(0, 2).join(" • ") : "");
-  if (detailStr) {
-    ctx.font = "16px sans-serif";
-    ctx.fillStyle = "#E2E8F0";
-    const focusW = ctx.measureText(focusStr).width;
-    const startDetailX = x + 20 + (focusStr ? focusW + 16 : 0);
-    const maxDetailW = width - (startDetailX - x) - 20;
-
-    if (maxDetailW > 120) {
-      if (ctx.measureText("• " + detailStr).width > maxDetailW) {
-        while (detailStr.length > 8 && ctx.measureText("• " + detailStr + "…").width > maxDetailW) {
-          detailStr = detailStr.slice(0, -1);
-        }
-        detailStr += "…";
-      }
-      ctx.fillText("• " + detailStr, startDetailX, y + 110);
-    }
-  }
+  ctx.fillText(badgeStr, badgeX + badgeW / 2, badgeY + 27);
 
   ctx.restore();
 }
