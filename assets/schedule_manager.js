@@ -2338,6 +2338,16 @@ function applyAllScheduleFilters() {
   const isAllRhythm = !currentRhythm || currentRhythm === "all" || normRhythm === "all" || normRhythm === "todos";
   const isAll = isAllLevel && isAllRhythm;
 
+  // Actualizar indicador de filtro activo en barra móvil
+  const mobileDot = document.getElementById("mobile-filter-active-dot");
+  if (mobileDot) {
+    if (!isAll) {
+      mobileDot.classList.remove("hidden");
+    } else {
+      mobileDot.classList.add("hidden");
+    }
+  }
+
   function checkMatch(title, level, badge, type, fullText) {
     if (isAll) return true;
     const combined = normalizeFilterText(`${title} ${level} ${badge} ${type} ${fullText}`);

@@ -812,25 +812,25 @@
     </section>
 
     <!-- SECTION: REDISEÑO DE HORARIOS PROFESIONAL -->
-    <section id="horarios" class="py-12 sm:py-16 relative scroll-mt-24">
+        <!-- SECTION: REDISEÑO DE HORARIOS PROFESIONAL -->
+    <section id="horarios" class="py-8 sm:py-16 relative scroll-mt-20 sm:scroll-mt-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto space-y-3 mb-10">
+        <!-- Section Header (Compact on mobile) -->
+        <div class="text-center max-w-3xl mx-auto space-y-1.5 sm:space-y-3 mb-4 sm:mb-8">
           <div id="schedule-badge-container" class="hidden inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold uppercase tracking-widest">
             <span id="schedule-badge-text"></span>
           </div>
-          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-extrabold text-white">
+          <h2 class="text-2xl sm:text-4xl lg:text-5xl font-serif-title font-extrabold text-white">
             Horarios Semanales <span class="gold-gradient-text">Ritmo Salsero</span>
           </h2>
-          <p class="text-slate-300 text-sm sm:text-base">
-            Diseñados para tu comodidad: clases de 1 hora distribuidas de lunes a viernes en dos bloques nocturnos.
+          <p class="text-slate-300 text-xs sm:text-base">
+            Clases prácticas de lunes a viernes en dos bloques nocturnos • Casa de Cultura
           </p>
         </div>
 
-        <!-- Controls Bar: View Toggle & Filters -->
-        <div class="mb-8 space-y-3">
-          
+        <!-- CONTROLES COMPLETOS EXCLUSIVOS PARA DESKTOP (PANTALLAS >= 768px) -->
+        <div class="hidden md:block mb-8 space-y-3">
           <!-- Top Row: View Switcher and Action Download Button -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-[#0A0F1F]/90 p-2.5 rounded-xl border border-white/[0.08] backdrop-blur-md">
             <!-- View Switcher Tabs -->
@@ -839,41 +839,36 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                 </svg>
-                <span class="hidden sm:inline">Vista Semanal (Parrilla)</span>
-                <span class="sm:hidden">Parrilla Semanal</span>
+                <span>Vista Semanal (Parrilla)</span>
               </button>
               <button id="view-tab-cards" onclick="switchScheduleView('cards')" class="flex-1 sm:flex-none px-3 sm:px-4 py-2 rounded-md text-xs sm:text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white flex items-center justify-center gap-1.5 sm:gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                 </svg>
-                <span class="hidden sm:inline">Vista por Días</span>
-                <span class="sm:hidden">Por Días</span>
+                <span>Vista por Días</span>
               </button>
             </div>
 
             <!-- Quick Downloads & Action Buttons -->
-            <div class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
-              <button id="btn-download-dynamic-schedule" onclick="downloadDynamicScheduleImage()" class="min-h-[42px] text-[11px] sm:text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Descargar imagen oficial del horario">
+            <div class="flex items-center gap-2">
+              <button id="btn-download-dynamic-schedule" onclick="downloadDynamicScheduleImage()" class="text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Descargar imagen oficial del horario">
                 <svg class="w-4 h-4 theme-accent-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                 </svg>
-                <span class="hidden sm:inline">Descargar (PNG)</span>
-                <span class="sm:hidden">PNG</span>
+                <span>Descargar (PNG)</span>
               </button>
-              <button onclick="openAddToCalendarModal()" class="min-h-[42px] text-[11px] sm:text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1 px-2 sm:px-3 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Añadir recordatorio a Google Calendar o Apple Calendar">
+              <button onclick="openAddToCalendarModal()" class="text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1 px-3 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Añadir recordatorio a Google Calendar o Apple Calendar">
                 <span>📅</span>
-                <span class="hidden sm:inline">Calendario</span>
-                <span class="sm:hidden">Cal</span>
+                <span>Calendario</span>
               </button>
-              <button onclick="triggerPwaInstall()" class="min-h-[42px] text-[11px] sm:text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1 px-2 sm:px-3 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Guardar horario en pantalla de inicio de tu celular">
+              <button onclick="triggerPwaInstall()" class="text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1 px-3 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Guardar horario en pantalla de inicio de tu celular">
                 <span>📲</span>
-                <span class="hidden sm:inline">App Móvil</span>
-                <span class="sm:hidden">App</span>
+                <span>App Móvil</span>
               </button>
             </div>
           </div>
 
-          <!-- Dual Filters: Nivel y Ritmo -->
+          <!-- Dual Filters: Nivel y Ritmo (Desktop) -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
             <!-- Row 1: Nivel -->
             <div class="flex items-center gap-2 overflow-x-auto p-2 bg-[#0A0F1F]/90 rounded-xl border border-white/[0.08] shadow-sm">
@@ -882,18 +877,10 @@
                 <span>Nivel:</span>
               </span>
               <div id="schedule-filters-container" class="flex items-center gap-1.5 flex-nowrap sm:flex-wrap">
-                <button type="button" onclick="setScheduleLevelFilter('all')" class="schedule-filter-btn active text-xs font-semibold px-3 py-1.5 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors shadow-sm cursor-pointer" data-filter="all">
-                  Todos
-                </button>
-                <button type="button" onclick="setScheduleLevelFilter('principiante')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="principiante">
-                  Principiantes
-                </button>
-                <button type="button" onclick="setScheduleLevelFilter('intermedio')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="intermedio">
-                  Intermedio
-                </button>
-                <button type="button" onclick="setScheduleLevelFilter('multinivel')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="multinivel">
-                  Multinivel
-                </button>
+                <button type="button" onclick="setScheduleLevelFilter('all')" class="schedule-filter-btn active text-xs font-semibold px-3 py-1.5 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors shadow-sm cursor-pointer" data-filter="all">Todos</button>
+                <button type="button" onclick="setScheduleLevelFilter('principiante')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="principiante">Principiantes</button>
+                <button type="button" onclick="setScheduleLevelFilter('intermedio')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="intermedio">Intermedio</button>
+                <button type="button" onclick="setScheduleLevelFilter('multinivel')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="multinivel">Multinivel</button>
               </div>
             </div>
 
@@ -903,35 +890,82 @@
                 <span>💃 Ritmo:</span>
               </span>
               <div id="schedule-rhythm-filters-container" class="flex items-center gap-1.5 flex-nowrap sm:flex-wrap">
-                <button type="button" onclick="setScheduleRhythmFilter('all')" class="schedule-rhythm-btn active text-xs font-semibold px-3 py-1.5 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors shadow-sm cursor-pointer" data-rhythm="all">
-                  Todos
-                </button>
-                <button type="button" onclick="setScheduleRhythmFilter('cubana')" class="schedule-rhythm-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-rhythm="cubana">
-                  Salsa Cubana
-                </button>
-                <button type="button" onclick="setScheduleRhythmFilter('linea')" class="schedule-rhythm-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-rhythm="linea">
-                  Salsa en Línea
-                </button>
-                <button type="button" onclick="setScheduleRhythmFilter('cumbia')" class="schedule-rhythm-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-rhythm="cumbia">
-                  Cumbia
-                </button>
+                <button type="button" onclick="setScheduleRhythmFilter('all')" class="schedule-rhythm-btn active text-xs font-semibold px-3 py-1.5 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors shadow-sm cursor-pointer" data-rhythm="all">Todos</button>
+                <button type="button" onclick="setScheduleRhythmFilter('cubana')" class="schedule-rhythm-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-rhythm="cubana">Salsa Cubana</button>
+                <button type="button" onclick="setScheduleRhythmFilter('linea')" class="schedule-rhythm-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-rhythm="linea">Salsa en Línea</button>
+                <button type="button" onclick="setScheduleRhythmFilter('cumbia')" class="schedule-rhythm-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-rhythm="cumbia">Cumbia</button>
               </div>
             </div>
           </div>
-
         </div>
 
-        <!-- Swipe indicator for mobile users when viewing grid table -->
-        <div class="sm:hidden mb-2.5 px-3.5 py-2 rounded-xl theme-badge text-xs flex items-center justify-between gap-2 shadow-sm">
-          <span class="flex items-center gap-1.5 font-semibold">
-            <span>↔</span>
-            <span>Desliza horizontalmente para ver toda la semana</span>
-          </span>
-          <span class="text-[10px] uppercase font-black px-2 py-0.5 rounded theme-accent-bg">Lun - Vie</span>
+        <!-- CONTROLES COMPACTOS MÓVILES (md:hidden) -->
+        <div class="md:hidden space-y-2.5 mb-4">
+          <!-- 1. Segmented Day Selector Bar -->
+          <div class="flex items-center p-1 rounded-2xl bg-[#070B19]/90 border border-white/[0.08] backdrop-blur-md shadow-lg">
+            <button onclick="selectDayCard('lunes')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all min-h-[40px] flex items-center justify-center theme-accent-bg text-black shadow-md" data-day="lunes">Lun</button>
+            <button onclick="selectDayCard('martes')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04]" data-day="martes">Mar</button>
+            <button onclick="selectDayCard('miercoles')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04]" data-day="miercoles">Mié</button>
+            <button onclick="selectDayCard('jueves')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04]" data-day="jueves">Jue</button>
+            <button onclick="selectDayCard('viernes')" class="day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04]" data-day="viernes">Vie</button>
+          </div>
+
+          <!-- 2. Minimalist Utility Bar -->
+          <div class="flex items-center justify-between gap-1.5 px-0.5">
+            <button type="button" onclick="toggleMobileFilterTray()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-xs font-semibold text-slate-300 hover:text-white hover:border-amber-400/50 transition-all active:scale-95 shadow-sm">
+              <span>⚡ Filtros</span>
+              <span id="mobile-filter-active-dot" class="hidden w-2 h-2 rounded-full bg-amber-400"></span>
+              <svg id="mobile-filter-chevron" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openAddToCalendarModal()" class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1 active:scale-95">
+                <span>📅</span> <span>Cal</span>
+              </button>
+              <button type="button" onclick="downloadDynamicScheduleImage()" class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1 active:scale-95">
+                <span>📥</span> <span>PNG</span>
+              </button>
+              <button type="button" id="mobile-view-toggle-btn" onclick="toggleMobileScheduleViewMode()" class="px-2.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-slate-300 hover:text-white transition-colors flex items-center gap-1 active:scale-95">
+                <span>🗂</span> <span>Tabla</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Collapsible Filter Tray (Zero vertical space when hidden) -->
+          <div id="mobile-filter-tray" class="hidden p-3 rounded-2xl bg-[#090D1A]/95 border border-white/[0.1] shadow-xl space-y-2.5 transition-all">
+            <!-- Nivel -->
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Nivel:</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" onclick="setScheduleLevelFilter('all')" class="schedule-filter-btn active text-[11px] font-semibold px-2.5 py-1 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors" data-filter="all">Todos</button>
+                <button type="button" onclick="setScheduleLevelFilter('principiante')" class="schedule-filter-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-filter="principiante">Principiantes</button>
+                <button type="button" onclick="setScheduleLevelFilter('intermedio')" class="schedule-filter-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-filter="intermedio">Intermedio</button>
+                <button type="button" onclick="setScheduleLevelFilter('multinivel')" class="schedule-filter-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-filter="multinivel">Multinivel</button>
+              </div>
+            </div>
+            <!-- Ritmo -->
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Ritmo:</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" onclick="setScheduleRhythmFilter('all')" class="schedule-rhythm-btn active text-[11px] font-semibold px-2.5 py-1 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors" data-rhythm="all">Todos</button>
+                <button type="button" onclick="setScheduleRhythmFilter('cubana')" class="schedule-rhythm-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-rhythm="cubana">Cubana</button>
+                <button type="button" onclick="setScheduleRhythmFilter('linea')" class="schedule-rhythm-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-rhythm="linea">Línea</button>
+                <button type="button" onclick="setScheduleRhythmFilter('cumbia')" class="schedule-rhythm-btn text-[11px] font-normal px-2.5 py-1 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 whitespace-nowrap transition-colors" data-rhythm="cumbia">Cumbia</button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- 1. VISTA SEMANAL EN PARRILLA (GRID PRO TABLE) -->
         <div id="schedule-grid-view" class="overflow-x-auto rounded-2xl border theme-border glass-panel shadow-2xl relative">
+          <!-- Swipe indicator visible ONLY when viewing table on mobile -->
+          <div class="sm:hidden px-3.5 py-2 bg-black/60 border-b border-white/[0.08] text-xs flex items-center justify-between gap-2 shadow-sm">
+            <span class="flex items-center gap-1.5 text-slate-300 font-semibold">
+              <span>↔</span>
+              <span>Desliza horizontalmente para ver toda la semana</span>
+            </span>
+            <span class="text-[10px] uppercase font-black px-2 py-0.5 rounded theme-accent-bg">Lun - Vie</span>
+          </div>
           <table class="w-full text-left border-collapse min-w-[760px]">
             <thead>
               <tr class="bg-gradient-to-r from-[#0C152E] via-[#132247] to-[#0C152E] border-b theme-border">
@@ -964,7 +998,6 @@
               
               <!-- FILA 1: 7:00 PM A 8:00 PM -->
               <tr class="hover:bg-slate-900/40 transition-colors">
-                <!-- Columna Hora (Fijada a la izquierda en scroll horizontal móvil) -->
                 <td class="p-4 sm:p-5 align-middle sticky left-0 z-10 bg-[#081024] border-r theme-border shadow-md">
                   <div class="font-serif-title font-bold theme-accent-text text-sm sm:text-base">7:00 PM</div>
                   <div class="text-[11px] text-slate-400 uppercase tracking-widest">a 8:00 PM</div>
@@ -972,40 +1005,34 @@
                     <span class="w-1.5 h-1.5 rounded-full theme-accent-bg"></span> 60 minutos
                   </div>
                 </td>
-
-                <!-- Lunes 7:00 PM: Salsa Intermedio -->
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-intermedio" data-title="Salsa Cubana" data-level="Nivel Intermedio" data-badge="Nivel Intermedio">
                   <div onclick="openClassDetailModal('salsa-intermedio', 'Lunes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 hover:border-blue-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
                       <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Intermedio</span>
-                      <span class="text-sm">⚡</span>
+                      <span class="text-sm">💃</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-slate-300 font-medium">Figuras, vueltas y ritmo</p>
+                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
+                    <p class="text-xs text-slate-300 font-medium">Rueda de Casino y Vueltas</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Lunes</span>
-                      <span class="theme-accent-text font-semibold group-hover:underline">Más detalles →</span>
+                      <span class="theme-accent-text font-semibold">Más detalles →</span>
                     </div>
                   </div>
                 </td>
-
-                <!-- Martes 7:00 PM: Salsa Principiante -->
-                <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa Cubana" data-level="Nivel Básico" data-badge="¡Desde Cero!">
-                  <div onclick="openClassDetailModal('salsa-principiante', 'Martes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1E19]/90 hover:border-emerald-400/50 text-left">
+                <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa Cubana" data-level="Nivel Básico" data-badge="Básico">
+                  <div onclick="openClassDetailModal('salsa-principiante', 'Martes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 hover:border-blue-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">¡Desde Cero!</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Básico</span>
                       <span class="text-sm">🌱</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-slate-300 font-medium">Principiantes sin experiencia</p>
+                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
+                    <p class="text-xs text-slate-300 font-medium">Bases, Tiempos y Conteo</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Martes</span>
                       <span class="theme-accent-text font-semibold">Más detalles →</span>
                     </div>
                   </div>
                 </td>
-
-                <!-- Miércoles 7:00 PM: Descanso -->
                 <td class="p-3 align-middle text-center bg-slate-950/20 schedule-cell" data-class="descanso">
                   <div class="p-4 rounded-xl border border-dashed border-slate-800 text-slate-500 text-xs">
                     <span class="block text-lg mb-1">🌙</span>
@@ -1013,32 +1040,28 @@
                     <span class="block text-[10px] text-slate-600 mt-1">Día de descanso</span>
                   </div>
                 </td>
-
-                <!-- Jueves 7:00 PM: Salsa Intermedio -->
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-intermedio" data-title="Salsa Cubana" data-level="Nivel Intermedio" data-badge="Nivel Intermedio">
                   <div onclick="openClassDetailModal('salsa-intermedio', 'Jueves', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 hover:border-blue-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
                       <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Intermedio</span>
-                      <span class="text-sm">⚡</span>
+                      <span class="text-sm">💃</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-slate-300 font-medium">Conducción y fluidez</p>
+                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
+                    <p class="text-xs text-slate-300 font-medium">Figuras y Estilo en Pareja</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Jueves</span>
                       <span class="theme-accent-text font-semibold">Más detalles →</span>
                     </div>
                   </div>
                 </td>
-
-                <!-- Viernes 7:00 PM: Salsa Principiante -->
-                <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa Cubana" data-level="Nivel Básico" data-badge="¡Desde Cero!">
-                  <div onclick="openClassDetailModal('salsa-principiante', 'Viernes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1E19]/90 hover:border-emerald-400/50 text-left">
+                <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa Cubana" data-level="Nivel Básico" data-badge="Básico">
+                  <div onclick="openClassDetailModal('salsa-principiante', 'Viernes', '7:00 PM a 8:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 hover:border-blue-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">¡Desde Cero!</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Básico</span>
                       <span class="text-sm">🌱</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-slate-300 font-medium">Técnica y paso básico</p>
+                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
+                    <p class="text-xs text-slate-300 font-medium">Repaso y Práctica Social</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Viernes</span>
                       <span class="theme-accent-text font-semibold">Más detalles →</span>
@@ -1049,7 +1072,6 @@
 
               <!-- FILA 2: 8:00 PM A 9:00 PM -->
               <tr class="hover:bg-slate-900/40 transition-colors">
-                <!-- Columna Hora (Fijada a la izquierda en scroll horizontal móvil) -->
                 <td class="p-4 sm:p-5 align-middle sticky left-0 z-10 bg-[#081024] border-r theme-border shadow-md">
                   <div class="font-serif-title font-bold theme-accent-text text-sm sm:text-base">8:00 PM</div>
                   <div class="text-[11px] text-slate-400 uppercase tracking-widest">a 9:00 PM</div>
@@ -1057,8 +1079,6 @@
                     <span class="w-1.5 h-1.5 rounded-full theme-accent-bg"></span> 60 minutos
                   </div>
                 </td>
-
-                <!-- Lunes 8:00 PM: Cumbia Intermedio -->
                 <td class="p-3 align-middle schedule-cell" data-class="cumbia" data-title="Cumbia" data-level="Todos los Niveles" data-badge="Todos los Niveles">
                   <div onclick="openClassDetailModal('cumbia', 'Lunes', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1D1408]/90 theme-hover-border text-left">
                     <div class="flex items-center justify-between mb-1.5">
@@ -1066,31 +1086,27 @@
                       <span class="text-sm">🥁</span>
                     </div>
                     <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Cumbia</h3>
-                    <p class="text-xs text-slate-300 font-medium">Nivel Intermedio</p>
+                    <p class="text-xs text-slate-300 font-medium">Básico a Intermedio</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Lunes</span>
                       <span class="theme-accent-text font-semibold">Más detalles →</span>
                     </div>
                   </div>
                 </td>
-
-                <!-- Martes 8:00 PM: Salsa Avanzado -->
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa en Línea" data-level="Nivel Principiante" data-badge="Principiante">
-                  <div onclick="openClassDetailModal('salsa-avanzado', 'Martes', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1F0E13]/90 hover:border-rose-400/50 text-left">
+                  <div onclick="openClassDetailModal('salsa-principiante', 'Martes', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 hover:border-blue-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">Nivel Avanzado</span>
-                      <span class="text-sm">🔥</span>
+                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Principiante</span>
+                      <span class="text-sm">👠</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-slate-300 font-medium">Shines, giros y estilo</p>
+                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa en Línea</h3>
+                    <p class="text-xs text-slate-300 font-medium">Cross Body Lead y Giros</p>
                     <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Martes</span>
                       <span class="theme-accent-text font-semibold">Más detalles →</span>
                     </div>
                   </div>
                 </td>
-
-                <!-- Miércoles 8:00 PM: Descanso -->
                 <td class="p-3 align-middle text-center bg-slate-950/20 schedule-cell" data-class="descanso">
                   <div class="p-4 rounded-xl border border-dashed border-slate-800 text-slate-500 text-xs">
                     <span class="block text-lg mb-1">🌙</span>
@@ -1098,8 +1114,6 @@
                     <span class="block text-[10px] text-slate-600 mt-1">Día de descanso</span>
                   </div>
                 </td>
-
-                <!-- Jueves 8:00 PM: Salsa Avanzado -->
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa en Línea" data-level="Nivel Principiante" data-badge="Principiante">
                   <div onclick="openClassDetailModal('salsa-avanzado', 'Jueves', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1F0E13]/90 hover:border-rose-400/50 text-left">
                     <div class="flex items-center justify-between mb-1.5">
@@ -1114,8 +1128,6 @@
                     </div>
                   </div>
                 </td>
-
-                <!-- Viernes 8:00 PM: Cumbia Intermedio -->
                 <td class="p-3 align-middle schedule-cell" data-class="cumbia" data-title="Cumbia" data-level="Todos los Niveles" data-badge="Todos los Niveles">
                   <div onclick="openClassDetailModal('cumbia', 'Viernes', '8:00 PM a 9:00 PM')" class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1D1408]/90 theme-hover-border text-left">
                     <div class="flex items-center justify-between mb-1.5">
@@ -1137,33 +1149,21 @@
         </div>
 
         <!-- 2. VISTA POR DÍAS (OPTIMIZADA PARA MÓVILES) -->
-        <div id="schedule-cards-view" class="hidden space-y-6">
-          <!-- Day selector buttons -->
-          <div class="flex items-center gap-2 overflow-x-auto pb-2 justify-start sm:justify-center no-scrollbar snap-touch-x">
-            <button onclick="selectDayCard('lunes')" class="day-tab-btn active px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all snap-center min-h-[44px]" data-day="lunes">
-              Lunes
-            </button>
-            <button onclick="selectDayCard('martes')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all snap-center min-h-[44px]" data-day="martes">
-              Martes
-            </button>
-            <button onclick="selectDayCard('miercoles')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all snap-center min-h-[44px]" data-day="miercoles">
-              Miércoles
-            </button>
-            <button onclick="selectDayCard('jueves')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all snap-center min-h-[44px]" data-day="jueves">
-              Jueves
-            </button>
-            <button onclick="selectDayCard('viernes')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all snap-center min-h-[44px]" data-day="viernes">
-              Viernes
-            </button>
+        <div id="schedule-cards-view" class="hidden space-y-4 sm:space-y-6">
+          <!-- Desktop day selector (only shown on desktop when cards view is selected) -->
+          <div class="hidden md:flex items-center gap-2 overflow-x-auto pb-2 justify-center no-scrollbar">
+            <button onclick="selectDayCard('lunes')" class="day-tab-btn active px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all" data-day="lunes">Lunes</button>
+            <button onclick="selectDayCard('martes')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="martes">Martes</button>
+            <button onclick="selectDayCard('miercoles')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="miercoles">Miércoles</button>
+            <button onclick="selectDayCard('jueves')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="jueves">Jueves</button>
+            <button onclick="selectDayCard('viernes')" class="day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all" data-day="viernes">Viernes</button>
           </div>
 
           <!-- Dynamic Day Content Container -->
-          <div id="day-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div id="day-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
             <!-- Injected by JavaScript -->
           </div>
         </div>
-
-
 
       </div>
     </section>
@@ -1968,23 +1968,59 @@
     }
     window.switchScheduleView = switchScheduleView;
 
-    // 4. Render Day Cards (Mobile View)
+    // 4. Render Day Cards (Mobile & Desktop)
     function selectDayCard(dayKey) {
       document.querySelectorAll(".day-tab-btn").forEach(btn => {
-        if (btn.getAttribute("data-day") === dayKey) {
-          btn.className = "day-tab-btn active px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all snap-center min-h-[44px]";
+        const isTarget = btn.getAttribute("data-day") === dayKey;
+        if (btn.classList.contains("mobile-day-pill")) {
+          if (isTarget) {
+            btn.className = "day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-bold text-center transition-all min-h-[40px] flex items-center justify-center theme-accent-bg text-black shadow-md";
+          } else {
+            btn.className = "day-tab-btn mobile-day-pill flex-1 py-2 rounded-xl text-xs font-semibold text-center transition-all min-h-[40px] flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/[0.04]";
+          }
         } else {
-          btn.className = "day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all snap-center min-h-[44px]";
+          if (isTarget) {
+            btn.className = "day-tab-btn active px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm theme-accent-bg border theme-accent-border shadow-md whitespace-nowrap transition-all";
+          } else {
+            btn.className = "day-tab-btn px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-900/90 text-slate-300 border border-slate-700/80 theme-hover-border whitespace-nowrap transition-all";
+          }
         }
       });
-      const activeBtn = document.querySelector(`.day-tab-btn[data-day="${dayKey}"]`);
-      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
-        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
       if (typeof renderMobileDayCards === 'function') {
         renderMobileDayCards(dayKey);
       }
     }
+    window.selectDayCard = selectDayCard;
+
+    // Controladores Móviles de Horarios
+    function toggleMobileFilterTray() {
+      const tray = document.getElementById("mobile-filter-tray");
+      const chevron = document.getElementById("mobile-filter-chevron");
+      if (!tray) return;
+      const isHidden = tray.classList.contains("hidden");
+      if (isHidden) {
+        tray.classList.remove("hidden");
+        if (chevron) chevron.style.transform = "rotate(180deg)";
+      } else {
+        tray.classList.add("hidden");
+        if (chevron) chevron.style.transform = "rotate(0deg)";
+      }
+    }
+    window.toggleMobileFilterTray = toggleMobileFilterTray;
+
+    function toggleMobileScheduleViewMode() {
+      const gridView = document.getElementById("schedule-grid-view");
+      const isGridHidden = gridView && gridView.classList.contains("hidden");
+      const btn = document.getElementById("mobile-view-toggle-btn");
+      if (isGridHidden) {
+        if (typeof switchScheduleView === 'function') switchScheduleView('grid');
+        if (btn) btn.innerHTML = '<span>📱</span> <span>Por Días</span>';
+      } else {
+        if (typeof switchScheduleView === 'function') switchScheduleView('cards');
+        if (btn) btn.innerHTML = '<span>🗂</span> <span>Tabla</span>';
+      }
+    }
+    window.toggleMobileScheduleViewMode = toggleMobileScheduleViewMode;
     window.selectDayCard = selectDayCard;
 
     function renderDayCards(dayKey) {
@@ -2518,14 +2554,14 @@
   </div>
 
   <!-- BOTÓN FLOTANTE "VOLVER ARRIBA" (MEJORA DE NAVEGACIÓN, SOBRE EL BOTÓN DE WHATSAPP) -->
-  <button id="back-to-top-btn" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-36 right-4 sm:bottom-24 sm:right-6 z-40 p-3 rounded-2xl bg-[#080E22]/90 backdrop-blur-xl border theme-border theme-accent-text shadow-2xl transition-all duration-300 opacity-0 pointer-events-none hover:scale-110 active:scale-95 hover:text-white hover:bg-slate-900 group" aria-label="Volver arriba" title="Volver al inicio">
+  <button id="back-to-top-btn" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hidden md:block fixed bottom-24 right-6 z-40 p-3 rounded-2xl bg-[#080E22]/90 backdrop-blur-xl border theme-border theme-accent-text shadow-2xl transition-all duration-300 opacity-0 pointer-events-none hover:scale-110 active:scale-95 hover:text-white hover:bg-slate-900 group" aria-label="Volver arriba" title="Volver al inicio">
     <svg class="w-5 h-5 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path>
     </svg>
   </button>
 
   <!-- REDES SOCIALES FLOTANTES / BOTÓN DE WHATSAPP -->
-  <a href="https://wa.me/525512345678" target="_blank" id="floating-wa-btn" class="dynamic-wa-link fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-50 p-3.5 sm:p-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl transition-all hover:scale-110 active:scale-95 flex items-center justify-center group" aria-label="Contactar por WhatsApp">
+  <a href="https://wa.me/525512345678" target="_blank" id="floating-wa-btn" class="dynamic-wa-link hidden md:flex fixed bottom-6 right-6 z-50 p-3.5 sm:p-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl transition-all hover:scale-110 active:scale-95 flex items-center justify-center group" aria-label="Contactar por WhatsApp">
     <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="currentColor" viewBox="0 0 24 24">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
