@@ -123,6 +123,9 @@ const DEFAULT_SITE_CONFIG = {
   whatsappNumber: "525512345678",
   whatsappDisplay: "55 1234 5678",
   whatsappMessage: "¡Hola! Me gustaría pedir informes sobre las clases de baile en Ritmo Salsero (horarios y clase muestra).",
+  // Chatbot Asistente Pre-WhatsApp
+  chatbotEnabled: true,
+  chatbotWelcome: "¡Hola! 👋 Te damos la bienvenida a Ritmo Salsero. Soy tu asistente virtual. ¿En qué te puedo orientar hoy?",
   phoneDisplay: "55 1234 5678",
   addressFull: "Casa de Cultura Neteotiloyan, Av. 16 de Septiembre s/n, Centro, San Martín de las Pirámides, Edo. Méx.",
   mapsUrl: "https://maps.google.com/?q=Casa+de+Cultura+Neteotiloyan+San+Martin+de+las+Piramides",

@@ -1033,6 +1033,31 @@
               </div>
             </div>
 
+            <!-- BLOQUE: ASISTENTE VIRTUAL PRE-WHATSAPP (CHATBOT) -->
+            <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-base">🤖</span>
+                  <div>
+                    <h3 class="text-sm font-bold text-amber-300">Asistente Virtual Pre-WhatsApp (Chatbot)</h3>
+                    <p class="text-[11px] text-slate-400">Guía interactiva que resuelve dudas de precios, horarios y filtra los datos del alumno antes de enviarlo a WhatsApp.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="cfg-chatbotEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Activo</span>
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="cfg-chatbotEnabled" class="sr-only peer" checked onchange="updateSectionToggleBadge('cfg-chatbotEnabled', this.checked)">
+                    <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Mensaje de Saludo Inicial del Bot</label>
+                <input type="text" id="cfg-chatbotWelcome" placeholder="¡Hola! 👋 Te damos la bienvenida a Ritmo Salsero. Soy tu asistente virtual. ¿En qué te puedo orientar hoy?" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+              </div>
+            </div>
+
             <!-- BLOQUE: REDES SOCIALES -->
             <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 space-y-4">
               <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 border-b border-slate-800/80 pb-2">
@@ -2290,6 +2315,12 @@ function pureSha256(ascii) {
       setVal("cfg-whatsappNumber", cfg.whatsappNumber);
       setVal("cfg-whatsappDisplay", cfg.whatsappDisplay);
       setVal("cfg-whatsappMessage", cfg.whatsappMessage);
+      const chatbotCheck = document.getElementById("cfg-chatbotEnabled");
+      if (chatbotCheck) {
+        chatbotCheck.checked = (cfg.chatbotEnabled !== false);
+        updateSectionToggleBadge("cfg-chatbotEnabled", chatbotCheck.checked);
+      }
+      setVal("cfg-chatbotWelcome", cfg.chatbotWelcome || "¡Hola! 👋 Te damos la bienvenida a Ritmo Salsero. Soy tu asistente virtual. ¿En qué te puedo orientar hoy?");
       if (typeof toggleWaTypeFields === "function") toggleWaTypeFields();
 
       // Redes
@@ -2490,6 +2521,10 @@ function pureSha256(ascii) {
         whatsappNumber: getVal("cfg-whatsappNumber", current.whatsappNumber),
         whatsappDisplay: getVal("cfg-whatsappDisplay", current.whatsappDisplay),
         whatsappMessage: getVal("cfg-whatsappMessage", current.whatsappMessage),
+
+        // Chatbot Pre-WhatsApp
+        chatbotEnabled: document.getElementById("cfg-chatbotEnabled") ? document.getElementById("cfg-chatbotEnabled").checked : true,
+        chatbotWelcome: getVal("cfg-chatbotWelcome", "¡Hola! 👋 Te damos la bienvenida a Ritmo Salsero. Soy tu asistente virtual. ¿En qué te puedo orientar hoy?"),
 
         // Redes
         instagramUrl: getVal("cfg-instagramUrl", current.instagramUrl),
