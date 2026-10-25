@@ -763,19 +763,28 @@
               </div>
 
               <!-- Foto del Maestro con Vista Previa -->
-              <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+              <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-3">
                 <div class="flex items-center justify-between">
-                  <label class="block text-xs font-semibold text-slate-300">Fotografía del Maestro (URL o ruta)</label>
+                  <label class="block text-xs font-semibold text-slate-300">Fotografía del Maestro</label>
                   <button type="button" onclick="setVal('cfg-teacherPhoto', './assets/profesor_manuel_gonzales.webp'); updateTeacherPhotoPreview();" class="text-[11px] text-amber-300 hover:underline cursor-pointer">
                     ↺ Usar Foto Oficial HD
                   </button>
                 </div>
-                <div class="flex items-center gap-3">
-                  <div class="w-14 h-14 rounded-xl border-2 border-amber-400/40 overflow-hidden bg-slate-900 flex-shrink-0">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
+                  <div class="relative w-16 h-16 rounded-xl border-2 border-amber-400/50 overflow-hidden bg-slate-900 flex-shrink-0 shadow-lg">
                     <img id="admin-teacher-photo-preview" src="./assets/profesor_manuel_gonzales.webp" alt="Preview" class="w-full h-full object-cover">
                   </div>
-                  <div class="flex-1">
-                    <input type="text" id="cfg-teacherPhoto" oninput="updateTeacherPhotoPreview()" placeholder="./assets/profesor_manuel_gonzales.webp o https://..." class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 font-mono">
+                  <div class="flex-1 w-full space-y-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500/25 to-amber-400/15 hover:from-amber-500/35 hover:to-amber-400/25 text-amber-300 border border-amber-500/40 hover:border-amber-400 cursor-pointer text-xs font-bold shadow transition-all active:scale-95">
+                        <span class="text-base leading-none">📸</span>
+                        <span>Subir Foto (Celular / PC)</span>
+                        <input type="file" id="teacher-photo-file-input" accept="image/*" class="hidden" onchange="handleTeacherPhotoUpload(event)">
+                      </label>
+                      <span class="text-[11px] text-slate-400">o escribe/pega la URL o ruta:</span>
+                    </div>
+                    <input type="text" id="cfg-teacherPhoto" oninput="updateTeacherPhotoPreview()" placeholder="./assets/profesor_manuel_gonzales.webp o https://..." class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 font-mono">
+                    <div id="teacher-photo-upload-status" class="hidden text-xs"></div>
                   </div>
                 </div>
               </div>
@@ -3178,12 +3187,150 @@ function pureSha256(ascii) {
       }
     }
 
+    /**
+     * Procesador y compresor de imágenes del lado del cliente.
+     * Lee fotos de la cámara móvil, galería o PC y las optimiza a WebP/JPEG ultraligero.
+     */
+    function processImageUpload(file, maxDimension = 800, quality = 0.84) {
+      return new Promise((resolve, reject) => {
+        if (!file) return reject(new Error("No se seleccionó ningún archivo"));
+        if (!file.type || !file.type.startsWith("image/")) {
+          return reject(new Error("El archivo seleccionado no es una imagen compatible (JPG, PNG, WebP)"));
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("No se pudo leer el archivo seleccionado"));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("No se pudo decodificar la imagen seleccionada"));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDimension || h > maxDimension) {
+              if (w > h) {
+                h = Math.round((h * maxDimension) / w);
+                w = maxDimension;
+              } else {
+                w = Math.round((w * maxDimension) / h);
+                h = maxDimension;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = "high";
+            ctx.drawImage(img, 0, 0, w, h);
+
+            let format = "image/webp";
+            let dataUrl = canvas.toDataURL(format, quality);
+            if (!dataUrl.startsWith("data:image/webp")) {
+              format = "image/jpeg";
+              dataUrl = canvas.toDataURL(format, quality);
+            }
+
+            const approxBytes = Math.round((dataUrl.length - dataUrl.indexOf(",")) * 0.75);
+            // Si el archivo supera 140 KB por detalles muy complejos, una segunda pasada al 72%
+            if (approxBytes > 140000 && quality > 0.7) {
+              dataUrl = canvas.toDataURL(format, 0.72);
+            }
+
+            const finalBytes = Math.round((dataUrl.length - dataUrl.indexOf(",")) * 0.75);
+            resolve({
+              dataUrl,
+              width: w,
+              height: h,
+              originalSize: file.size,
+              compressedSize: finalBytes,
+              format
+            });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleTeacherPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById("teacher-photo-upload-status");
+      if (statusEl) {
+        statusEl.innerHTML = `<span class="inline-flex items-center gap-1.5 text-amber-300 font-medium"><svg class="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> Optimizando foto del maestro...</span>`;
+        statusEl.classList.remove("hidden");
+      }
+
+      try {
+        const res = await processImageUpload(file, 800, 0.85);
+        const input = document.getElementById("cfg-teacherPhoto");
+        if (input) {
+          input.value = res.dataUrl;
+          updateTeacherPhotoPreview();
+        }
+        const kbOriginal = Math.round(res.originalSize / 1024);
+        const kbCompressed = Math.round(res.compressedSize / 1024);
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">✓ Foto lista: ${res.width}x${res.height}px (${kbCompressed} KB optimizados desde ${kbOriginal} KB)</span>`;
+          statusEl.classList.remove("hidden");
+        }
+        showAdminToast("✓ Foto del maestro cargada y lista para guardar", "📸");
+      } catch (err) {
+        console.error("Error al subir foto de maestro:", err);
+        if (statusEl) {
+          statusEl.innerHTML = `<span class="text-rose-400 font-semibold">✕ ${err.message || "Error al procesar la imagen"}</span>`;
+        }
+        showAdminToast("Error: " + (err.message || "No se pudo cargar la imagen"), "⚠️");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
+    async function handleTestimonialPhotoUpload(event, index) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      try {
+        showAdminToast("Optimizando foto de la reseña...", "⏳");
+        const res = await processImageUpload(file, 400, 0.82);
+        if (adminTestimonialsList && adminTestimonialsList[index]) {
+          adminTestimonialsList[index].photo = res.dataUrl;
+          renderAdminTestimonialsStudio();
+          const kbCompressed = Math.round(res.compressedSize / 1024);
+          showAdminToast(`✓ Foto de reseña #${index + 1} cargada (${kbCompressed} KB)`, "📸");
+        }
+      } catch (err) {
+        console.error("Error al subir foto de testimonio:", err);
+        showAdminToast("Error: " + (err.message || "No se pudo cargar la imagen"), "⚠️");
+      } finally {
+        event.target.value = "";
+      }
+    }
+
     function updateTeacherPhotoPreview() {
       const input = document.getElementById("cfg-teacherPhoto");
       const preview = document.getElementById("admin-teacher-photo-preview");
+      const statusEl = document.getElementById("teacher-photo-upload-status");
       if (input && preview) {
         const val = input.value.trim() || "./assets/profesor_manuel_gonzales.webp";
-        preview.src = val + (val.includes("?") ? "&" : "?") + "v=" + Date.now();
+        if (val.startsWith("data:")) {
+          preview.src = val;
+          if (statusEl) {
+            const approxKb = Math.round((val.length - val.indexOf(",")) * 0.75 / 1024);
+            statusEl.innerHTML = `<span class="inline-flex items-center gap-1.5 text-amber-300 font-medium">📸 Foto personalizada cargada (${approxKb} KB optimizada)</span>`;
+            statusEl.classList.remove("hidden");
+          }
+        } else {
+          preview.src = val + (val.includes("?") ? "&" : "?") + "v=" + Date.now();
+          if (statusEl) {
+            if (val.includes("profesor_manuel_gonzales")) {
+              statusEl.innerHTML = `<span class="text-slate-400">✓ Foto oficial de Manuel Gonzales (HD recortada)</span>`;
+              statusEl.classList.remove("hidden");
+            } else {
+              statusEl.classList.add("hidden");
+            }
+          }
+        }
       }
     }
 
@@ -3270,11 +3417,30 @@ function pureSha256(ascii) {
             </div>
 
             <div>
-              <div class="flex items-center justify-between mb-1">
-                <label class="block text-[11px] font-semibold text-slate-400">Fotografía de la Persona (URL o Enlace Web)</label>
-                <span class="text-[10px] text-slate-500">Deja vacío para generar avatar con iniciales automático</span>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-[11px] font-semibold text-slate-400">Fotografía de la Persona</label>
+                <span class="text-[10px] text-slate-500 hidden sm:inline">Avatar con iniciales automático si está vacío</span>
               </div>
-              <input type="text" value="${photoVal}" oninput="updateAdminTestimonialField(${idx}, 'photo', this.value)" placeholder="https://... o ruta de imagen" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-mono focus:border-amber-400 focus:outline-none">
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <div class="flex-1 relative">
+                  <input type="text" value="${photoVal.startsWith('data:') ? '📸 Foto cargada desde el dispositivo (' + Math.round(photoVal.length * 0.75 / 1024) + ' KB)' : photoVal}" 
+                         data-is-data="${photoVal.startsWith('data:') ? '1' : '0'}"
+                         oninput="if(this.getAttribute('data-is-data') !== '1') updateAdminTestimonialField(${idx}, 'photo', this.value)" 
+                         placeholder="https://... o sube una foto con el botón" 
+                         ${photoVal.startsWith('data:') ? 'readonly' : ''}
+                         class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-mono focus:border-amber-400 focus:outline-none ${photoVal.startsWith('data:') ? 'text-amber-300 font-semibold cursor-default' : ''}">
+                </div>
+                <label class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 hover:border-amber-400 cursor-pointer text-xs font-semibold transition-all whitespace-nowrap active:scale-95">
+                  <span>📸</span>
+                  <span>Subir Foto</span>
+                  <input type="file" accept="image/*" class="hidden" onchange="handleTestimonialPhotoUpload(event, ${idx})">
+                </label>
+                ${photoVal ? `
+                  <button type="button" onclick="updateAdminTestimonialField(${idx}, 'photo', ''); renderAdminTestimonialsStudio();" class="text-[11px] text-slate-400 hover:text-rose-400 px-2 py-1 rounded border border-slate-800 hover:border-rose-500/30 transition-colors whitespace-nowrap cursor-pointer" title="Quitar foto y usar avatar con iniciales">
+                    ✕ Quitar
+                  </button>
+                ` : ''}
+              </div>
             </div>
 
             <div>

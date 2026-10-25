@@ -785,10 +785,19 @@ function applySiteConfigToDOM(config = null) {
 
       const tPhoto = document.getElementById("teacher-card-photo");
       if (tPhoto) {
-        let photoUrl = cfg.teacherPhoto || "./assets/profesor_manuel_gonzales.webp";
-        const v = cfg._updatedAt || 1792950941232;
-        const separator = photoUrl.includes("?") ? "&" : "?";
-        tPhoto.src = photoUrl + separator + "v=" + v;
+        let photoUrl = (cfg.teacherPhoto || "./assets/profesor_manuel_gonzales.webp").trim();
+        const picture = tPhoto.closest("picture");
+        if (picture) {
+          const sources = picture.querySelectorAll("source");
+          sources.forEach(s => s.remove());
+        }
+        if (photoUrl.startsWith("data:")) {
+          tPhoto.src = photoUrl;
+        } else {
+          const v = cfg._updatedAt || 1792950941232;
+          const separator = photoUrl.includes("?") ? "&" : "?";
+          tPhoto.src = photoUrl + separator + "v=" + v;
+        }
       }
 
       const tPointsList = document.getElementById("teacher-card-points");
