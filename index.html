@@ -491,62 +491,34 @@
       backface-visibility: visible;
     }
 
-    /* Giro 3D Puro Vertical sin Inclinación (Moneda sobre su eje Y) */
-    @keyframes coinSpinUprightIntro {
+    /* Giro de Entrada Sutil (Giro suave de moneda sobre eje Y, sin impulso brusco) */
+    @keyframes subtleCoinSpinIntro {
       0% {
-        transform: rotateY(1440deg) scale(0.9);
-        opacity: 0.3;
-      }
-      50% {
-        transform: rotateY(720deg) scale(1.08);
-        opacity: 1;
-      }
-      75% {
-        transform: rotateY(260deg) scale(1.03);
-      }
-      88% {
-        transform: rotateY(70deg) scale(1.02);
-      }
-      95% {
-        transform: rotateY(-10deg) scale(1.04);
+        transform: rotateY(720deg);
+        opacity: 0.85;
       }
       100% {
-        transform: rotateY(0deg) scale(1.05);
+        transform: rotateY(0deg);
         opacity: 1;
       }
     }
 
-    /* Giro 3D Puro Vertical al Clic / Tap */
-    @keyframes coinSpinUprightClick {
+    /* Giro al Clic / Tap Sutil (Un giro limpio de 360 grados con desaceleración natural) */
+    @keyframes subtleCoinSpinClick {
       0% {
-        transform: rotateY(0deg) scale(1.05);
-      }
-      30% {
-        transform: rotateY(540deg) scale(1.12);
-      }
-      65% {
-        transform: rotateY(1080deg) scale(1.06);
-      }
-      85% {
-        transform: rotateY(1380deg) scale(1.03);
-      }
-      94% {
-        transform: rotateY(1450deg) scale(1.02);
-      }
-      98% {
-        transform: rotateY(1435deg) scale(1.04);
+        transform: rotateY(0deg);
       }
       100% {
-        transform: rotateY(1440deg) scale(1.05);
+        transform: rotateY(360deg);
       }
     }
 
     .hero-logo-intro {
-      animation: coinSpinUprightIntro 2.0s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: subtleCoinSpinIntro 1.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
 
     .hero-logo-spinning {
-      animation: coinSpinUprightClick 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: subtleCoinSpinClick 1.0s cubic-bezier(0.25, 1, 0.5, 1) forwards;
     }
 
     /* ============================================================== */
@@ -2124,26 +2096,14 @@
       // renderAllScheduleComponents() en schedule_manager.js gestiona la vista y el día activo
     });
 
-    // Interacción dinámica del Logo Hero (Giro 3D vertical tipo moneda)
+    // Interacción dinámica del Logo Hero (Giro sutil de moneda sobre eje Y)
     function spinHeroLogo() {
       const img = document.getElementById("hero-logo");
-      const halo = document.getElementById("hero-logo-halo");
       if (!img) return;
 
       img.classList.remove("hero-logo-intro", "hero-logo-spinning");
       void img.offsetWidth; // Force reflow
       img.classList.add("hero-logo-spinning");
-
-      if (halo) {
-        halo.classList.remove("hero-salsa-beat");
-        halo.style.opacity = "0.95";
-        halo.style.transform = "scale(1.25)";
-        setTimeout(() => {
-          halo.style.opacity = "";
-          halo.style.transform = "";
-          halo.classList.add("hero-salsa-beat");
-        }, 1300);
-      }
     }
     window.spinHeroLogo = spinHeroLogo;
 
