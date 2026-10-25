@@ -1521,11 +1521,11 @@
     </section>
  
     <!-- SECTION: NUESTRO MAESTRO TITULAR (MANUEL GONZALES) -->
-    <section id="profesor" class="py-16 bg-[#070D1F] relative border-t border-b border-white/[0.06] scroll-mt-24 cv-auto">
+    <section id="profesor" class="py-16 sm:py-20 bg-[#070D1F] relative border-t border-b border-white/[0.06] scroll-mt-24 cv-auto">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header -->
-        <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <div class="text-center max-w-3xl mx-auto space-y-3 mb-12 sm:mb-14">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-badge text-xs font-semibold uppercase tracking-widest">
             <span id="teacher-section-badge">👨‍🏫 Dirección & Metodología</span>
           </div>
@@ -1537,75 +1537,67 @@
           </p>
         </div>
 
-        <!-- Instructor Showcase Card -->
-        <div class="max-w-5xl mx-auto bg-gradient-to-b from-[#0A0F1F] to-[#070B16] rounded-3xl border border-amber-500/30 p-6 sm:p-10 shadow-2xl relative overflow-hidden group hover:border-amber-400/50 transition-all duration-300">
-          <!-- Ambient Glow Corner -->
+        <!-- Instructor Showcase Card (Ultra-Pro Obsidian & Gold) -->
+        <div class="max-w-5xl mx-auto bg-gradient-to-b from-[#0A0F1F] via-[#080D1A] to-[#060914] rounded-3xl border border-amber-500/30 p-6 sm:p-10 lg:p-12 shadow-2xl relative overflow-hidden group hover:border-amber-400/50 transition-all duration-300">
+          <!-- Ambient Glow Corners -->
           <div class="absolute -top-24 -right-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
             
             <!-- Left: Portrait Photo Frame (5 cols) -->
-            <div class="lg:col-span-5 flex flex-col items-center">
-              <div class="relative w-full max-w-xs sm:max-w-sm aspect-square rounded-2xl overflow-hidden border-2 border-amber-400/40 shadow-2xl shadow-amber-500/10 bg-slate-950">
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <div class="relative w-full max-w-[300px] sm:max-w-[340px] aspect-square rounded-2xl overflow-hidden border border-amber-400/40 shadow-[0_16px_40px_rgba(0,0,0,0.7)] bg-slate-950 group/photo">
                 <img id="teacher-card-photo" src="./assets/profesor_manuel_gonzales.webp" alt="Manuel Gonzales - Instructor de Ritmo Salsero" 
-                     class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                     class="w-full h-full object-cover object-top group-hover/photo:scale-105 transition-transform duration-700 ease-out"
                      onerror="this.src='./assets/profesor_manuel_gonzales.png'">
-                <!-- Badge floating on photo -->
-                <div class="absolute bottom-3 left-3 right-3 py-1.5 px-3 rounded-xl bg-slate-950/85 backdrop-blur-md border border-amber-400/30 text-center">
-                  <span class="text-xs font-bold text-amber-300 tracking-wide flex items-center justify-center gap-1.5">
-                    <span>★</span> 8+ Años Formando Bailarines
-                  </span>
-                </div>
+                <!-- Subtle bottom gradient feather -->
+                <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-slate-950/40 to-transparent pointer-events-none"></div>
               </div>
             </div>
 
             <!-- Right: Content & Highlights (7 cols) -->
             <div class="lg:col-span-7 space-y-5 text-left">
-              <div>
-                <span class="text-xs font-bold text-amber-400 uppercase tracking-widest block mb-1" id="teacher-card-role">Director & Maestro Titular</span>
-                <h3 class="text-2xl sm:text-3xl font-serif-title font-black text-white" id="teacher-card-name">Manuel Gonzales</h3>
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-[11px] font-bold tracking-widest uppercase">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                  <span id="teacher-card-role">Director & Maestro Titular</span>
+                </div>
+                <h3 class="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-black text-white tracking-tight" id="teacher-card-name">Manuel Gonzales</h3>
               </div>
 
-              <p class="text-slate-300 text-xs sm:text-sm leading-relaxed" id="teacher-card-bio">
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed font-light" id="teacher-card-bio">
                 Bailarín e instructor con más de 8 años de trayectoria formando bailarines sociales en el Valle de Teotihuacán. Su método pedagógico se distingue por su paciencia y calidez, logrando que cualquier persona aprenda sin pena, paso a paso y con total confianza.
               </p>
 
               <!-- Points List -->
-              <div class="space-y-2 pt-1">
+              <div class="space-y-2.5 pt-1">
                 <span class="text-xs font-bold text-amber-300 uppercase tracking-wider block">Especialidades & Enfoque:</span>
-                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="teacher-card-points">
-                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
-                    <span class="text-amber-400 font-bold mt-0.5">✔</span>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="teacher-card-points">
+                  <li class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs sm:text-sm text-slate-200">
+                    <span class="w-5 h-5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-400 text-xs flex items-center justify-center shrink-0">✔</span>
                     <span>Especialista en alumnos desde cero</span>
                   </li>
-                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
-                    <span class="text-amber-400 font-bold mt-0.5">✔</span>
+                  <li class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs sm:text-sm text-slate-200">
+                    <span class="w-5 h-5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-400 text-xs flex items-center justify-center shrink-0">✔</span>
                     <span>Salsa Cubana y Rueda de Casino</span>
                   </li>
-                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
-                    <span class="text-amber-400 font-bold mt-0.5">✔</span>
+                  <li class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs sm:text-sm text-slate-200">
+                    <span class="w-5 h-5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-400 text-xs flex items-center justify-center shrink-0">✔</span>
                     <span>Salsa en Línea (Técnica y postura)</span>
                   </li>
-                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
-                    <span class="text-amber-400 font-bold mt-0.5">✔</span>
+                  <li class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs sm:text-sm text-slate-200">
+                    <span class="w-5 h-5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-400 text-xs flex items-center justify-center shrink-0">✔</span>
                     <span>Cumbia tradicional y cadencia social</span>
                   </li>
                 </ul>
               </div>
 
               <!-- Quote Box -->
-              <div class="p-3.5 rounded-xl bg-amber-500/10 border-l-4 border-amber-400 text-amber-200 text-xs italic">
-                <p id="teacher-card-quote">"El baile es para todos; solo necesitas dar el primer paso y dejar que la música te guíe."</p>
-              </div>
-
-              <!-- CTA Button -->
-              <div class="pt-2 flex flex-wrap items-center gap-3">
-                <a href="https://wa.me/525512345678" class="dynamic-wa-link btn-gold text-xs sm:text-sm px-6 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all">
-                  <span>💬</span> Contactar a Manuel por WhatsApp
-                </a>
-                <a href="#horarios" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400/40 text-slate-300 text-xs sm:text-sm font-semibold transition-all">
-                  Ver Clases de Manuel
-                </a>
+              <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-500/[0.08] via-amber-500/[0.03] to-transparent border-l-2 border-amber-400 shadow-sm">
+                <p id="teacher-card-quote" class="text-xs sm:text-sm italic text-amber-100/90 leading-relaxed font-serif-title">
+                  "El baile es para todos; solo necesitas dar el primer paso y dejar que la música te guíe."
+                </p>
               </div>
 
             </div>

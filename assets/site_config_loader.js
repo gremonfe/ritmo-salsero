@@ -790,10 +790,12 @@ function applySiteConfigToDOM(config = null) {
       const tPointsList = document.getElementById("teacher-card-points");
       if (tPointsList) {
         const rawPoints = cfg.teacherPoints || "";
-        const points = Array.isArray(rawPoints) ? rawPoints : rawPoints.split("\n").map(s => s.trim()).filter(Boolean);
+        const points = Array.isArray(rawPoints) 
+          ? rawPoints 
+          : (rawPoints.includes("|") ? rawPoints.split("|") : rawPoints.split("\n")).map(s => s.trim()).filter(Boolean);
         tPointsList.innerHTML = points.map(p => `
-          <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200">
-            <span class="text-amber-400 font-bold mt-0.5">✔</span>
+          <li class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs sm:text-sm text-slate-200">
+            <span class="w-5 h-5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-400 text-xs flex items-center justify-center shrink-0">✔</span>
             <span>${sanitizeHtml(p)}</span>
           </li>
         `).join("");
