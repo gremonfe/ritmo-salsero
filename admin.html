@@ -223,68 +223,65 @@
       <!-- Contenido de las Pestañas -->
       <main class="lg:col-span-9 space-y-6">
 
-        <!-- ========================================== -->
         <!-- TAB 1: HERO & ENCABEZADO -->
-        <!-- ========================================== -->
         <section id="tab-hero" class="tab-content space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Sección Principal (Hero)</h2>
-              </div>
-              <span class="text-2xl">🌟</span>
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>🌟</span> Encabezado & Hero
+              </h2>
             </div>
 
             <div class="space-y-4">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Badge Superior / Etiqueta de Bienvenida</label>
-                <input type="text" id="cfg-heroBadge" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Insignia Superior (Badge)</label>
+                <input type="text" id="cfg-heroBadge" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título Línea 1 (Texto Blanco)</label>
-                  <input type="text" id="cfg-heroTitleLine1" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título Línea 1</label>
+                  <input type="text" id="cfg-heroTitleLine1" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título Línea 2 (Texto en Oro Gradiente)</label>
-                  <input type="text" id="cfg-heroTitleLine2" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título Línea 2 (Oro)</label>
+                  <input type="text" id="cfg-heroTitleLine2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo Descriptivo</label>
-                <textarea id="cfg-heroSubtitle" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none"></textarea>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo</label>
+                <textarea id="cfg-heroSubtitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none"></textarea>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Texto Botón WhatsApp Principal</label>
-                  <input type="text" id="cfg-heroCtaText" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Texto Botón WhatsApp</label>
+                  <input type="text" id="cfg-heroCtaText" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Texto Botón Secundario (Horarios)</label>
-                  <input type="text" id="cfg-heroSecondaryCtaText" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Texto Botón Horarios</label>
+                  <input type="text" id="cfg-heroSecondaryCtaText" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
                 </div>
               </div>
 
-              <div class="pt-4 border-t border-slate-800">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-3">Métricas y Estadísticas Destacadas</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800">
-                    <label class="block text-[11px] text-slate-400 mb-1">Número 1 (Alumnos)</label>
-                    <input type="text" id="cfg-heroStatStudents" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm mb-1.5 focus:border-amber-400">
-                    <input type="text" id="cfg-heroStatStudentsLabel" class="w-full px-3 py-1 rounded bg-slate-950 border border-slate-800 text-xs text-slate-400">
+              <div class="pt-3 border-t border-slate-800">
+                <span class="block text-xs font-semibold text-slate-300 mb-3">Métricas Destacadas</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 space-y-1.5">
+                    <label class="block text-[11px] text-slate-400">Alumnos</label>
+                    <input type="text" id="cfg-heroStatStudents" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400">
+                    <input type="text" id="cfg-heroStatStudentsLabel" class="w-full px-2.5 py-1 rounded bg-slate-950 border border-slate-800 text-[11px] text-slate-400">
                   </div>
-                  <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800">
-                    <label class="block text-[11px] text-slate-400 mb-1">Número 2 (Años)</label>
-                    <input type="text" id="cfg-heroStatYears" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm mb-1.5 focus:border-amber-400">
-                    <input type="text" id="cfg-heroStatYearsLabel" class="w-full px-3 py-1 rounded bg-slate-950 border border-slate-800 text-xs text-slate-400">
+                  <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 space-y-1.5">
+                    <label class="block text-[11px] text-slate-400">Años</label>
+                    <input type="text" id="cfg-heroStatYears" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400">
+                    <input type="text" id="cfg-heroStatYearsLabel" class="w-full px-2.5 py-1 rounded bg-slate-950 border border-slate-800 text-[11px] text-slate-400">
                   </div>
-                  <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800">
-                    <label class="block text-[11px] text-slate-400 mb-1">Número 3 (Ritmos)</label>
-                    <input type="text" id="cfg-heroStatStyles" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-sm mb-1.5 focus:border-amber-400">
-                    <input type="text" id="cfg-heroStatStylesLabel" class="w-full px-3 py-1 rounded bg-slate-950 border border-slate-800 text-xs text-slate-400">
+                  <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800 space-y-1.5">
+                    <label class="block text-[11px] text-slate-400">Ritmos</label>
+                    <input type="text" id="cfg-heroStatStyles" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400">
+                    <input type="text" id="cfg-heroStatStylesLabel" class="w-full px-2.5 py-1 rounded bg-slate-950 border border-slate-800 text-[11px] text-slate-400">
                   </div>
                 </div>
               </div>
@@ -292,154 +289,124 @@
           </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- ========================================== -->
         <!-- TAB 2: BANNER DE AVISOS & CLASE MUESTRA -->
-        <!-- ========================================== -->
         <section id="tab-banner" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Barra Superior de Avisos & Promociones</h2>
-                <p class="text-xs text-slate-400">Gestiona la barra dorada superior de anuncios y la activación de la primera clase muestra gratis.</p>
-              </div>
-              <span class="text-2xl">📢</span>
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>📢</span> Barra de Avisos & Promociones
+              </h2>
             </div>
 
-            <div class="space-y-5">
-              <!-- 1. Visibilidad General del Banner -->
-              <div class="flex items-center justify-between p-4 bg-slate-900/60 rounded-2xl border border-slate-800">
+            <!-- Interruptores -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex items-center justify-between p-3.5 bg-slate-900/60 rounded-xl border border-slate-800">
                 <div>
                   <div class="flex items-center gap-2">
-                    <h3 class="text-sm font-bold text-white">Mostrar Barra de Avisos en la Web</h3>
+                    <span class="text-xs font-bold text-white">Barra de Avisos</span>
                     <span id="cfg-bannerEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
                   </div>
-                  <p class="text-xs text-slate-400 mt-0.5">Muestra u oculta por completo la barra superior en toda la página.</p>
                 </div>
-                <label class="relative inline-flex items-center cursor-pointer ml-4 flex-shrink-0">
+                <label class="relative inline-flex items-center cursor-pointer">
                   <input type="checkbox" id="cfg-bannerEnabled" onchange="handleBannerToggleChange(this.checked)" class="sr-only peer" checked>
                   <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
                 </label>
               </div>
 
-              <!-- 2. INTERRUPTOR EXCLUSIVO: Promoción de Primera Clase Muestra GRATIS -->
-              <div class="p-5 bg-gradient-to-r from-amber-500/10 via-slate-900/80 to-slate-900/80 rounded-2xl border-2 border-amber-500/40 shadow-lg space-y-3">
-                <div class="flex items-center justify-between">
-                  <div class="space-y-1">
-                    <div class="flex items-center gap-2">
-                      <span class="text-xl">🎁</span>
-                      <h3 class="text-sm font-bold text-white">Ofrecer Promoción de Primera Clase Muestra GRATIS</h3>
-                      <span id="cfg-freeSampleClassEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Activa (Ofrece Clase Muestra Gratis)</span>
-                    </div>
-                    <p class="text-xs text-slate-300">
-                      Activa o desactiva la oferta de primera clase muestra gratis en el banner y secciones de la web.
-                    </p>
+              <div class="flex items-center justify-between p-3.5 bg-slate-900/60 rounded-xl border border-slate-800">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-white">Clase Muestra Gratis</span>
+                    <span id="cfg-freeSampleClassEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Activa</span>
                   </div>
-                  <label class="relative inline-flex items-center cursor-pointer ml-4 flex-shrink-0">
-                    <input type="checkbox" id="cfg-freeSampleClassEnabled" onchange="handleFreeSampleToggleChange(this.checked)" class="sr-only peer" checked>
-                    <div class="w-12 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-400"></div>
-                  </label>
                 </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="cfg-freeSampleClassEnabled" onchange="handleFreeSampleToggleChange(this.checked)" class="sr-only peer" checked>
+                  <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-400"></div>
+                </label>
+              </div>
+            </div>
 
-                <!-- Vista previa en vivo del texto resultante -->
-                <div class="mt-2 p-3 bg-slate-950/80 rounded-xl border border-amber-500/30 flex items-center gap-2.5 text-xs">
-                  <span class="text-base flex-shrink-0">👀</span>
-                  <div>
-                    <span class="text-[11px] text-amber-400 font-semibold block">Vista previa del anuncio:</span>
-                    <span id="banner-live-preview-text" class="text-white font-medium">...</span>
-                  </div>
-                </div>
+            <!-- Vista previa rápida -->
+            <div class="p-3 bg-slate-950/80 rounded-xl border border-white/[0.08] flex items-center gap-2.5 text-xs">
+              <span class="text-amber-400 font-bold">Vista previa:</span>
+              <span id="banner-live-preview-text" class="text-slate-200 truncate">...</span>
+            </div>
+
+            <!-- Textos del Banner -->
+            <div class="space-y-3.5 pt-1">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Texto con Clase Muestra</label>
+                <input type="text" id="cfg-bannerTextWithSample" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
               </div>
 
-              <!-- 3. Textos Personalizables del Aviso -->
-              <div class="space-y-4 pt-1">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-slate-300">Texto con Clase Muestra ACTIVADA</label>
-                  </div>
-                  <input type="text" id="cfg-bannerTextWithSample" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                </div>
-
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-slate-300">Texto con Clase Muestra DESACTIVADA</label>
-                  </div>
-                  <input type="text" id="cfg-bannerTextWithoutSample" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Texto del Botón del Banner</label>
-                    <input type="text" id="cfg-bannerBtnText" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Enlace del Botón</label>
-                    <input type="text" id="cfg-bannerBtnUrl" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                  </div>
-                </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Texto sin Clase Muestra</label>
+                <input type="text" id="cfg-bannerTextWithoutSample" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
               </div>
 
-              <!-- Botón de Guardado Directo para la Pestaña de Avisos -->
-              <div class="pt-4 border-t border-slate-800 flex items-center justify-end">
-                <button type="button" onclick="saveAllConfigAndPublish()" class="btn-gold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider font-extrabold flex items-center gap-2 shadow-lg shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all">
-                  <span>💾</span> Guardar Cambios de Avisos
-                </button>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Texto del Botón</label>
+                  <input type="text" id="cfg-bannerBtnText" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Enlace del Botón</label>
+                  <input type="text" id="cfg-bannerBtnUrl" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- TAB 3: LOGOTIPO OFICIAL & DISEÑOS EN VIVO -->
-        <!-- ========================================== -->
+        <!-- TAB 3: LOGOTIPO OFICIAL & PALETAS -->
         <section id="tab-logos" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Logotipo Oficial</h2>
-                <p class="text-xs text-slate-400">Selecciona el logotipo que se mostrará en el encabezado, inicio y pie de página del sitio.</p>
-              </div>
-              <span class="text-2xl">🎨</span>
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>🎨</span> Logotipo Oficial & Paleta
+              </h2>
             </div>
 
             <!-- Vista previa actual -->
-            <div class="bg-slate-950/80 p-5 rounded-2xl border border-amber-500/30 flex flex-col sm:flex-row items-center gap-5">
-              <div class="w-24 h-24 rounded-2xl checkerboard-bg p-2 flex items-center justify-center border border-amber-400/40 shadow-inner flex-shrink-0">
-                <img id="admin-logo-preview" src="./assets/logo_opcion_4_transparente.png" alt="Preview" class="max-w-full max-h-full object-contain filter drop-shadow">
+            <div class="bg-slate-950/80 p-4 rounded-xl border border-white/[0.08] flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-xl checkerboard-bg p-1.5 flex items-center justify-center border border-white/10 shrink-0">
+                  <img id="admin-logo-preview" src="./assets/logo_opcion_4_transparente.png" alt="Preview" class="max-w-full max-h-full object-contain filter drop-shadow">
+                </div>
+                <div>
+                  <h3 id="admin-logo-preview-title" class="text-sm font-serif-title font-bold text-white">Opción 4: Sol (Oro Imperial)</h3>
+                  <span class="text-[10px] text-amber-300 font-medium">Logotipo activo en el sitio</span>
+                </div>
               </div>
-              <div class="space-y-1 text-center sm:text-left flex-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Logotipo Seleccionado</span>
-                <h3 id="admin-logo-preview-title" class="text-base font-serif-title font-bold text-white">Opción 4: Sol (Oro Imperial)</h3>
-                <p class="text-xs text-slate-400">Se reflejará de inmediato en la web pública al guardar cambios.</p>
-              </div>
-              <button onclick="applySelectedLogoToSite()" class="btn-gold text-xs uppercase py-2 px-4 whitespace-nowrap">
-                ✓ Aplicar a la Web
+              <button onclick="applySelectedLogoToSite()" class="btn-gold text-xs uppercase py-2 px-3.5 whitespace-nowrap">
+                ✓ Aplicar
               </button>
             </div>
 
-            <!-- Selector de Variantes de Logo -->
-            <div class="space-y-4 pt-2">
-              <span class="text-[11px] font-semibold text-slate-300 block mb-2">⭐ Diseños Principales y Paletas de Color:</span>
+            <!-- Grid de Paletas Oficiales -->
+            <div class="space-y-2">
+              <span class="text-xs font-semibold text-slate-300 block">Paletas de Color Disponibles</span>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <button type="button" onclick="selectLogoInAdmin('opcion4')" id="btn-adminlogo-opcion4" class="admin-logo-btn p-3 rounded-xl border border-amber-400/60 bg-amber-400/10 text-left transition-all hover:border-amber-400">
-                  <span class="text-xs font-bold text-white block">★ 4: Sol (Oro)</span>
-                  <span class="text-[10px] text-amber-300 block">Oro Imperial 24K</span>
+                  <span class="text-xs font-bold text-white block">★ 4: Oro Imperial</span>
+                  <span class="text-[10px] text-amber-300 block">Oro 24K</span>
                 </button>
                 <button type="button" onclick="selectLogoInAdmin('opcion4D')" id="btn-adminlogo-opcion4D" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
                   <span class="text-xs font-bold text-white block">4D: Cempasúchil</span>
-                  <span class="text-[10px] text-slate-400 block">Oro Cálido & Naranja</span>
+                  <span class="text-[10px] text-slate-400 block">Oro Cálido</span>
                 </button>
                 <button type="button" onclick="selectLogoInAdmin('opcion4E')" id="btn-adminlogo-opcion4E" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
                   <span class="text-xs font-bold text-white block">4E: Azul & Plata</span>
-                  <span class="text-[10px] text-slate-400 block">Cobalto y Platino</span>
+                  <span class="text-[10px] text-slate-400 block">Cobalto</span>
                 </button>
                 <button type="button" onclick="selectLogoInAdmin('opcion4F')" id="btn-adminlogo-opcion4F" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
                   <span class="text-xs font-bold text-white block">4F: Atardecer</span>
-                  <span class="text-[10px] text-slate-400 block">Sunset Teotihuacano</span>
+                  <span class="text-[10px] text-slate-400 block">Sunset</span>
                 </button>
                 <button type="button" onclick="selectLogoInAdmin('opcion4G')" id="btn-adminlogo-opcion4G" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
                   <span class="text-xs font-bold text-white block">4G: Borgoña</span>
-                  <span class="text-[10px] text-slate-400 block">Vino & Oro Rosa</span>
+                  <span class="text-[10px] text-slate-400 block">Oro Rosa</span>
                 </button>
                 <button type="button" onclick="selectLogoInAdmin('opcion4A')" id="btn-adminlogo-opcion4A" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
                   <span class="text-xs font-bold text-white block">4A: Esmeralda</span>
@@ -447,395 +414,311 @@
                 </button>
                 <button type="button" onclick="selectLogoInAdmin('opcion4B')" id="btn-adminlogo-opcion4B" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
                   <span class="text-xs font-bold text-white block">4B: Turquesa</span>
-                  <span class="text-[10px] text-slate-400 block">Jade Prehispánico</span>
+                  <span class="text-[10px] text-slate-400 block">Prehispánico</span>
                 </button>
                 <button type="button" onclick="selectLogoInAdmin('opcion4C')" id="btn-adminlogo-opcion4C" class="admin-logo-btn p-3 rounded-xl border border-slate-800 bg-slate-900/60 text-left transition-all hover:border-amber-400">
                   <span class="text-xs font-bold text-white block">4C: Magenta</span>
-                  <span class="text-[10px] text-slate-400 block">Neón & Púrpura</span>
+                  <span class="text-[10px] text-slate-400 block">Neón</span>
                 </button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- TAB 4: HORARIOS & NIVELES -->
-        <!-- ========================================== -->
+        <!-- TAB 4: HORARIOS SEMANALES -->
         <section id="tab-schedule" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Gestión de Horarios Semanales</h2>
-                <p class="text-xs text-slate-400">Administra los días de clase, ritmos, niveles e instructores de la academia.</p>
-              </div>
-              <span class="text-2xl">📅</span>
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>📅</span> Horarios Semanales
+              </h2>
             </div>
 
-            <!-- Badge Superior de Horarios -->
-            <div class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-2">
-              <label class="block text-xs font-semibold text-slate-300">
-                Insignia / Badge Superior de la Sección de Horarios (Opcional)
-              </label>
-              <input type="text" id="cfg-scheduleBadge" placeholder="Ej: ✨ Clases Activas 2026 (o dejar vacío para ocultar)" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-              <p class="text-[11px] text-slate-400">Reemplaza el texto anterior ("Rediseño Oficial Profesional"). Si lo dejas en blanco, no se mostrará ninguna leyenda.</p>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Insignia Superior (Opcional)</label>
+              <input type="text" id="cfg-scheduleBadge" placeholder="Ej: ✨ Clases Activas 2026 (vacío para ocultar)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
             </div>
 
-            <!-- Acciones Rápidas de Horarios -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button onclick="openScheduleEditorModal(1)" class="p-4 rounded-xl bg-slate-900/80 border border-amber-500/30 hover:border-amber-400 text-left transition-all group flex items-center justify-between">
                 <div>
-                  <span class="text-xl">🖼️</span>
-                  <h3 class="font-bold text-white text-base mt-2">Descarga de Horarios Dinámicos</h3>
-                  <p class="text-xs text-slate-400 mt-1">Genera en tiempo real una imagen PNG en Ultra Alta Resolución (2400×1550 px) con los datos y logotipo oficiales actuales para WhatsApp y redes sociales.</p>
+                  <span class="text-sm font-bold text-white block group-hover:text-amber-300 transition-colors">✏️ Editar Horarios de Clase</span>
+                  <span class="text-[11px] text-slate-400">Modificar días, ritmos, horarios y niveles</span>
                 </div>
-                <button onclick="downloadDynamicScheduleImage()" class="mt-4 btn-gold w-full justify-center py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2">
-                  <span>📥</span> Descargar Horario Web (PNG 2400×1550)
-                </button>
-              </div>
+                <span class="text-amber-400 font-bold">&rarr;</span>
+              </button>
 
-              <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col justify-between">
+              <button onclick="downloadDynamicScheduleImage()" class="p-4 rounded-xl bg-slate-900/80 border border-slate-700 hover:border-amber-400 text-left transition-all group flex items-center justify-between">
                 <div>
-                  <span class="text-xl">✏️</span>
-                  <h3 class="font-bold text-white text-base mt-2">Editor Avanzado de Clases</h3>
-                  <p class="text-xs text-slate-400 mt-1">Modifica ritmos (Salsa Cubana, Cumbia, Salsa en Línea), niveles (Básico, Intermedio, Principiante), horarios (7-8 PM, 8-9 PM) y puntos de aprendizaje.</p>
+                  <span class="text-sm font-bold text-white block group-hover:text-amber-300 transition-colors">📥 Descargar Horario en PNG</span>
+                  <span class="text-[11px] text-slate-400">Imagen 2400×1550 px para WhatsApp y redes</span>
                 </div>
-                <button onclick="openScheduleEditorModal(1)" class="mt-4 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 text-xs font-bold transition-all flex items-center justify-center gap-2">
-                  <span>✏️</span> Abrir Editor de Horarios
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ========================================== -->
-        <!-- TAB: RITMOS Y NIVELES DE BAILE -->
-        <!-- ========================================== -->
-        <section id="tab-ritmos" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Sección Ritmos y Niveles de Baile</h2>
-                <p class="text-xs text-slate-400">Modifica los textos, insignias, horarios y temas clave de la sección "Nuestros Ritmos y Niveles de Baile" en la página principal.</p>
-              </div>
-              <span class="text-2xl text-amber-400">💃</span>
-            </div>
-
-            <!-- Encabezado de la Sección -->
-            <div class="p-5 bg-slate-900/40 rounded-2xl border border-slate-800/80 space-y-4">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Encabezado de la Sección</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Badge Superior</label>
-                  <input type="text" id="cfg-ritmosBadge" placeholder="💃 Metodología y Pasión" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título de la Sección</label>
-                  <input type="text" id="cfg-ritmosTitle" placeholder="Nuestros Ritmos y Niveles de Baile" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo Descriptivo</label>
-                <textarea id="cfg-ritmosSubtitle" rows="2" placeholder="Cada clase está planeada pedagógicamente para que sientas progreso tangible desde tu primera semana." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none"></textarea>
-              </div>
-            </div>
-
-            <!-- 4 Tarjetas de Estilos -->
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Tarjetas de Estilos y Niveles</h3>
-                <span class="text-[11px] text-slate-400">Personaliza cada uno de los 4 módulos de la sección</span>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <!-- Estilo 1 -->
-                <div class="p-5 bg-slate-900/60 rounded-2xl border border-emerald-500/30 space-y-3">
-                  <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-                    <div class="flex items-center gap-2">
-                      <span class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs font-bold">1</span>
-                      <span class="text-sm font-bold text-white">Tarjeta 1 (Verde Esmeralda)</span>
-                    </div>
-                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">¡Desde Cero!</span>
-                  </div>
-                  <div class="grid grid-cols-3 gap-2">
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Icono (Emoji)</label>
-                      <input type="text" id="cfg-ritmo1Icon" placeholder="🌱" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs text-center focus:border-amber-400 focus:outline-none">
-                    </div>
-                    <div class="col-span-2">
-                      <label class="block text-[11px] text-slate-400 mb-1">Etiqueta Días / Horario</label>
-                      <input type="text" id="cfg-ritmo1Tag" placeholder="Mar y Vie • 7 PM" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-emerald-300 text-xs font-semibold focus:border-amber-400 focus:outline-none">
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Nombre del Ritmo</label>
-                      <input type="text" id="cfg-ritmo1Title" placeholder="Salsa Principiantes" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:border-amber-400 focus:outline-none">
-                    </div>
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Subtítulo / Lema</label>
-                      <input type="text" id="cfg-ritmo1Subtitle" placeholder="¡Aprende desde cero!" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                    </div>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-1">Descripción del Estilo</label>
-                    <textarea id="cfg-ritmo1Desc" rows="2" placeholder="Dominarás el tiempo musical..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none"></textarea>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-1">Puntos Clave / Temas (1 por renglón)</label>
-                    <textarea id="cfg-ritmo1Points" rows="3" placeholder="Paso básico, lateral y cruzado&#10;Escucha rítmica y tiempo musical&#10;Giros sencillos individuales y en pareja" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none font-mono"></textarea>
-                  </div>
-                </div>
-
-                <!-- Estilo 2 -->
-                <div class="p-5 bg-slate-900/60 rounded-2xl border border-blue-500/30 space-y-3">
-                  <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-                    <div class="flex items-center gap-2">
-                      <span class="w-6 h-6 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center text-xs font-bold">2</span>
-                      <span class="text-sm font-bold text-white">Tarjeta 2 (Azul Zafiro)</span>
-                    </div>
-                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">Intermedio</span>
-                  </div>
-                  <div class="grid grid-cols-3 gap-2">
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Icono (Emoji)</label>
-                      <input type="text" id="cfg-ritmo2Icon" placeholder="⚡" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs text-center focus:border-amber-400 focus:outline-none">
-                    </div>
-                    <div class="col-span-2">
-                      <label class="block text-[11px] text-slate-400 mb-1">Etiqueta Días / Horario</label>
-                      <input type="text" id="cfg-ritmo2Tag" placeholder="Lun y Jue • 7 PM" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-blue-300 text-xs font-semibold focus:border-amber-400 focus:outline-none">
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Nombre del Ritmo</label>
-                      <input type="text" id="cfg-ritmo2Title" placeholder="Salsa Intermedios" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:border-amber-400 focus:outline-none">
-                    </div>
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Subtítulo / Lema</label>
-                      <input type="text" id="cfg-ritmo2Subtitle" placeholder="Figuras y Dinamismo" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                    </div>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-1">Descripción del Estilo</label>
-                    <textarea id="cfg-ritmo2Desc" rows="2" placeholder="Aumenta tu repertorio de figuras..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none"></textarea>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-1">Puntos Clave / Temas (1 por renglón)</label>
-                    <textarea id="cfg-ritmo2Points" rows="3" placeholder="Enchufe, vacila y combinaciones fluidas&#10;Técnica de conducción y seguimiento&#10;Shines y estilo de brazos" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none font-mono"></textarea>
-                  </div>
-                </div>
-
-                <!-- Estilo 3 -->
-                <div class="p-5 bg-slate-900/60 rounded-2xl border border-rose-500/30 space-y-3">
-                  <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-                    <div class="flex items-center gap-2">
-                      <span class="w-6 h-6 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center text-xs font-bold">3</span>
-                      <span class="text-sm font-bold text-white">Tarjeta 3 (Rosa Fuego)</span>
-                    </div>
-                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Avanzado</span>
-                  </div>
-                  <div class="grid grid-cols-3 gap-2">
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Icono (Emoji)</label>
-                      <input type="text" id="cfg-ritmo3Icon" placeholder="🔥" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs text-center focus:border-amber-400 focus:outline-none">
-                    </div>
-                    <div class="col-span-2">
-                      <label class="block text-[11px] text-slate-400 mb-1">Etiqueta Días / Horario</label>
-                      <input type="text" id="cfg-ritmo3Tag" placeholder="Mar y Jue • 8 PM" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-rose-300 text-xs font-semibold focus:border-amber-400 focus:outline-none">
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Nombre del Ritmo</label>
-                      <input type="text" id="cfg-ritmo3Title" placeholder="Salsa Avanzados" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:border-amber-400 focus:outline-none">
-                    </div>
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Subtítulo / Lema</label>
-                      <input type="text" id="cfg-ritmo3Subtitle" placeholder="Velocidad, Shines y Estilo" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                    </div>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-1">Descripción del Estilo</label>
-                    <textarea id="cfg-ritmo3Desc" rows="2" placeholder="Técnica de alto nivel para bailar..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none"></textarea>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-1">Puntos Clave / Temas (1 por renglón)</label>
-                    <textarea id="cfg-ritmo3Points" rows="3" placeholder="Figuras complejas y sincronización fina&#10;Giros múltiples y equilibrio&#10;Estilo personal y presencia en pista" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none font-mono"></textarea>
-                  </div>
-                </div>
-
-                <!-- Estilo 4 -->
-                <div class="p-5 bg-slate-900/60 rounded-2xl border border-amber-500/30 space-y-3">
-                  <div class="flex items-center justify-between pb-2 border-b border-slate-800">
-                    <div class="flex items-center gap-2">
-                      <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs font-bold">4</span>
-                      <span class="text-sm font-bold text-white">Tarjeta 4 (Ámbar Dorado)</span>
-                    </div>
-                    <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">Cumbia</span>
-                  </div>
-                  <div class="grid grid-cols-3 gap-2">
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Icono (Emoji)</label>
-                      <input type="text" id="cfg-ritmo4Icon" placeholder="🥁" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs text-center focus:border-amber-400 focus:outline-none">
-                    </div>
-                    <div class="col-span-2">
-                      <label class="block text-[11px] text-slate-400 mb-1">Etiqueta Días / Horario</label>
-                      <input type="text" id="cfg-ritmo4Tag" placeholder="Lun y Vie • 8 PM" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 text-xs font-semibold focus:border-amber-400 focus:outline-none">
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-2">
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Nombre del Ritmo</label>
-                      <input type="text" id="cfg-ritmo4Title" placeholder="Cumbia Intermedio" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:border-amber-400 focus:outline-none">
-                    </div>
-                    <div>
-                      <label class="block text-[11px] text-slate-400 mb-1">Subtítulo / Lema</label>
-                      <input type="text" id="cfg-ritmo4Subtitle" placeholder="Sabor, Cadencia y Vueltas" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                    </div>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-1">Descripción del Estilo</label>
-                    <textarea id="cfg-ritmo4Desc" rows="2" placeholder="Aprende la cadencia latina..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none"></textarea>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] text-slate-400 mb-1">Puntos Clave / Temas (1 por renglón)</label>
-                    <textarea id="cfg-ritmo4Points" rows="3" placeholder="Vueltas continuas y cambios de frente&#10;Cadencia y movimiento de cadera&#10;Figuras de nudo y juego de brazos" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none font-mono"></textarea>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Botón de Guardar Sección -->
-            <div class="pt-4 border-t border-slate-800 flex justify-end">
-              <button type="button" onclick="saveAllConfigAndPublish()" class="btn-gold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider font-bold flex items-center gap-2 shadow-lg shadow-amber-500/20">
-                <span>💾</span> Guardar Cambios de Ritmos y Niveles
+                <span class="text-amber-400 font-bold">&rarr;</span>
               </button>
             </div>
           </div>
         </section>
 
-        <!-- ========================================== -->
-        <!-- TAB 5: PRECIOS & PLANES -->
-        <!-- ========================================== -->
-        <section id="tab-pricing" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Precios & Paquetes</h2>
-                <p class="text-xs text-slate-400">Modifica los costos y características de cada membresía o clase.</p>
-              </div>
-              <span class="text-2xl">💳</span>
+        <!-- TAB: RITMOS Y NIVELES DE BAILE -->
+        <section id="tab-ritmos" class="tab-content hidden space-y-6">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>💃</span> Ritmos y Niveles de Baile
+              </h2>
             </div>
 
-            <!-- Interruptor Maestro de Visibilidad de la Sección -->
-            <div class="p-5 bg-slate-900/60 rounded-2xl border border-slate-800 flex items-center justify-between">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-sm font-bold text-white">Mostrar Sección de Planes y Mensualidades en la Web</h3>
-                  <span id="cfg-pricingSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
-                </div>
-                <p class="text-xs text-slate-400 mt-1">Si lo desactivas, la sección completa de precios y los enlaces en el menú de navegación se ocultarán automáticamente de la página principal.</p>
-              </div>
-              <label class="relative inline-flex items-center cursor-pointer ml-4 flex-shrink-0">
-                <input type="checkbox" id="cfg-pricingSectionEnabled" class="sr-only peer" checked>
-                <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
-              </label>
-            </div>
-
-            <!-- Subtítulo de la Sección -->
-            <div class="p-4 bg-slate-900/40 rounded-2xl border border-slate-800/80 space-y-1">
-              <label class="block text-xs font-semibold text-slate-300">Subtítulo de la Sección de Planes</label>
-              <input type="text" id="cfg-pricingSubtitle" placeholder="Invierte en tu pasión y aprovecha nuestras opciones accesibles y flexibles." class="w-full px-4 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-              
-              <!-- Plan 1 -->
-              <div class="p-5 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-3">
-                <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold uppercase text-slate-400">Plan 1</span>
-                  <span class="text-lg">🎟️</span>
+            <!-- Encabezado de la Sección -->
+            <div class="p-4 bg-slate-900/40 rounded-xl border border-slate-800/80 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Insignia (Badge)</label>
+                  <input type="text" id="cfg-ritmosBadge" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
                 </div>
                 <div>
-                  <label class="block text-[11px] text-slate-400">Nombre del Plan</label>
-                  <input type="text" id="cfg-p1-name" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título de Sección</label>
+                  <input type="text" id="cfg-ritmosTitle" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo</label>
+                <textarea id="cfg-ritmosSubtitle" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none"></textarea>
+              </div>
+            </div>
+
+            <!-- 4 Tarjetas de Estilos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Ritmo 1 -->
+              <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-2.5">
+                <span class="text-xs font-bold text-emerald-400 block border-b border-slate-800 pb-1.5">Ritmo 1 • Principiante</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Icono</label>
+                    <input type="text" id="cfg-ritmo1Icon" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs text-center focus:border-amber-400">
+                  </div>
+                  <div class="col-span-2">
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Horario</label>
+                    <input type="text" id="cfg-ritmo1Tag" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-emerald-300 text-xs font-semibold focus:border-amber-400">
+                  </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-[11px] text-slate-400">Precio</label>
-                    <input type="text" id="cfg-p1-price" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold text-amber-300">
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Nombre</label>
+                    <input type="text" id="cfg-ritmo1Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:border-amber-400">
                   </div>
                   <div>
-                    <label class="block text-[11px] text-slate-400">Periodo</label>
-                    <input type="text" id="cfg-p1-period" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Lema</label>
+                    <input type="text" id="cfg-ritmo1Subtitle" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400">
                   </div>
                 </div>
                 <div>
-                  <label class="block text-[11px] text-slate-400">Descripción</label>
-                  <textarea id="cfg-p1-desc" rows="2" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs"></textarea>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <textarea id="cfg-ritmo1Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400"></textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Puntos clave (1 por línea)</label>
+                  <textarea id="cfg-ritmo1Points" rows="3" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 font-mono"></textarea>
+                </div>
+              </div>
+
+              <!-- Ritmo 2 -->
+              <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-2.5">
+                <span class="text-xs font-bold text-blue-400 block border-b border-slate-800 pb-1.5">Ritmo 2 • Intermedio</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Icono</label>
+                    <input type="text" id="cfg-ritmo2Icon" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs text-center focus:border-amber-400">
+                  </div>
+                  <div class="col-span-2">
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Horario</label>
+                    <input type="text" id="cfg-ritmo2Tag" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-blue-300 text-xs font-semibold focus:border-amber-400">
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Nombre</label>
+                    <input type="text" id="cfg-ritmo2Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:border-amber-400">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Lema</label>
+                    <input type="text" id="cfg-ritmo2Subtitle" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <textarea id="cfg-ritmo2Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400"></textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Puntos clave (1 por línea)</label>
+                  <textarea id="cfg-ritmo2Points" rows="3" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 font-mono"></textarea>
+                </div>
+              </div>
+
+              <!-- Ritmo 3 -->
+              <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-2.5">
+                <span class="text-xs font-bold text-rose-400 block border-b border-slate-800 pb-1.5">Ritmo 3 • Avanzado</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Icono</label>
+                    <input type="text" id="cfg-ritmo3Icon" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs text-center focus:border-amber-400">
+                  </div>
+                  <div class="col-span-2">
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Horario</label>
+                    <input type="text" id="cfg-ritmo3Tag" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-rose-300 text-xs font-semibold focus:border-amber-400">
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Nombre</label>
+                    <input type="text" id="cfg-ritmo3Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:border-amber-400">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Lema</label>
+                    <input type="text" id="cfg-ritmo3Subtitle" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <textarea id="cfg-ritmo3Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400"></textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Puntos clave (1 por línea)</label>
+                  <textarea id="cfg-ritmo3Points" rows="3" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 font-mono"></textarea>
+                </div>
+              </div>
+
+              <!-- Ritmo 4 -->
+              <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-2.5">
+                <span class="text-xs font-bold text-amber-400 block border-b border-slate-800 pb-1.5">Ritmo 4 • Cumbia</span>
+                <div class="grid grid-cols-3 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Icono</label>
+                    <input type="text" id="cfg-ritmo4Icon" class="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs text-center focus:border-amber-400">
+                  </div>
+                  <div class="col-span-2">
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Horario</label>
+                    <input type="text" id="cfg-ritmo4Tag" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 text-xs font-semibold focus:border-amber-400">
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Nombre</label>
+                    <input type="text" id="cfg-ritmo4Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:border-amber-400">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Lema</label>
+                    <input type="text" id="cfg-ritmo4Subtitle" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <textarea id="cfg-ritmo4Desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400"></textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Puntos clave (1 por línea)</label>
+                  <textarea id="cfg-ritmo4Points" rows="3" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 font-mono"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB: PRECIOS & PLANES -->
+        <section id="tab-pricing" class="tab-content hidden space-y-6">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>💳</span> Precios & Planes
+              </h2>
+              <div class="flex items-center gap-2">
+                <span id="cfg-pricingSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="cfg-pricingSectionEnabled" class="sr-only peer" checked onchange="updatePricingVisibilityBadge(this.checked)">
+                  <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo de la Sección</label>
+              <input type="text" id="cfg-pricingSubtitle" placeholder="Invierte en tu pasión..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm focus:border-amber-400 focus:outline-none">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Plan 1 -->
+              <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-3">
+                <span class="text-xs font-bold text-slate-300 block">Plan 1</span>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Nombre</label>
+                  <input type="text" id="cfg-p1-name" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Precio</label>
+                    <input type="text" id="cfg-p1-price" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 font-bold text-xs">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Periodo</label>
+                    <input type="text" id="cfg-p1-period" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <textarea id="cfg-p1-desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs"></textarea>
                 </div>
               </div>
 
               <!-- Plan 2 -->
-              <div class="p-5 bg-slate-900/60 rounded-2xl border border-amber-500/40 space-y-3 shadow-lg shadow-amber-500/5">
+              <div class="p-4 bg-slate-900/60 rounded-xl border border-amber-500/40 space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold uppercase text-amber-400">Plan 2 (Estrella)</span>
-                  <span class="text-lg">⭐</span>
+                  <span class="text-xs font-bold text-amber-400">Plan 2 (Estrella)</span>
+                  <input type="text" id="cfg-p2-badge" placeholder="Badge" class="px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-amber-300 text-[10px] w-24 text-right">
                 </div>
                 <div>
-                  <label class="block text-[11px] text-slate-400">Nombre del Plan</label>
-                  <input type="text" id="cfg-p2-name" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Nombre</label>
+                  <input type="text" id="cfg-p2-name" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-[11px] text-slate-400">Precio</label>
-                    <input type="text" id="cfg-p2-price" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold text-amber-300">
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Precio</label>
+                    <input type="text" id="cfg-p2-price" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 font-bold text-xs">
                   </div>
                   <div>
-                    <label class="block text-[11px] text-slate-400">Periodo</label>
-                    <input type="text" id="cfg-p2-period" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Periodo</label>
+                    <input type="text" id="cfg-p2-period" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                   </div>
                 </div>
                 <div>
-                  <label class="block text-[11px] text-slate-400">Badge Destacado</label>
-                  <input type="text" id="cfg-p2-badge" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs text-amber-300">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400">Descripción</label>
-                  <textarea id="cfg-p2-desc" rows="2" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs"></textarea>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <textarea id="cfg-p2-desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs"></textarea>
                 </div>
               </div>
 
               <!-- Plan 3 -->
-              <div class="p-5 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-3">
+              <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 space-y-3">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-bold uppercase text-slate-400">Plan 3</span>
-                  <span class="text-lg">👥</span>
+                  <span class="text-xs font-bold text-slate-300">Plan 3</span>
+                  <input type="text" id="cfg-p3-badge" placeholder="Badge" class="px-2 py-0.5 rounded bg-slate-950 border border-slate-700 text-rose-300 text-[10px] w-28 text-right">
                 </div>
                 <div>
-                  <label class="block text-[11px] text-slate-400">Nombre del Plan</label>
-                  <input type="text" id="cfg-p3-name" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Nombre</label>
+                  <input type="text" id="cfg-p3-name" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-[11px] text-slate-400">Precio</label>
-                    <input type="text" id="cfg-p3-price" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-bold text-amber-300">
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Precio</label>
+                    <input type="text" id="cfg-p3-price" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-amber-300 font-bold text-xs">
                   </div>
                   <div>
-                    <label class="block text-[11px] text-slate-400">Periodo</label>
-                    <input type="text" id="cfg-p3-period" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Periodo</label>
+                    <input type="text" id="cfg-p3-period" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                   </div>
                 </div>
                 <div>
-                  <label class="block text-[11px] text-slate-400">Badge</label>
-                  <input type="text" id="cfg-p3-badge" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs text-rose-300">
-                </div>
-                <div>
-                  <label class="block text-[11px] text-slate-400">Descripción</label>
-                  <textarea id="cfg-p3-desc" rows="2" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs"></textarea>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <textarea id="cfg-p3-desc" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs"></textarea>
                 </div>
               </div>
-
             </div>
           </div>
         </section>
@@ -843,426 +726,355 @@
         <!-- ========================================== -->
         <!-- TAB: VIDEOS DE REDES SOCIALES -->
         <!-- ========================================== -->
-        <section id="tab-videos" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Galería de Videos de Redes Sociales</h2>
-                <p class="text-xs text-slate-400">Muestra videos de tus clases y eventos (Instagram Reels, Facebook Videos, TikTok o YouTube) directamente en tu sitio web.</p>
-              </div>
-              <span class="text-2xl text-amber-400">🎬</span>
-            </div>
-
-            <!-- Interruptor Maestro de Visibilidad de la Sección -->
-            <div class="p-5 bg-slate-900/60 rounded-2xl border border-slate-800 flex items-center justify-between">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-sm font-bold text-white">Mostrar Sección de Videos en la Página Web</h3>
-                  <span id="cfg-videoSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
-                </div>
-                <p class="text-xs text-slate-400 mt-1">Si lo desactivas, la sección de videos y su enlace en el menú se ocultarán automáticamente de la página web.</p>
-              </div>
-              <label class="relative inline-flex items-center cursor-pointer ml-4 flex-shrink-0">
-                <input type="checkbox" id="cfg-videoSectionEnabled" class="sr-only peer" checked onchange="updateVideoSectionVisibilityBadge(this.checked); saveAllConfigAndPublish();">
-                <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
-              </label>
-            </div>
-
-            <!-- Textos del Encabezado -->
-            <div class="p-5 bg-slate-900/40 rounded-2xl border border-slate-800/80 space-y-4">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Encabezado de la Sección</h3>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Distintivo / Insignia Superior</label>
-                  <input type="text" id="cfg-videoSectionBadge" placeholder="🎬 Pasión en la Pista" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título de la Sección</label>
-                  <input type="text" id="cfg-videoSectionTitle" placeholder="Nuestras Clases en Acción" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                </div>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo Descriptivo</label>
-                <textarea id="cfg-videoSectionSubtitle" rows="2" placeholder="Descubre el ambiente y la energía de nuestros alumnos..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none"></textarea>
+        <section id="tab-videos" class="tab-content hidden space-y-5">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>🎬</span> Videos de Redes
+              </h2>
+              <div class="flex items-center gap-3">
+                <span id="cfg-videoSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="cfg-videoSectionEnabled" class="sr-only peer" checked onchange="updateVideoSectionVisibilityBadge(this.checked); saveAllConfigAndPublish();">
+                  <div class="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-400"></div>
+                </label>
               </div>
             </div>
 
-            <!-- Videos Configurables -->
-            <div class="space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Videos de Clases (Hasta 4)</h3>
-                <span class="text-[11px] text-slate-400">Pega enlaces de Instagram Reels, Facebook, YouTube o TikTok</span>
+            <!-- Encabezado de la Sección -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Insignia</label>
+                <input type="text" id="cfg-videoSectionBadge" placeholder="🎬 Pasión en la Pista" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
               </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Título</label>
+                <input type="text" id="cfg-videoSectionTitle" placeholder="Nuestras Clases en Acción" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo</label>
+                <input type="text" id="cfg-videoSectionSubtitle" placeholder="Descubre el ambiente..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+              </div>
+            </div>
 
+            <!-- Grid de Videos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <!-- Video 1 -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs font-bold">1</span>
-                    <span class="text-sm font-bold text-white">Video 1</span>
-                    <span id="cfg-video1TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">📸 Instagram Reel</span>
+                    <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px] font-bold">1</span>
+                    <span class="text-xs font-bold text-white">Video 1</span>
+                    <span id="cfg-video1TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">Instagram</span>
                   </div>
-                  <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
                     <input type="checkbox" id="cfg-video1Enabled" class="rounded bg-slate-800 border-slate-700 text-amber-400 focus:ring-0" checked>
                     <span>Activo</span>
                   </label>
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Red Social / Plataforma</label>
-                    <select id="cfg-video1Type" onchange="updateVideoCardTypeUI(1, this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                      <option value="instagram">📸 Instagram Reel / Post</option>
-                      <option value="facebook">📘 Facebook Video / Reel</option>
-                      <option value="direct">🎥 Video Directo MP4 (Limpio, Sin logos)</option>
-                      <option value="youtube">▶️ YouTube Video / Short</option>
-                      <option value="tiktok">🎵 TikTok</option>
-                      <option value="auto">⚡ Auto-detectar por enlace</option>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Plataforma</label>
+                    <select id="cfg-video1Type" onchange="updateVideoCardTypeUI(1, this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                      <option value="instagram">Instagram Reel / Post</option>
+                      <option value="facebook">Facebook Video</option>
+                      <option value="direct">Video MP4 Directo</option>
+                      <option value="youtube">YouTube Short / Video</option>
+                      <option value="tiktok">TikTok</option>
+                      <option value="auto">Auto-detectar</option>
                     </select>
                   </div>
-                  <div class="sm:col-span-2">
-                    <label class="block text-xs text-slate-400 mb-1">Título del Video</label>
-                    <input type="text" id="cfg-video1Title" placeholder="Ej. Salsa Cubana - Vueltas y Coordinación" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Título</label>
+                    <input type="text" id="cfg-video1Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                   </div>
                 </div>
-
                 <div>
-                  <label class="block text-xs text-slate-400 mb-1">Enlace del Video o Código Iframe</label>
-                  <input type="text" id="cfg-video1Url" placeholder="https://www.instagram.com/reel/... o <iframe src=...>" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none font-mono">
-                  <p class="text-[11px] text-slate-500 mt-1">Acepta enlaces directos de reels, código <code>&lt;iframe&gt;</code> de Facebook o archivos <code>.mp4</code> limpios.</p>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Enlace o URL</label>
+                  <input type="text" id="cfg-video1Url" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
                 </div>
-
                 <div>
-                  <label class="block text-xs text-slate-400 mb-1">Descripción Breve</label>
-                  <input type="text" id="cfg-video1Desc" placeholder="Ej. Práctica de técnica y coordinación de vueltas en Casa de Cultura." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <input type="text" id="cfg-video1Desc" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                 </div>
               </div>
 
               <!-- Video 2 -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs font-bold">2</span>
-                    <span class="text-sm font-bold text-white">Video 2</span>
-                    <span id="cfg-video2TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">📸 Instagram Reel</span>
+                    <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px] font-bold">2</span>
+                    <span class="text-xs font-bold text-white">Video 2</span>
+                    <span id="cfg-video2TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">Instagram</span>
                   </div>
-                  <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
                     <input type="checkbox" id="cfg-video2Enabled" class="rounded bg-slate-800 border-slate-700 text-amber-400 focus:ring-0" checked>
                     <span>Activo</span>
                   </label>
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Red Social / Plataforma</label>
-                    <select id="cfg-video2Type" onchange="updateVideoCardTypeUI(2, this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                      <option value="instagram">📸 Instagram Reel / Post</option>
-                      <option value="facebook">📘 Facebook Video / Reel</option>
-                      <option value="direct">🎥 Video Directo MP4 (Limpio, Sin logos)</option>
-                      <option value="youtube">▶️ YouTube Video / Short</option>
-                      <option value="tiktok">🎵 TikTok</option>
-                      <option value="auto">⚡ Auto-detectar por enlace</option>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Plataforma</label>
+                    <select id="cfg-video2Type" onchange="updateVideoCardTypeUI(2, this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                      <option value="instagram">Instagram Reel / Post</option>
+                      <option value="facebook">Facebook Video</option>
+                      <option value="direct">Video MP4 Directo</option>
+                      <option value="youtube">YouTube Short / Video</option>
+                      <option value="tiktok">TikTok</option>
+                      <option value="auto">Auto-detectar</option>
                     </select>
                   </div>
-                  <div class="sm:col-span-2">
-                    <label class="block text-xs text-slate-400 mb-1">Título del Video</label>
-                    <input type="text" id="cfg-video2Title" placeholder="Ej. Cumbia y Ritmo en Pista" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Título</label>
+                    <input type="text" id="cfg-video2Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                   </div>
                 </div>
-
                 <div>
-                  <label class="block text-xs text-slate-400 mb-1">Enlace del Video o Código Iframe</label>
-                  <input type="text" id="cfg-video2Url" placeholder="https://www.instagram.com/reel/... o <iframe src=...>" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none font-mono">
-                  <p class="text-[11px] text-slate-500 mt-1">Acepta enlaces directos de reels, código <code>&lt;iframe&gt;</code> de Facebook o archivos <code>.mp4</code> limpios.</p>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Enlace o URL</label>
+                  <input type="text" id="cfg-video2Url" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
                 </div>
-
                 <div>
-                  <label class="block text-xs text-slate-400 mb-1">Descripción Breve</label>
-                  <input type="text" id="cfg-video2Desc" placeholder="Ej. Aprende el paso básico, cadencia y vueltas clásicas con alegría." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <input type="text" id="cfg-video2Desc" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                 </div>
               </div>
 
               <!-- Video 3 -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs font-bold">3</span>
-                    <span class="text-sm font-bold text-white">Video 3</span>
-                    <span id="cfg-video3TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">📘 Facebook Video</span>
+                    <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px] font-bold">3</span>
+                    <span class="text-xs font-bold text-white">Video 3</span>
+                    <span id="cfg-video3TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">Facebook</span>
                   </div>
-                  <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
                     <input type="checkbox" id="cfg-video3Enabled" class="rounded bg-slate-800 border-slate-700 text-amber-400 focus:ring-0" checked>
                     <span>Activo</span>
                   </label>
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Red Social / Plataforma</label>
-                    <select id="cfg-video3Type" onchange="updateVideoCardTypeUI(3, this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                      <option value="facebook">📘 Facebook Video / Reel</option>
-                      <option value="instagram">📸 Instagram Reel / Post</option>
-                      <option value="direct">🎥 Video Directo MP4 (Limpio, Sin logos)</option>
-                      <option value="youtube">▶️ YouTube Video / Short</option>
-                      <option value="tiktok">🎵 TikTok</option>
-                      <option value="auto">⚡ Auto-detectar por enlace</option>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Plataforma</label>
+                    <select id="cfg-video3Type" onchange="updateVideoCardTypeUI(3, this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                      <option value="facebook">Facebook Video</option>
+                      <option value="instagram">Instagram Reel / Post</option>
+                      <option value="direct">Video MP4 Directo</option>
+                      <option value="youtube">YouTube Short / Video</option>
+                      <option value="tiktok">TikTok</option>
+                      <option value="auto">Auto-detectar</option>
                     </select>
                   </div>
-                  <div class="sm:col-span-2">
-                    <label class="block text-xs text-slate-400 mb-1">Título del Video</label>
-                    <input type="text" id="cfg-video3Title" placeholder="Ej. Ambiente y Pasión Salsera" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Título</label>
+                    <input type="text" id="cfg-video3Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                   </div>
                 </div>
-
                 <div>
-                  <label class="block text-xs text-slate-400 mb-1">Enlace del Video o Código Iframe</label>
-                  <input type="text" id="cfg-video3Url" placeholder="https://www.facebook.com/reel/... o <iframe src=...>" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none font-mono">
-                  <p class="text-[11px] text-slate-500 mt-1">Acepta enlaces directos de reels, código <code>&lt;iframe&gt;</code> de Facebook o archivos <code>.mp4</code> limpios.</p>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Enlace o URL</label>
+                  <input type="text" id="cfg-video3Url" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
                 </div>
-
                 <div>
-                  <label class="block text-xs text-slate-400 mb-1">Descripción Breve</label>
-                  <input type="text" id="cfg-video3Desc" placeholder="Ej. Bailamos, compartimos y creamos amistades en cada clase." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <input type="text" id="cfg-video3Desc" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                 </div>
               </div>
 
               <!-- Video 4 -->
-              <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
                 <div class="flex items-center justify-between">
                   <div class="flex items-center gap-2">
-                    <span class="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs font-bold">4</span>
-                    <span class="text-sm font-bold text-white">Video 4</span>
-                    <span id="cfg-video4TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">📸 Instagram Reel</span>
+                    <span class="w-5 h-5 rounded-md bg-amber-500/20 text-amber-300 flex items-center justify-center text-[11px] font-bold">4</span>
+                    <span class="text-xs font-bold text-white">Video 4</span>
+                    <span id="cfg-video4TypeBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30">Instagram</span>
                   </div>
-                  <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+                  <label class="flex items-center gap-1.5 cursor-pointer text-xs text-slate-300">
                     <input type="checkbox" id="cfg-video4Enabled" class="rounded bg-slate-800 border-slate-700 text-amber-400 focus:ring-0">
                     <span>Activo</span>
                   </label>
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Red Social / Plataforma</label>
-                    <select id="cfg-video4Type" onchange="updateVideoCardTypeUI(4, this.value)" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
-                      <option value="instagram">📸 Instagram Reel / Post</option>
-                      <option value="facebook">📘 Facebook Video / Reel</option>
-                      <option value="direct">🎥 Video Directo MP4 (Limpio, Sin logos)</option>
-                      <option value="youtube">▶️ YouTube Video / Short</option>
-                      <option value="tiktok">🎵 TikTok</option>
-                      <option value="auto">⚡ Auto-detectar por enlace</option>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Plataforma</label>
+                    <select id="cfg-video4Type" onchange="updateVideoCardTypeUI(4, this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                      <option value="instagram">Instagram Reel / Post</option>
+                      <option value="facebook">Facebook Video</option>
+                      <option value="direct">Video MP4 Directo</option>
+                      <option value="youtube">YouTube Short / Video</option>
+                      <option value="tiktok">TikTok</option>
+                      <option value="auto">Auto-detectar</option>
                     </select>
                   </div>
-                  <div class="sm:col-span-2">
-                    <label class="block text-xs text-slate-400 mb-1">Título del Video</label>
-                    <input type="text" id="cfg-video4Title" placeholder="Ej. Coreografía y Pasos Libres" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Título</label>
+                    <input type="text" id="cfg-video4Title" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                   </div>
                 </div>
-
                 <div>
-                  <label class="block text-xs text-slate-400 mb-1">Enlace del Video o Código Iframe</label>
-                  <input type="text" id="cfg-video4Url" placeholder="https://www.instagram.com/reel/... o <iframe src=...>" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none font-mono">
-                  <p class="text-[11px] text-slate-500 mt-1">Acepta enlaces directos de reels o el código completo <code>&lt;iframe&gt;</code> de Facebook o Instagram.</p>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Enlace o URL</label>
+                  <input type="text" id="cfg-video4Url" placeholder="https://..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
                 </div>
-
                 <div>
-                  <label class="block text-xs text-slate-400 mb-1">Descripción Breve</label>
-                  <input type="text" id="cfg-video4Desc" placeholder="Ej. Secuencias avanzadas para lucir en cualquier evento o fiesta." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Descripción</label>
+                  <input type="text" id="cfg-video4Desc" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                 </div>
               </div>
-
-            </div>
-
-            <!-- Botón de Guardado Directo para la Pestaña de Videos -->
-            <div class="pt-4 border-t border-slate-800 flex items-center justify-end">
-              <button type="button" onclick="saveAllConfigAndPublish()" class="btn-gold px-6 py-2.5 rounded-xl text-xs uppercase tracking-wider font-extrabold flex items-center gap-2 shadow-lg shadow-amber-500/20 hover:scale-105 active:scale-95 transition-all">
-                <span>💾</span> Guardar Cambios de Videos
-              </button>
             </div>
           </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- TAB 6: WHATSAPP OFICIAL & GRUPO DE INFORMES -->
+        <!-- TAB: WHATSAPP OFICIAL -->
         <!-- ========================================== -->
-        <section id="tab-whatsapp" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Configuración de WhatsApp</h2>
-                <p class="text-xs text-slate-400">Elige si los botones de WhatsApp dirigirán a un chat directo personalizado o a un enlace de Grupo de Informes.</p>
-              </div>
-              <span class="text-2xl text-emerald-400">💬</span>
+        <section id="tab-whatsapp" class="tab-content hidden space-y-5">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>💬</span> WhatsApp Oficial
+              </h2>
             </div>
 
-            <!-- Selector de Modo de Destino -->
-            <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-700/80 space-y-3">
-              <label class="block text-xs font-bold uppercase tracking-wider text-amber-300">
-                Destino de los Botones de WhatsApp
+            <!-- Selector de Modo -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-emerald-500/50 cursor-pointer transition-all">
+                <input type="radio" name="cfg-whatsappType" value="direct" id="cfg-waType-direct" class="text-emerald-500 focus:ring-0" onchange="toggleWaTypeFields()">
+                <div>
+                  <span class="block text-xs font-bold text-white">Chat Directo</span>
+                  <span class="block text-[11px] text-slate-400">Mensaje privado al número oficial.</span>
+                </div>
               </label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-700 bg-slate-800/60 hover:border-emerald-500/50 cursor-pointer transition-all">
-                  <input type="radio" name="cfg-whatsappType" value="direct" id="cfg-waType-direct" class="mt-1 text-emerald-500 focus:ring-emerald-400" onchange="toggleWaTypeFields()">
-                  <div>
-                    <span class="block text-sm font-bold text-white">💬 Chat Directo</span>
-                    <span class="block text-xs text-slate-400 mt-0.5">Abre un chat privado con el número oficial y un mensaje predeterminado.</span>
-                  </div>
-                </label>
-                <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-700 bg-slate-800/60 hover:border-emerald-500/50 cursor-pointer transition-all">
-                  <input type="radio" name="cfg-whatsappType" value="group" id="cfg-waType-group" class="mt-1 text-emerald-500 focus:ring-emerald-400" onchange="toggleWaTypeFields()">
-                  <div>
-                    <span class="block text-sm font-bold text-white">👥 Grupo de Informes</span>
-                    <span class="block text-xs text-slate-400 mt-0.5">Redirige a los alumnos directamente al enlace de invitación de tu grupo de WhatsApp.</span>
-                  </div>
-                </label>
-              </div>
+              <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-700/80 bg-slate-900/60 hover:border-emerald-500/50 cursor-pointer transition-all">
+                <input type="radio" name="cfg-whatsappType" value="group" id="cfg-waType-group" class="text-emerald-500 focus:ring-0" onchange="toggleWaTypeFields()">
+                <div>
+                  <span class="block text-xs font-bold text-white">Grupo de Informes</span>
+                  <span class="block text-[11px] text-slate-400">Enlace de invitación grupal.</span>
+                </div>
+              </label>
             </div>
 
-            <!-- Campo Grupo de Informes -->
-            <div id="wa-group-field-box" class="space-y-2 p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 transition-all">
-              <div class="flex items-center gap-2">
-                <span class="text-emerald-400 font-bold text-sm">🔗</span>
-                <label class="block text-xs font-semibold text-emerald-200">Enlace de Invitación al Grupo de WhatsApp</label>
-              </div>
-              <input type="url" id="cfg-whatsappGroupUrl" placeholder="https://chat.whatsapp.com/TuCodigoDeGrupo" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-emerald-400 focus:outline-none">
-              <p class="text-[11px] text-slate-400">Pega aquí el enlace de invitación de tu grupo (ejemplo: <code>https://chat.whatsapp.com/ABC123xyz</code>). Cuando el modo Grupo esté activo, todos los botones de WhatsApp de la página web dirigirán a este grupo.</p>
+            <!-- Campo Grupo -->
+            <div id="wa-group-field-box" class="p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/30">
+              <label class="block text-xs font-semibold text-emerald-200 mb-1">Enlace de Invitación al Grupo</label>
+              <input type="url" id="cfg-whatsappGroupUrl" placeholder="https://chat.whatsapp.com/..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-emerald-400 focus:outline-none">
             </div>
 
             <!-- Campos Chat Directo -->
-            <div class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Número de WhatsApp (con lada internacional, sin espacios)</label>
-                  <input type="text" id="cfg-whatsappNumber" placeholder="Ej. 525512345678" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                  <p class="text-[11px] text-slate-400 mt-1">Este número se conecta al chat directo y al teléfono oficial de la escuela.</p>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">WhatsApp Visible en Pantalla (Formato Legible)</label>
-                  <input type="text" id="cfg-whatsappDisplay" placeholder="Ej. 55 1234 5678" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                  <p class="text-[11px] text-slate-400 mt-1">Texto que se mostrará visualmente en la sección de contacto.</p>
-                </div>
-              </div>
-
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Mensaje Predeterminado de WhatsApp (para Modo Chat Directo)</label>
-                <textarea id="cfg-whatsappMessage" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none"></textarea>
-                <p class="text-[11px] text-slate-400 mt-1">Mensaje que el usuario tendrá listo para enviar en su app de WhatsApp con un solo clic al usar Chat Directo.</p>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Número (Lada internacional, sin espacios)</label>
+                <input type="text" id="cfg-whatsappNumber" placeholder="525512345678" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Número Visible en Pantalla</label>
+                <input type="text" id="cfg-whatsappDisplay" placeholder="55 1234 5678" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Mensaje Predeterminado</label>
+              <textarea id="cfg-whatsappMessage" rows="2" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB: REDES SOCIALES -->
+        <!-- ========================================== -->
+        <section id="tab-social" class="tab-content hidden space-y-5">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>🌐</span> Redes Sociales
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Facebook</label>
+                <input type="text" id="cfg-facebookUrl" placeholder="https://facebook.com/..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Instagram</label>
+                <input type="text" id="cfg-instagramUrl" placeholder="https://instagram.com/..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">TikTok</label>
+                <input type="text" id="cfg-tiktokUrl" placeholder="https://tiktok.com/@..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">YouTube</label>
+                <input type="text" id="cfg-youtubeUrl" placeholder="https://youtube.com/@..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
               </div>
             </div>
           </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- TAB 7: REDES SOCIALES -->
+        <!-- TAB: SEDE & UBICACIÓN -->
         <!-- ========================================== -->
-        <section id="tab-social" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Redes Sociales Oficiales</h2>
-                <p class="text-xs text-slate-400">Ingresa los enlaces a tus perfiles oficiales. Se reflejarán en el pie de página y secciones de contacto.</p>
-              </div>
-              <span class="text-2xl text-blue-400">🌐</span>
+        <section id="tab-brand" class="tab-content hidden space-y-5">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>🏢</span> Sede & Ubicación
+              </h2>
             </div>
 
-            <div class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-1">
-                  <label class="block text-xs font-semibold text-slate-300">Facebook URL</label>
-                  <input type="text" id="cfg-facebookUrl" placeholder="https://facebook.com/tu-pagina" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs">
-                </div>
-                <div class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-1">
-                  <label class="block text-xs font-semibold text-slate-300">Instagram URL</label>
-                  <input type="text" id="cfg-instagramUrl" placeholder="https://instagram.com/tu-perfil" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs">
-                </div>
-                <div class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-1">
-                  <label class="block text-xs font-semibold text-slate-300">TikTok URL</label>
-                  <input type="text" id="cfg-tiktokUrl" placeholder="https://tiktok.com/@tu-cuenta" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs">
-                </div>
-                <div class="p-4 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-1">
-                  <label class="block text-xs font-semibold text-slate-300">YouTube URL (Opcional)</label>
-                  <input type="text" id="cfg-youtubeUrl" placeholder="https://youtube.com/@tu-canal" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs">
-                </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre de la Academia</label>
+                <input type="text" id="cfg-brandName" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Año de Copyright</label>
+                <input type="text" id="cfg-copyrightYear" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
               </div>
             </div>
-          </div>
-        </section>
 
-        <!-- ========================================== -->
-        <!-- TAB 8: IDENTIDAD, SEDE & MAPAS -->
-        <!-- ========================================== -->
-        <section id="tab-brand" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Sede, Ubicación & Datos Institucionales</h2>
-                <p class="text-xs text-slate-400">Personaliza la dirección de Casa de Cultura, enlace a Google Maps y datos legales.</p>
-              </div>
-              <span class="text-2xl">🏢</span>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Eslogan</label>
+              <input type="text" id="cfg-brandTagline" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
             </div>
 
-            <div class="space-y-4">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre de la Academia</label>
-                  <input type="text" id="cfg-brandName" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Año de Copyright</label>
-                  <input type="text" id="cfg-copyrightYear" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                </div>
-              </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Dirección Completa</label>
+              <input type="text" id="cfg-addressFull" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+            </div>
 
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Enlace Google Maps</label>
+              <input type="text" id="cfg-mapsUrl" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Eslogan Institucional</label>
-                <input type="text" id="cfg-brandTagline" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre Corto de Sede</label>
+                <input type="text" id="cfg-venueName" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
               </div>
-
               <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Dirección Completa de la Sede</label>
-                <input type="text" id="cfg-addressFull" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Frase Distintiva</label>
+                <input type="text" id="cfg-venueQuote" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs">
               </div>
+            </div>
 
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Enlace de Google Maps</label>
-                <input type="text" id="cfg-mapsUrl" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+            <!-- Botón Llamar a la Escuela -->
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <span>📞</span> Botón de Llamada Directa
+                </span>
+                <label class="flex items-center gap-2 cursor-pointer bg-slate-950 px-3 py-1 rounded-lg border border-slate-700 text-xs">
+                  <input type="checkbox" id="cfg-callBtnEnabled" onchange="toggleCallBtnActiveUI(this.checked)" class="w-3.5 h-3.5 rounded text-amber-500 focus:ring-0">
+                  <span id="cfg-callBtnEnabled-badge" class="font-bold text-emerald-400">Activo</span>
+                </label>
               </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div id="cfg-call-fields-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Nombre Corto de Sede</label>
-                  <input type="text" id="cfg-venueName" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Texto del Botón</label>
+                  <input type="text" id="cfg-callBtnText" placeholder="Llamar a la Escuela" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-300 mb-1">Frase Distintiva / Cita</label>
-                  <input type="text" id="cfg-venueQuote" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                </div>
-              </div>
-
-              <!-- Botón Llamar a la Escuela (Instalaciones Oficiales) -->
-              <div class="p-5 bg-slate-900/60 rounded-2xl border border-amber-500/30 space-y-4 mt-2">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
-                  <div class="flex items-center gap-2.5">
-                    <span class="text-xl">📞</span>
-                    <div>
-                      <h3 class="text-sm font-bold text-white">Botón y Teléfono de la Sede (Instalaciones Oficiales)</h3>
-                      <p class="text-xs text-slate-400">Si no se define el número o se desactiva, el botón y el contacto telefónico estarán ocultos / inactivos.</p>
-                    </div>
-                  </div>
-                  <label class="flex items-center gap-2 cursor-pointer bg-slate-950 px-3.5 py-1.5 rounded-xl border border-slate-700 hover:border-amber-400/50 self-start sm:self-auto">
-                    <input type="checkbox" id="cfg-callBtnEnabled" onchange="toggleCallBtnActiveUI(this.checked)" class="w-4 h-4 rounded text-amber-500 focus:ring-amber-400">
-                    <span id="cfg-callBtnEnabled-badge" class="text-xs font-bold text-emerald-400">Activo</span>
-                  </label>
-                </div>
-                <div id="cfg-call-fields-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Texto del Botón</label>
-                    <input type="text" id="cfg-callBtnText" placeholder="Ej. 📞 Llamar a la Escuela" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Número Telefónico para Llamadas</label>
-                    <input type="text" id="cfg-callBtnPhone" placeholder="Ej. 55 1234 5678 (deja vacío para desactivar)" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
-                    <span class="text-[11px] text-slate-400 mt-1 block">Si borras este número o apagas el switch, el botón no aparecerá en la web ni en móviles.</span>
-                  </div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Teléfono</label>
+                  <input type="text" id="cfg-callBtnPhone" placeholder="55 1234 5678" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                 </div>
               </div>
             </div>
@@ -1270,59 +1082,53 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- TAB 9: SEGURIDAD & RESPALDOS -->
+        <!-- TAB: SEGURIDAD & RESPALDOS -->
         <!-- ========================================== -->
-        <section id="tab-security" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Seguridad & Copias de Respaldo</h2>
-                <p class="text-xs text-slate-400">Cambia la contraseña maestra de acceso y descarga respaldos JSON de toda tu información.</p>
-              </div>
-              <span class="text-2xl">🔐</span>
+        <section id="tab-security" class="tab-content hidden space-y-5">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>🔐</span> Seguridad & Respaldos
+              </h2>
             </div>
 
             <!-- Cambio de Clave -->
-            <div class="p-5 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-4">
-              <h3 class="text-sm font-bold text-white">Cambiar Contraseña de Administrador</h3>
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <h3 class="text-xs font-bold text-white uppercase tracking-wider">Cambiar Contraseña</h3>
               <form onsubmit="handleChangePassword(event)" class="space-y-3 max-w-md">
                 <div>
-                  <label class="block text-xs text-slate-300 mb-1">Contraseña Actual</label>
-                  <input type="password" id="pwd-current" required class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Contraseña Actual</label>
+                  <input type="password" id="pwd-current" required class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
                 </div>
-                <div>
-                  <label class="block text-xs text-slate-300 mb-1">Nueva Contraseña</label>
-                  <input type="password" id="pwd-new" required minlength="4" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Nueva Contraseña</label>
+                    <input type="password" id="pwd-new" required minlength="4" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] text-slate-400 mb-0.5">Confirmar</label>
+                    <input type="password" id="pwd-confirm" required minlength="4" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs">
+                  </div>
                 </div>
-                <div>
-                  <label class="block text-xs text-slate-300 mb-1">Confirmar Nueva Contraseña</label>
-                  <input type="password" id="pwd-confirm" required minlength="4" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm">
-                </div>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-all">
+                <button type="submit" class="btn-gold px-4 py-1.5 rounded-lg text-xs font-bold">
                   Actualizar Contraseña
                 </button>
               </form>
             </div>
 
-            <!-- Respaldos JSON & Publicación para Celulares (Netlify) -->
-            <div class="p-5 bg-slate-900/60 rounded-2xl border border-slate-800 space-y-4">
-              <div>
-                <h3 class="text-sm font-bold text-white">Sincronización con Celulares y Publicación Web (Netlify)</h3>
-                <p class="text-xs text-slate-400 mt-1">Al descargar este archivo <code>site_config.json</code> y colocarlo en la carpeta <code>assets/</code> de tu proyecto, todos los teléfonos celulares y visitantes en internet verán inmediatamente tus cambios al actualizar tu sitio en Netlify.</p>
-              </div>
-              <div class="flex flex-wrap gap-3">
-                <button onclick="downloadPublishedSiteConfigJSON()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2">
-                  <span>🚀</span> Descargar site_config.json para Netlify
+            <!-- Copias de Respaldo -->
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <h3 class="text-xs font-bold text-white uppercase tracking-wider">Copias de Respaldo</h3>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="exportSiteConfigJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-all flex items-center gap-1.5">
+                  <span>📥</span> Descargar JSON
                 </button>
-                <button onclick="exportSiteConfigJSON()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all flex items-center gap-2">
-                  <span>📥</span> Descargar Archivo JSON de Respaldo
-                </button>
-                <label class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all flex items-center gap-2 cursor-pointer">
-                  <span>📤</span> Importar Archivo JSON
+                <label class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer">
+                  <span>📤</span> Importar JSON
                   <input type="file" accept=".json" onchange="importSiteConfigJSON(event)" class="hidden">
                 </label>
-                <button onclick="resetSiteConfigToFactory()" class="px-4 py-2.5 rounded-xl bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800 text-xs font-bold transition-all flex items-center gap-2">
-                  <span>🔄</span> Restablecer Todo a Valores de Fábrica
+                <button onclick="resetSiteConfigToFactory()" class="px-3.5 py-2 rounded-xl bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800 text-xs font-semibold transition-all flex items-center gap-1.5">
+                  <span>🔄</span> Restablecer Fábrica
                 </button>
               </div>
             </div>
@@ -1330,124 +1136,96 @@
         </section>
 
         <!-- ========================================== -->
-        <!-- TAB 10: NUBE & MÓVILES (FIREBASE FIRESTORE) -->
+        <!-- TAB: NUBE & MÓVILES (FIREBASE) -->
         <!-- ========================================== -->
-        <section id="tab-cloud" class="tab-content hidden space-y-6">
-          <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-amber-500/20 shadow-xl space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-              <div>
-                <h2 class="text-xl font-serif-title font-bold text-white">Sincronización en la Nube (Firebase Firestore)</h2>
-                <p class="text-xs text-slate-400">Permite que cualquier cambio que hagas en la computadora se refleje al instante en los celulares de tus alumnos y viceversa, sin tener que subir archivos a Git.</p>
-              </div>
-              <span class="text-2xl">☁️</span>
+        <section id="tab-cloud" class="tab-content hidden space-y-5">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                <span>☁️</span> Sincronización en la Nube (Firebase)
+              </h2>
             </div>
 
-            <!-- Card 1: Estado de la Conexión -->
-            <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
+            <!-- Estado de Conexión -->
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
               <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                  <div id="cloud-badge-icon" class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/30 flex items-center justify-center text-xl">
+                  <div id="cloud-badge-icon" class="w-8 h-8 rounded-lg bg-amber-400/20 border border-amber-400/30 flex items-center justify-center text-base">
                     ☁️
                   </div>
                   <div>
                     <div class="flex items-center gap-2">
-                      <span id="cloud-status-title" class="text-sm font-bold text-white">Estado de la Nube</span>
-                      <span id="cloud-status-pill" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Verificando...</span>
+                      <span id="cloud-status-title" class="text-xs font-bold text-white">Estado</span>
+                      <span id="cloud-status-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Verificando...</span>
                     </div>
-                    <p id="cloud-status-description" class="text-xs text-slate-400 mt-0.5">Comprobando conexión con Firebase Firestore...</p>
+                    <p id="cloud-status-description" class="text-[11px] text-slate-400">Comprobando conexión...</p>
                   </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                  <button type="button" onclick="testFirebaseConnection()" class="flex-1 sm:flex-initial px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition-all flex items-center justify-center gap-1.5">
-                    <span>🧪</span> Probar Conexión
+                  <button type="button" onclick="testFirebaseConnection()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-all">
+                    Probar Conexión
                   </button>
-                  <button type="button" onclick="uploadCurrentDataToCloud()" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black shadow-lg shadow-amber-500/20 transition-all flex items-center justify-center gap-1.5">
-                    <span>☁️</span> Subir Todo a la Nube
+                  <button type="button" onclick="uploadCurrentDataToCloud()" class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-bold">
+                    Subir a la Nube
+                  </button>
+                  <button type="button" onclick="downloadDataFromCloud()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition-all">
+                    Descargar de la Nube
                   </button>
                 </div>
               </div>
+            </div>
 
-              <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80">
-                <button type="button" onclick="downloadDataFromCloud()" class="px-3.5 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold border border-slate-700/60 transition-all flex items-center gap-1.5">
-                  <span>📥</span> Descargar de la Nube a este Navegador
-                </button>
-                <button type="button" onclick="downloadFirebaseConfigFile()" class="px-3.5 py-1.5 rounded-lg bg-slate-800/70 hover:bg-slate-800 text-amber-300 hover:text-amber-200 text-xs font-semibold border border-amber-500/30 transition-all flex items-center gap-1.5">
-                  <span>📄</span> Descargar firebase_config.js listo para Git
+            <!-- Asistente de Pegado Rápido -->
+            <div class="p-4 rounded-xl bg-slate-900/40 border border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-amber-300">Pegar bloque de configuración de Firebase</label>
+              </div>
+              <textarea id="cloud-paste-box" rows="3" placeholder="Pega aquí el objeto const firebaseConfig = { ... }" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-amber-200 font-mono text-xs focus:border-amber-400 focus:outline-none"></textarea>
+              <div class="flex justify-end">
+                <button type="button" onclick="handleAutoExtractFirebaseConfig()" class="btn-gold px-3.5 py-1.5 rounded-lg text-xs font-bold">
+                  Detectar y Conectar
                 </button>
               </div>
             </div>
 
-            <!-- Card 2: Asistente Rápido: Pegar Configuración de Firebase -->
-            <div class="space-y-4">
-              <div class="p-5 rounded-2xl bg-gradient-to-br from-amber-500/10 via-slate-900 to-slate-900 border border-amber-500/30 space-y-3">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
-                    <span>🪄</span> Asistente Rápido: Pega tu bloque de Firebase
-                  </h3>
-                  <span class="text-[10px] uppercase font-bold text-slate-400">Recomendado</span>
+            <!-- Credenciales Manuales -->
+            <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Credenciales</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">API Key</label>
+                  <input type="text" id="cloud-apiKey" placeholder="AIzaSy..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
                 </div>
-                <p class="text-xs text-slate-300">
-                  Copia el bloque <code class="text-amber-300 bg-slate-950 px-1.5 py-0.5 rounded">firebaseConfig = { ... }</code> de la consola de Firebase y pégalo aquí abajo. Nuestro asistente extraerá automáticamente todas las claves por ti:
-                </p>
-                <textarea id="cloud-paste-box" rows="4" placeholder="const firebaseConfig = {
-  apiKey: &quot;AIzaSy...&quot;,
-  authDomain: &quot;ritmo-salsero.firebaseapp.com&quot;,
-  projectId: &quot;ritmo-salsero&quot;,
-  storageBucket: &quot;ritmo-salsero.appspot.com&quot;,
-  messagingSenderId: &quot;123456789&quot;,
-  appId: &quot;1:123456789:web:...&quot;
-};" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-amber-200 font-mono text-xs focus:border-amber-400 focus:outline-none"></textarea>
-                <div class="flex justify-end">
-                  <button type="button" onclick="handleAutoExtractFirebaseConfig()" class="btn-gold px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2">
-                    <span>⚡</span> Detectar y Conectar Automáticamente
-                  </button>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Project ID</label>
+                  <input type="text" id="cloud-projectId" placeholder="ritmo-salsero" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
                 </div>
-              </div>
-
-              <!-- Formulario de Claves Individuales -->
-              <div class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-4">
-                <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider">
-                  O ingresa tus credenciales manualmente:
-                </h3>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">API Key</label>
-                    <input type="text" id="cloud-apiKey" placeholder="AIzaSy..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:border-amber-400 focus:outline-none">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Project ID</label>
-                    <input type="text" id="cloud-projectId" placeholder="ritmo-salsero-xxxx" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:border-amber-400 focus:outline-none">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Auth Domain (opcional)</label>
-                    <input type="text" id="cloud-authDomain" placeholder="ritmo-salsero.firebaseapp.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:border-amber-400 focus:outline-none">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Storage Bucket (opcional)</label>
-                    <input type="text" id="cloud-storageBucket" placeholder="ritmo-salsero.appspot.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:border-amber-400 focus:outline-none">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Messaging Sender ID (opcional)</label>
-                    <input type="text" id="cloud-messagingSenderId" placeholder="123456789" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:border-amber-400 focus:outline-none">
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">App ID (opcional)</label>
-                    <input type="text" id="cloud-appId" placeholder="1:123456789:web:abcdef..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-mono text-xs focus:border-amber-400 focus:outline-none">
-                  </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Auth Domain</label>
+                  <input type="text" id="cloud-authDomain" placeholder="ritmo-salsero.firebaseapp.com" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
                 </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-                  <button type="button" onclick="clearCloudConfig()" class="px-4 py-2 rounded-xl bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800 text-xs font-bold transition-all flex items-center gap-1.5">
-                    <span>🗑️</span> Desconectar / Limpiar Claves
-                  </button>
-                  <button type="button" onclick="handleManualSaveCloudConfig()" class="btn-gold px-5 py-2 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2">
-                    <span>💾</span> Guardar Credenciales y Conectar
-                  </button>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Storage Bucket</label>
+                  <input type="text" id="cloud-storageBucket" placeholder="ritmo-salsero.appspot.com" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">Messaging Sender ID</label>
+                  <input type="text" id="cloud-messagingSenderId" placeholder="123456789" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-0.5">App ID</label>
+                  <input type="text" id="cloud-appId" placeholder="1:123456789:web:..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white font-mono text-xs">
                 </div>
               </div>
-
+              <div class="flex items-center justify-between pt-2">
+                <button type="button" onclick="clearCloudConfig()" class="px-3 py-1.5 rounded-lg bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800 text-xs font-semibold transition-all">
+                  Desconectar
+                </button>
+                <button type="button" onclick="handleManualSaveCloudConfig()" class="btn-gold px-4 py-1.5 rounded-lg text-xs font-bold">
+                  Guardar Credenciales
+                </button>
+              </div>
             </div>
           </div>
         </section>
