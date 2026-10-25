@@ -20,12 +20,12 @@ const DEFAULT_SCHEDULE_CONFIG = {
           slotIndex: 0,
           title: "Salsa Cubana",
           level: "Nivel Intermedio",
-          badge: "Nivel Intermedio",
-          focus: "Rueda de Casino y Vueltas",
-          desc: "Figuras complejas, nudos cubanos y dinamismo en pareja.",
+          badge: "Intermedio",
+          focus: "Rueda de Casino y Figuras",
+          desc: "Perfeccionamiento de vueltas complejas, nudos de casino y dinámica en pareja.",
           points: [
-            "Figuras complejas y nudos cubanos",
-            "Conducción dinámica y fluidez",
+            "Nudos cubanos avanzados",
+            "Conducción y fluidez en pista",
             "Coordinación en rueda de casino"
           ],
           type: "salsa-cubana-intermedio",
@@ -37,12 +37,12 @@ const DEFAULT_SCHEDULE_CONFIG = {
           title: "Cumbia",
           level: "Todos los Niveles",
           badge: "Todos los Niveles",
-          focus: "Cadencia y Vueltas",
-          desc: "Cumbia tradicional, moderna y sonidera para bailar en cualquier fiesta.",
+          focus: "Técnica, Pasos y Vueltas",
+          desc: "Cumbia tradicional, texana y sonidera para bailar con ritmo y soltura en cualquier fiesta.",
           points: [
-            "Cumbia tradicional, moderna y texana",
-            "Cadencia, vueltas continuas y cambios",
-            "Práctica para bailar en eventos sociales"
+            "Tiempo musical y cadencia",
+            "Vueltas continuas y cambios",
+            "Práctica social guiada"
           ],
           type: "cumbia-todos",
           icon: "🥁",
@@ -60,12 +60,12 @@ const DEFAULT_SCHEDULE_CONFIG = {
           title: "Salsa Cubana",
           level: "Nivel Básico",
           badge: "¡Desde Cero!",
-          focus: "Pasos Básicos y Guapea",
-          desc: "Paso básico cubano (Guapea), dile que no y fundamentos de la rueda.",
+          focus: "Bases, Tiempos y Conteo",
+          desc: "Paso básico cubano (Guapea), dile que no, enchufa y coordinación auditiva. ¡Ideal si empiezas de cero!",
           points: [
-            "Paso básico cubano (Guapea)",
-            "Dile que no, Enchufa y giros base",
-            "Conexión con la música y tiempo"
+            "Paso básico Guapea",
+            "Dile que no y Enchufa",
+            "Conteo musical 1-2-3, 5-6-7"
           ],
           type: "salsa-cubana-basico",
           icon: "🌱",
@@ -76,12 +76,12 @@ const DEFAULT_SCHEDULE_CONFIG = {
           title: "Salsa en Línea",
           level: "Nivel Principiante",
           badge: "Principiante",
-          focus: "Cross Body Lead y Postura",
-          desc: "Técnica On 1, giros básicos, postura y elegancia.",
+          focus: "Estilo On 1 y Giros",
+          desc: "Fundamentos de Salsa en Línea: Cross Body Lead, postura correcta y elegancia de brazos.",
           points: [
-            "Cross Body Lead y giros básicos",
-            "Postura, técnica de brazos y eje",
-            "Conexión y fluidez de pista"
+            "Cross Body Lead On 1",
+            "Técnica de giro y postura",
+            "Conexión de brazos y eje"
           ],
           type: "salsa-linea-principiante",
           icon: "🔥",
@@ -93,9 +93,9 @@ const DEFAULT_SCHEDULE_CONFIG = {
       name: "Miércoles",
       key: "miercoles",
       hasClasses: false,
-      restTitle: "Sin Clases",
-      restSubtitle: "Día de descanso semanal",
-      restDesc: "No hay clases formales programadas los miércoles. Recarga energías para jueves y viernes.",
+      restTitle: "Día de Descanso",
+      restSubtitle: "Sin clases presenciales hoy",
+      restDesc: "Miércoles de descanso y ensayo libre. Recarga energías para retomar jueves y viernes a las 7:00 PM.",
       classes: []
     },
     4: {
@@ -107,13 +107,13 @@ const DEFAULT_SCHEDULE_CONFIG = {
           slotIndex: 0,
           title: "Salsa Cubana",
           level: "Nivel Intermedio",
-          badge: "Nivel Intermedio",
-          focus: "Rueda de Casino y Vueltas",
-          desc: "Figuras dinámicas, cambios de frente y musicalidad cubana.",
+          badge: "Intermedio",
+          focus: "Figuras y Musicalidad",
+          desc: "Transiciones rápidas, cambios de frente y acentos rítmicos de la timba cubana.",
           points: [
-            "Figuras dinámicas, cruces y técnica",
-            "Coordinación de rueda de casino",
-            "Musicalidad y timba cubana"
+            "Figuras dinámicas en pareja",
+            "Acentos rítmicos y clave cubana",
+            "Desplazamientos y estilo"
           ],
           type: "salsa-cubana-intermedio",
           icon: "⚡",
@@ -124,12 +124,12 @@ const DEFAULT_SCHEDULE_CONFIG = {
           title: "Salsa en Línea",
           level: "Nivel Principiante",
           badge: "Principiante",
-          focus: "Figuras Básicas y Estilo",
-          desc: "Transiciones en línea, giros dobles básicos y fluidez en pareja.",
+          focus: "Transiciones y Fluidez",
+          desc: "Combinaciones de vueltas, giros dobles básicos y soltura en pista.",
           points: [
-            "Figuras en línea y giros dobles básicos",
-            "Técnica para bailar con seguridad",
-            "Transiciones suaves en pareja"
+            "Giros dobles y cambios de mano",
+            "Entradas y salidas limpias",
+            "Soltura y confianza al bailar"
           ],
           type: "salsa-linea-principiante",
           icon: "🔥",
@@ -147,12 +147,12 @@ const DEFAULT_SCHEDULE_CONFIG = {
           title: "Salsa Cubana",
           level: "Nivel Básico",
           badge: "¡Desde Cero!",
-          focus: "Técnica y Paso Básico",
-          desc: "Consolidación de bases, ritmo cubano y coordinación.",
+          focus: "Repaso y Práctica Social",
+          desc: "Consolidación de pasos aprendidos en la semana con música real y técnica guiada.",
           points: [
-            "Repaso intensivo de bases y ritmo",
-            "Dile que no, enchufa y vueltas",
-            "Cierre de semana aprendiendo y disfrutando"
+            "Repaso intensivo de bases",
+            "Combinaciones sencillas de vueltas",
+            "Práctica guiada sin presión"
           ],
           type: "salsa-cubana-basico",
           icon: "🌱",
@@ -163,12 +163,12 @@ const DEFAULT_SCHEDULE_CONFIG = {
           title: "Cumbia",
           level: "Todos los Niveles",
           badge: "Todos los Niveles",
-          focus: "Sabor de Fin de Semana",
-          desc: "Social de baile, práctica guiada y el auténtico ambiente festivo.",
+          focus: "Social de Baile y Sabor",
+          desc: "Ambiente festivo para soltarse a bailar, practicar figuras y disfrutar el fin de semana.",
           points: [
-            "Social de baile y práctica guiada",
-            "Giros continuos y figuras de nudo",
-            "¡El auténtico sabor de fin de semana!"
+            "Figuras de nudo y cambio",
+            "Cadencia y soltura corporal",
+            "Práctica libre supervisada"
           ],
           type: "cumbia-todos",
           icon: "🥁",
@@ -322,7 +322,7 @@ function refreshAllRapidosUI() {
   });
 }
 
-const STORAGE_KEY = "ritmo_salsero_schedule_v2";
+const STORAGE_KEY = "ritmo_salsero_schedule_v3";
 
 // Current Active State
 let currentSchedule = loadScheduleData();
@@ -478,10 +478,10 @@ function renderMobileDayCards(dayKey) {
 
   if (!dayData || !dayData.hasClasses || !dayData.classes || dayData.classes.length === 0) {
     container.innerHTML = `
-      <div class="col-span-full glass-panel p-8 text-center rounded-2xl border border-dashed border-slate-700">
+      <div class="col-span-full glass-panel p-8 text-center rounded-2xl border border-dashed border-slate-700 shadow-md">
         <span class="text-4xl block mb-2">${dayData?.restIcon || "🌙"}</span>
         <h4 class="font-serif-title font-bold text-white text-lg">${dayData?.restTitle || "Día de Descanso y Ensayo Libre"}</h4>
-        <p class="text-slate-400 text-xs sm:text-sm mt-1 max-w-md mx-auto">
+        <p class="text-slate-400 text-xs sm:text-sm mt-1.5 max-w-md mx-auto leading-relaxed">
           ${dayData?.restDesc || "No hay clases formales programadas hoy. Te invitamos a acompañarnos en la siguiente sesión."}
         </p>
       </div>
@@ -496,30 +496,41 @@ function renderMobileDayCards(dayKey) {
     const theme = THEME_STYLES[c.theme] || THEME_STYLES.blue;
 
     return `
-      <div class="mobile-class-card glass-panel p-6 rounded-2xl border ${theme.border} ${theme.bg} flex flex-col justify-between theme-hover-border transition-all relative group" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
+      <div class="mobile-class-card glass-panel p-5 rounded-2xl border ${theme.border} ${theme.bg} theme-hover-border transition-all relative flex flex-col justify-between shadow-lg" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
         <div>
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded border ${theme.badgeBg}">
+          <!-- Cabecera de Tarjeta: Horario y Nivel -->
+          <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/[0.08]">
+            <div class="flex items-center gap-1.5 font-bold text-sm text-white">
+              <span class="w-2 h-2 rounded-full theme-accent-bg shrink-0"></span>
+              <span class="tracking-wide">⏰ ${slot.time}</span>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${theme.badgeBg}">
               ${c.badge || c.level}
             </span>
-            <span class="text-2xl">${c.icon || "💃"}</span>
           </div>
-          <h4 class="font-serif-title font-bold text-xl text-white">${c.title}</h4>
-          <p class="theme-accent-text font-semibold text-xs mt-1">⏰ ${slot.time}</p>
-          <p class="text-slate-300 text-xs sm:text-sm mt-3">
-            ${c.focus ? `<strong>Enfoque:</strong> ${c.focus}. ` : ""}${c.desc || ""}
-          </p>
-          <div class="mt-3 space-y-1">
-            ${(c.points || []).map(p => `<div class="text-xs text-slate-300 flex items-center gap-1.5"><span class="theme-accent-text">•</span> <span>${p}</span></div>`).join('')}
+
+          <!-- Ritmo e Icono -->
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h4 class="font-serif-title font-extrabold text-xl text-white tracking-tight leading-snug">${c.title}</h4>
+              ${c.focus ? `<p class="theme-accent-text font-semibold text-xs mt-0.5">${c.focus}</p>` : ''}
+            </div>
+            <span class="text-2xl p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] shrink-0 leading-none">${c.icon || "💃"}</span>
           </div>
-        </div>
-        <div class="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between gap-2">
-          <span class="text-xs font-medium text-slate-400 flex items-center gap-1">
-            <span>📍</span> <span>Sede Oficial</span>
-          </span>
-          <button onclick="bookSpecificClassWhatsApp('${dayData.name}', '${slot.time}', '${c.title}', '${c.level}')" class="btn-gold px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer">
-            <span>💬 Apartar Lugar</span>
-          </button>
+
+          <!-- Descripción / Enfoque Concreto -->
+          ${c.desc ? `<p class="text-slate-300 text-xs sm:text-sm mt-2.5 leading-relaxed">${c.desc}</p>` : ''}
+
+          <!-- Puntos Clave Concretos (Chips claros y compactos) -->
+          ${(c.points && c.points.length > 0) ? `
+            <div class="mt-3 pt-2.5 border-t border-white/[0.06] flex flex-wrap gap-1.5">
+              ${c.points.map(p => `
+                <span class="text-[11px] px-2.5 py-1 rounded-lg bg-black/40 border border-white/[0.06] text-slate-300 font-medium flex items-center gap-1.5">
+                  <span class="theme-accent-text text-xs">•</span> ${p}
+                </span>
+              `).join('')}
+            </div>
+          ` : ''}
         </div>
       </div>
     `;

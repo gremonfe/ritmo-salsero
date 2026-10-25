@@ -2248,7 +2248,7 @@
 
         const cloudSched = await window.RitmoFirebase.fetchScheduleOnce();
         if (cloudSched) {
-          localStorage.setItem("ritmo_salsero_schedule_v2", JSON.stringify(cloudSched));
+          localStorage.setItem("ritmo_salsero_schedule_v3", JSON.stringify(cloudSched));
           if (typeof currentSchedule !== "undefined") {
             currentSchedule = cloudSched;
             renderAllScheduleComponents();
@@ -2446,7 +2446,7 @@
         }
         const cloudSched = await window.RitmoFirebase.fetchScheduleOnce();
         if (cloudSched && cloudSched._updatedAt) {
-          const localRaw = localStorage.getItem("ritmo_salsero_schedule_v2");
+          const localRaw = localStorage.getItem("ritmo_salsero_schedule_v3");
           let shouldUpdate = true;
           if (localRaw) {
             try {
@@ -2457,7 +2457,7 @@
             } catch(e) {}
           }
           if (shouldUpdate) {
-            localStorage.setItem("ritmo_salsero_schedule_v2", JSON.stringify(cloudSched));
+            localStorage.setItem("ritmo_salsero_schedule_v3", JSON.stringify(cloudSched));
             if (typeof currentSchedule !== "undefined") {
               currentSchedule = cloudSched;
               renderAllScheduleComponents();
