@@ -1,39 +1,42 @@
 // Service Worker para Ritmo Salsero PWA (Instalación en Celulares)
-const CACHE_NAME = 'ritmo-salsero-v5';
+const CACHE_NAME = "ritmo-salsero-v8";
 const CORE_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './assets/logo_opcion_4_transparente.png',
-  './assets/logo_opcion_4_transparente.webp',
-  './assets/pwa-app-icon-512.png',
-  './assets/pwa-app-icon-192.png',
-  './assets/pwa-app-icon-180.png',
-  './assets/pwa-maskable-512.png',
-  './assets/site_config.json',
-  './assets/site_config_loader.js',
-  './assets/schedule_manager.js'
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./assets/logo_opcion_4_transparente.png",
+  "./assets/logo_opcion_4_transparente.webp",
+  "./assets/pwa-app-icon-512.png",
+  "./assets/pwa-app-icon-192.png",
+  "./assets/pwa-app-icon-180.png",
+  "./assets/pwa-maskable-512.png",
+  "./assets/site_config.json",
+  "./assets/site_config_loader.js",
+  "./assets/schedule_manager.js",
+  "./assets/profesor_manuel_gonzales.webp",
+  "./assets/profesor_manuel_gonzales.png"
 ];
 
-// Instalación: Precargar recursos esenciales
-self.addEventListener('install', (event) => {
+// Instalación: Precargar recursos esenciales y activar de inmediato
+self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(CORE_ASSETS).catch((err) => {
-        console.warn('[PWA] Advertencia precargando cache:', err);
+        console.warn("[PWA] Advertencia precargando cache:", err);
       });
     })
   );
   self.skipWaiting();
 });
 
-// Activación: Limpieza de caches antiguos
-self.addEventListener('activate', (event) => {
+// Activación: Limpieza agresiva de TODOS los caches antiguos
+self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
           if (key !== CACHE_NAME) {
+            console.log("[PWA] Purgando cache antiguo:", key);
             return caches.delete(key);
           }
         })
@@ -43,16 +46,34 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Estrategia Network-First con fallback a cache para soporte sin conexión
-self.addEventListener('fetch', (event) => {
-  // Ignorar peticiones de extensiones de navegador o métricas de terceros
-  if (!event.request.url.startsWith('http')) return;
+// Estrategia Network-First con bypass para archivos dinámicos
+self.addEventListener("fetch", (event) => {
+  if (!event.request.url.startsWith("http")) return;
 
+  const url = event.request.url;
+  const isDynamicAsset = url.includes("site_config") || url.includes("profesor") || url.includes("admin") || url.includes("?v=");
+
+  if (isDynamicAsset) {
+    // Para configuración y fotos de profesores, SIEMPRE ir a red primero
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const respClone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, respClone));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Para el resto de activos, Network-First estándar con fallback a cache offline
   event.respondWith(
     fetch(event.request)
       .then((networkResponse) => {
-        // Si la respuesta es válida y es del mismo origen, guardarla en cache
-        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
+        if (networkResponse && networkResponse.status === 200 && networkResponse.type === "basic") {
           const responseToCache = networkResponse.clone();
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, responseToCache);
@@ -61,11 +82,10 @@ self.addEventListener('fetch', (event) => {
         return networkResponse;
       })
       .catch(() => {
-        // Fallback a cache si el usuario no tiene internet en ese momento
         return caches.match(event.request).then((cachedResponse) => {
           if (cachedResponse) return cachedResponse;
-          if (event.request.mode === 'navigate') {
-            return caches.match('./index.html');
+          if (event.request.mode === "navigate") {
+            return caches.match("./index.html");
           }
         });
       })

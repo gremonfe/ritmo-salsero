@@ -3183,7 +3183,7 @@ function pureSha256(ascii) {
       const preview = document.getElementById("admin-teacher-photo-preview");
       if (input && preview) {
         const val = input.value.trim() || "./assets/profesor_manuel_gonzales.webp";
-        preview.src = val;
+        preview.src = val + (val.includes("?") ? "&" : "?") + "v=" + Date.now();
       }
     }
 

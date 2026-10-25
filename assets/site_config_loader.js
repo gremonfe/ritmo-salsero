@@ -5,6 +5,7 @@
  */
 
 const DEFAULT_SITE_CONFIG = {
+  _updatedAt: 1792950941232,
   // Sección de Horarios, Ritmos y Estadísticas
   heroStatsEnabled: true,
   scheduleSectionEnabled: true,
@@ -784,7 +785,10 @@ function applySiteConfigToDOM(config = null) {
 
       const tPhoto = document.getElementById("teacher-card-photo");
       if (tPhoto) {
-        tPhoto.src = cfg.teacherPhoto || "./assets/profesor_manuel_gonzales.webp";
+        let photoUrl = cfg.teacherPhoto || "./assets/profesor_manuel_gonzales.webp";
+        const v = cfg._updatedAt || 1792950941232;
+        const separator = photoUrl.includes("?") ? "&" : "?";
+        tPhoto.src = photoUrl + separator + "v=" + v;
       }
 
       const tPointsList = document.getElementById("teacher-card-points");
@@ -1273,19 +1277,17 @@ async function syncRemoteSiteConfig() {
   }
   try {
     if (typeof fetch === "function") {
-      const resp = await fetch("./assets/site_config.json?v=" + Date.now());
+      const resp = await fetch("./assets/site_config.json?v=" + Date.now(), { cache: "no-store" });
       if (resp.ok) {
         const remote = await resp.json();
         const localRaw = localStorage.getItem(SITE_CONFIG_STORAGE_KEY);
         let shouldApply = false;
         if (!localRaw) {
-          // Si no hay configuración previa en este dispositivo (móviles o visitantes remotos)
           shouldApply = true;
         } else {
           try {
             const local = JSON.parse(localRaw);
-            // Solo sobreescribir la configuración local si el archivo remoto en el servidor tiene una fecha estrictamente posterior a la edición local
-            if (remote && remote._updatedAt && local && local._updatedAt && Number(remote._updatedAt) > Number(local._updatedAt)) {
+            if (!local.teacherPhoto || !local._updatedAt || (remote && remote._updatedAt && Number(remote._updatedAt) >= Number(local._updatedAt))) {
               shouldApply = true;
             }
           } catch(e) {
@@ -1295,6 +1297,7 @@ async function syncRemoteSiteConfig() {
         if (shouldApply) {
           const merged = Object.assign({}, DEFAULT_SITE_CONFIG, remote);
           window.SITE_CONFIG = merged;
+          try { localStorage.setItem(SITE_CONFIG_STORAGE_KEY, JSON.stringify(merged)); } catch(e) {}
           applySiteConfigToDOM(merged);
         }
       }
