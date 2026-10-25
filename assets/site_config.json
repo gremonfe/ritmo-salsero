@@ -1,5 +1,5 @@
 {
-  "_updatedAt": 1792950941232,
+  "_updatedAt": "2026-10-25T20:26:01.316Z",
   "brandName": "RITMO SALSERO",
   "brandTagline": "Escuela de Salsa & Cumbia • San Martín de las Pirámides",
   "venueName": "Casa de Cultura Neteotiloyan",
@@ -172,5 +172,7 @@
     }
   ],
   "venueSectionEnabled": true,
-  "faqSectionEnabled": true
+  "faqSectionEnabled": true,
+  "chatbotEnabled": true,
+  "digitalPassEnabled": false
 }

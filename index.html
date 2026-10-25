@@ -753,8 +753,8 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
   <script defer src="./assets/firebase_config.js"></script>
   <script defer src="./assets/schedule_manager.js?v=20261025_11"></script>
-  <script defer src="./assets/site_config_loader.js?v=20261025_14"></script>
-  <script defer src="./assets/chatbot.js?v=20261025_03"></script>
+  <script defer src="./assets/site_config_loader.js?v=20261025_15"></script>
+  <script defer src="./assets/chatbot.js?v=20261025_04"></script>
   <script defer src="./assets/digital_pass.js?v=20261025_01"></script>
 </head>
 
@@ -2507,7 +2507,8 @@
       const message = `¡Hola Ritmo Salsero! 💃🕺\nMi nombre es *${name}*.\nQuiero apartar mi lugar para la clase: *${chosenClass}*.\nAsistencia: *${companion}*.\nMi teléfono: ${phone}.\n¿Podrían confirmarme la disponibilidad en Casa de Cultura Neteotiloyan? ¡Muchas gracias!`;
       
       closeBookingModal();
-      if (window.RitmoDigitalPass) {
+      const isPassEnabled = Boolean(window.SITE_CONFIG && window.SITE_CONFIG.digitalPassEnabled === true);
+      if (isPassEnabled && window.RitmoDigitalPass) {
         window.RitmoDigitalPass.open({
           name: name,
           ritmo: chosenClass,

@@ -1058,6 +1058,29 @@
               </div>
             </div>
 
+            <!-- BLOQUE: PASE DIGITAL VIP -->
+            <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-base">🎟️</span>
+                  <div>
+                    <h3 class="text-sm font-bold text-amber-300">Generador de Pase Digital VIP</h3>
+                    <p class="text-[11px] text-slate-400">Emite un boleto digital de lujo descargable en HD con Folio al apartar clase o completar el test.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span id="cfg-digitalPassEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 border border-slate-600">Inactivo</span>
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="cfg-digitalPassEnabled" class="sr-only peer" onchange="updateSectionToggleBadge('cfg-digitalPassEnabled', this.checked)">
+                    <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+                  </label>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-400">
+                💡 <span class="text-slate-300 font-semibold">Cuando está Inactivo:</span> Tanto el formulario "Apartar Clase" como el Chatbot conectan al alumno directamente al chat de WhatsApp de Manuel con todos sus datos precargados, sin desplegar el pase digital ni generar folios.
+              </p>
+            </div>
+
             <!-- BLOQUE: REDES SOCIALES -->
             <div class="p-5 rounded-2xl bg-slate-900/40 border border-slate-800/80 space-y-4">
               <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2 border-b border-slate-800/80 pb-2">
@@ -2321,6 +2344,13 @@ function pureSha256(ascii) {
         updateSectionToggleBadge("cfg-chatbotEnabled", chatbotCheck.checked);
       }
       setVal("cfg-chatbotWelcome", cfg.chatbotWelcome || "¡Hola! 👋 Te damos la bienvenida a Ritmo Salsero. Soy tu asistente virtual. ¿En qué te puedo orientar hoy?");
+
+      const digitalPassCheck = document.getElementById("cfg-digitalPassEnabled");
+      if (digitalPassCheck) {
+        digitalPassCheck.checked = (cfg.digitalPassEnabled === true);
+        updateSectionToggleBadge("cfg-digitalPassEnabled", digitalPassCheck.checked);
+      }
+
       if (typeof toggleWaTypeFields === "function") toggleWaTypeFields();
 
       // Redes
@@ -2525,6 +2555,9 @@ function pureSha256(ascii) {
         // Chatbot Pre-WhatsApp
         chatbotEnabled: document.getElementById("cfg-chatbotEnabled") ? document.getElementById("cfg-chatbotEnabled").checked : true,
         chatbotWelcome: getVal("cfg-chatbotWelcome", "¡Hola! 👋 Te damos la bienvenida a Ritmo Salsero. Soy tu asistente virtual. ¿En qué te puedo orientar hoy?"),
+
+        // Pase Digital VIP
+        digitalPassEnabled: document.getElementById("cfg-digitalPassEnabled") ? document.getElementById("cfg-digitalPassEnabled").checked : false,
 
         // Redes
         instagramUrl: getVal("cfg-instagramUrl", current.instagramUrl),
@@ -3213,6 +3246,13 @@ function pureSha256(ascii) {
     function updateSectionToggleBadge(inputId, isChecked) {
       const badge = document.getElementById(inputId + "-badge");
       if (!badge) return;
+      if (inputId === "cfg-digitalPassEnabled" || inputId === "cfg-chatbotEnabled") {
+        badge.textContent = isChecked ? "Activo" : "Inactivo";
+        badge.className = isChecked
+          ? "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+          : "text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300 border border-slate-600";
+        return;
+      }
       if (isChecked) {
         badge.textContent = "Visible";
         badge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
