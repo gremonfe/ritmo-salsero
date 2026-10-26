@@ -752,10 +752,10 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
   <script defer src="./assets/firebase_config.js"></script>
-  <script defer src="./assets/schedule_manager.js?v=20261025_14"></script>
+  <script defer src="./assets/schedule_manager.js?v=20261026_01"></script>
   <script defer src="./assets/site_config_loader.js?v=20261025_17"></script>
   <script defer src="./assets/chatbot.js?v=20261025_07"></script>
-  <script defer src="./assets/digital_pass.js?v=20261025_01"></script>
+  <script defer src="./assets/digital_pass.js?v=20261026_01"></script>
 </head>
 
 <body class="stars-bg min-h-screen flex flex-col pb-16 md:pb-0">
@@ -1995,7 +1995,7 @@
 
 
   <!-- MODAL: REGISTRO / APARTADO GENERAL -->
-  <div id="booking-modal" style="display: none;" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4" onclick="if (event.target === this) closeBookingModal();">
+  <div id="booking-modal" style="display: none; z-index: 99999;" class="fixed inset-0 z-[99999] modal-backdrop hidden items-center justify-center p-4" onclick="if (event.target === this) closeBookingModal();">
     <div class="bg-[#0B0F19] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
       <button onclick="closeBookingModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2 rounded-lg hover:bg-white/[0.06] transition-colors">✕</button>
 
@@ -2791,7 +2791,7 @@
 
   
     <!-- MODAL: COMPARTIR HORARIO POR WHATSAPP / DESCARGAR PNG -->
-  <div id="share-schedule-modal" style="display: none;" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="if (event.target === this) closeShareScheduleModal();">
+  <div id="share-schedule-modal" style="display: none; z-index: 99999;" class="fixed inset-0 z-[99999] modal-backdrop hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="if (event.target === this) closeShareScheduleModal();">
     <div class="bg-[#0B0F19] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl relative">
       <button onclick="closeShareScheduleModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm p-1 rounded-lg hover:bg-white/[0.06] transition-colors" aria-label="Cerrar modal">✕</button>
 
@@ -2835,7 +2835,7 @@
   </div>
 
   <!-- MODAL: AGREGAR A CALENDARIO (GOOGLE / APPLE / OUTLOOK) -->
-  <div id="calendar-modal" style="display: none;" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="if (event.target === this) closeCalendarModal();">
+  <div id="calendar-modal" style="display: none; z-index: 99999;" class="fixed inset-0 z-[99999] modal-backdrop hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="if (event.target === this) closeCalendarModal();">
     <div class="bg-[#0B0F19] border border-amber-500/20 rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl relative">
       <button onclick="closeCalendarModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm p-1 rounded-lg hover:bg-white/[0.06] transition-colors" aria-label="Cerrar modal">✕</button>
 

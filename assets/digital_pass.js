@@ -22,8 +22,9 @@
 
     const modal = document.createElement("div");
     modal.id = "ritmo-pass-modal";
-    modal.className = "fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 select-none font-sans";
+    modal.className = "fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 select-none font-sans";
     modal.style.display = "none";
+    modal.style.zIndex = "99999";
 
     modal.innerHTML = `
       <div id="ritmo-pass-card-container" class="relative max-w-sm w-full transform scale-95 transition-all duration-300">

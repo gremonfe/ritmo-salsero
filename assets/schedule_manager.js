@@ -795,6 +795,7 @@ function shareTodayClassWhatsApp() {
 function openAddToCalendarModal() {
   const modal = document.getElementById("calendar-modal");
   if (modal) {
+    modal.style.zIndex = "99999";
     modal.style.display = "flex";
     modal.classList.remove("hidden");
   }
