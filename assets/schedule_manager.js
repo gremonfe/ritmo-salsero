@@ -488,32 +488,22 @@ function renderMobileDayCards(initialActiveDay) {
     const isRest = !dayData || !dayData.hasClasses || !dayData.classes || dayData.classes.length === 0;
 
     slidesHtml += `
-      <div class="schedule-carousel-slide min-w-full w-full snap-center shrink-0 space-y-3" data-day="${d.key}" id="slide-day-${d.key}">
-        <!-- Cabecera del Día en el Carrusel -->
-        <div class="flex items-center justify-between px-3.5 py-2.5 bg-[#0C152E]/90 border border-white/[0.08] rounded-2xl shadow-sm">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full theme-accent-bg"></span>
-            <span class="font-serif-title font-extrabold text-base sm:text-lg text-white uppercase tracking-wider">${d.name}</span>
-          </div>
-          <span class="text-xs text-slate-300 font-medium">
-            ${isRest ? "🌙 Descanso Semanal" : "2 Clases Prácticas"}
-          </span>
-        </div>
+      <div class="schedule-carousel-slide min-w-full w-full snap-center shrink-0 space-y-2.5" data-day="${d.key}" id="slide-day-${d.key}">
     `;
 
     if (isRest) {
       slidesHtml += `
-        <div class="glass-panel p-6 sm:p-8 text-center rounded-2xl border border-dashed border-slate-700/80 shadow-md">
-          <span class="text-4xl block mb-2">${dayData?.restIcon || "🌙"}</span>
-          <h4 class="font-serif-title font-bold text-white text-lg">${dayData?.restTitle || "Día de Descanso y Ensayo Libre"}</h4>
-          <p class="text-slate-400 text-xs sm:text-sm mt-1.5 max-w-md mx-auto leading-relaxed">
-            ${dayData?.restDesc || "Día sin clases formales presenciales. Recarga energías para retomar jueves y viernes a las 7:00 PM."}
+        <div class="glass-panel p-5 text-center rounded-2xl border border-dashed border-slate-700/80 shadow-md">
+          <span class="text-3xl block mb-1">${dayData?.restIcon || "🌙"}</span>
+          <h4 class="font-serif-title font-bold text-white text-base">${dayData?.restTitle || "Día de Descanso y Ensayo Libre"}</h4>
+          <p class="text-slate-400 text-xs mt-1 max-w-sm mx-auto leading-relaxed">
+            ${dayData?.restDesc || "Día sin clases presenciales. Retomamos jueves y viernes a las 7:00 PM."}
           </p>
         </div>
       `;
     } else {
       slidesHtml += `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
       `;
 
       dayData.classes.forEach(c => {
@@ -521,41 +511,25 @@ function renderMobileDayCards(initialActiveDay) {
         const theme = THEME_STYLES[c.theme] || THEME_STYLES.blue;
 
         slidesHtml += `
-          <div class="mobile-class-card glass-panel p-5 rounded-2xl border ${theme.border} ${theme.bg} transition-all relative flex flex-col justify-between shadow-lg" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
-            <div>
-              <!-- Cabecera de Tarjeta: Horario y Nivel -->
-              <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/[0.08]">
-                <div class="flex items-center gap-1.5 font-bold text-sm text-white">
-                  <span class="w-2 h-2 rounded-full theme-accent-bg shrink-0"></span>
-                  <span class="tracking-wide">⏰ ${slot.time}</span>
-                </div>
-                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${theme.badgeBg}">
-                  ${c.badge || c.level}
-                </span>
+          <div class="mobile-class-card glass-panel p-3.5 sm:p-4 rounded-xl border ${theme.border} ${theme.bg} transition-all relative shadow-md" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
+            <!-- Cabecera de Tarjeta: Horario y Nivel -->
+            <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-white/[0.08]">
+              <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm text-white">
+                <span class="w-2 h-2 rounded-full theme-accent-bg shrink-0"></span>
+                <span class="tracking-wide">⏰ ${slot.time}</span>
               </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${theme.badgeBg}">
+                ${c.badge || c.level}
+              </span>
+            </div>
 
-              <!-- Ritmo e Icono -->
-              <div class="flex items-start justify-between gap-3">
-                <div>
-                  <h4 class="font-serif-title font-extrabold text-xl text-white tracking-tight leading-snug group-hover:text-amber-300 transition-colors">${c.title}</h4>
-                  ${c.focus ? `<p class="theme-accent-text font-semibold text-xs mt-0.5">${c.focus}</p>` : ''}
-                </div>
-                <span class="text-2xl p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] shrink-0 leading-none">${c.icon || "💃"}</span>
+            <!-- Ritmo, Nivel e Icono -->
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h4 class="font-serif-title font-extrabold text-base sm:text-lg text-white tracking-tight leading-snug">${c.title}</h4>
+                <p class="text-[11px] text-slate-300 font-medium mt-0.5">${c.level}</p>
               </div>
-
-              <!-- Descripción corta -->
-              ${c.desc ? `<p class="text-slate-300 text-xs sm:text-sm mt-2.5 leading-relaxed">${c.desc}</p>` : ''}
-
-              <!-- Chips de puntos clave -->
-              ${(c.points && c.points.length > 0) ? `
-                <div class="mt-3 pt-2.5 border-t border-white/[0.06] flex flex-wrap gap-1.5">
-                  ${c.points.map(p => `
-                    <span class="text-[11px] px-2.5 py-1 rounded-lg bg-black/40 border border-white/[0.06] text-slate-300 font-medium flex items-center gap-1.5">
-                      <span class="theme-accent-text text-xs">•</span> ${p}
-                    </span>
-                  `).join('')}
-                </div>
-              ` : ''}
+              <span class="text-xl sm:text-2xl p-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] shrink-0 leading-none">${c.icon || "💃"}</span>
             </div>
           </div>
         `;
