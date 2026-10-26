@@ -833,6 +833,11 @@ function addToGoogleCalendar() {
 
   const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}&dates=${startIso}/${endIso}&recur=${encodeURIComponent("RRULE:FREQ=WEEKLY;BYDAY=MO,TU,TH,FR")}`;
 
+  if (window.RitmoAnalytics && typeof window.RitmoAnalytics.trackEvent === "function") {
+    window.RitmoAnalytics.trackEvent("calendar_add");
+    window.RitmoAnalytics.trackEvent("calendar_google");
+  }
+
   window.open(url, "_blank");
   closeCalendarModal();
 }
@@ -889,6 +894,11 @@ function downloadIcsCalendar() {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+
+  if (window.RitmoAnalytics && typeof window.RitmoAnalytics.trackEvent === "function") {
+    window.RitmoAnalytics.trackEvent("calendar_add");
+    window.RitmoAnalytics.trackEvent("calendar_apple");
+  }
 
   if (typeof showToastNotification === "function") {
     showToastNotification("📅 Archivo de calendario descargado. Tócalo para agregarlo a tu celular.");
@@ -2193,6 +2203,10 @@ window.closeShareScheduleModal = closeShareScheduleModal;
  * Comparte la imagen PNG generada directamente a WhatsApp vía Web Share API o enlace web
  */
 async function shareScheduleImageViaWhatsApp() {
+  if (window.RitmoAnalytics && typeof window.RitmoAnalytics.trackEvent === "function") {
+    window.RitmoAnalytics.trackEvent("whatsapp_share");
+    window.RitmoAnalytics.trackEvent("whatsapp_share_schedule");
+  }
   const canvas = getOrCreateScheduleCanvas();
   if (!canvas) return;
 
@@ -2660,6 +2674,10 @@ function updateInviteFriendPreview() {
 }
 
 function sendFriendInviteWhatsApp() {
+  if (window.RitmoAnalytics && typeof window.RitmoAnalytics.trackEvent === "function") {
+    window.RitmoAnalytics.trackEvent("whatsapp_share");
+    window.RitmoAnalytics.trackEvent("whatsapp_friend_invite");
+  }
   const input = document.getElementById("invite-friend-name");
   const name = input ? input.value : "";
   const msg = getInviteMessageText(currentInviteRelation, name);
@@ -2812,8 +2830,13 @@ function renderMochilaProgress(state, animateToast = false) {
   if (successBanner) {
     if (count === total && total > 0) {
       successBanner.style.display = "block";
-      if (animateToast && typeof showToastNotification === "function") {
-        showToastNotification("🎒 ¡Mochila lista al 100%! Te esperamos hoy en clase.");
+      if (animateToast) {
+        if (window.RitmoAnalytics && typeof window.RitmoAnalytics.trackEvent === "function") {
+          window.RitmoAnalytics.trackEvent("mochila_completed");
+        }
+        if (typeof showToastNotification === "function") {
+          showToastNotification("🎒 ¡Mochila lista al 100%! Te esperamos hoy en clase.");
+        }
       }
     } else {
       successBanner.style.display = "none";

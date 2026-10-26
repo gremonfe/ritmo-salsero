@@ -752,6 +752,7 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
   <script defer src="./assets/firebase_config.js"></script>
+  <script defer src="./assets/analytics_tracker.js?v=20261026_01"></script>
   <script defer src="./assets/schedule_manager.js?v=20261026_05"></script>
   <script defer src="./assets/site_config_loader.js?v=20261026_01"></script>
   <script defer src="./assets/chatbot.js?v=20261026_11"></script>
@@ -2630,6 +2631,10 @@
       } else {
         const targetPhone = (window.SITE_CONFIG && window.SITE_CONFIG.whatsappNumber ? window.SITE_CONFIG.whatsappNumber : "525512345678").replace(/\D/g, "");
         const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
+        if (window.RitmoAnalytics && typeof window.RitmoAnalytics.trackEvent === "function") {
+          window.RitmoAnalytics.trackEvent("whatsapp_click");
+          window.RitmoAnalytics.trackEvent("whatsapp_booking");
+        }
         window.open(whatsappUrl, '_blank');
       }
       if (typeof showToastNotification === "function") {
@@ -2642,6 +2647,14 @@
       const menu = document.getElementById("mobile-menu");
       if (menu) menu.classList.toggle("hidden");
     }
+
+    // Rastreo automático de clics a enlaces de WhatsApp
+    document.addEventListener("click", function (e) {
+      const waLink = e.target.closest && e.target.closest("a[href*='wa.me']");
+      if (waLink && window.RitmoAnalytics && typeof window.RitmoAnalytics.trackEvent === "function") {
+        window.RitmoAnalytics.trackEvent("whatsapp_click");
+      }
+    });
 
     // 9. Cierre accesible con tecla Escape
     document.addEventListener("keydown", (e) => {

@@ -204,6 +204,10 @@
       card.classList.remove("scale-95");
       card.classList.add("scale-100");
     }
+
+    if (window.RitmoAnalytics && typeof window.RitmoAnalytics.trackEvent === "function") {
+      window.RitmoAnalytics.trackEvent("pass_opened");
+    }
   }
 
   function closePassModal() {
@@ -429,6 +433,10 @@
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+
+        if (window.RitmoAnalytics && typeof window.RitmoAnalytics.trackEvent === "function") {
+          window.RitmoAnalytics.trackEvent("pass_downloaded");
+        }
 
         if (downloadBtnText) downloadBtnText.textContent = "✓ ¡Descargado!";
         setTimeout(() => {

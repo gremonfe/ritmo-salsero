@@ -90,6 +90,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
   <script src="./assets/firebase_config.js"></script>
+  <script src="./assets/analytics_tracker.js?v=20261026_01"></script>
   <script src="./assets/schedule_manager.js?v=20261025_11"></script>
   <script src="./assets/site_config_loader.js?v=20261025_09"></script>
 </head>
@@ -182,6 +183,12 @@
           </div>
 
           <nav class="space-y-1 text-xs font-semibold">
+            <button onclick="switchTab('analytics')" id="tab-btn-analytics" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center justify-between text-slate-300 hover:text-white cursor-pointer mb-2 bg-amber-500/10 border-amber-500/20 text-amber-300">
+              <div class="flex items-center gap-2.5">
+                <span class="text-base">📊</span> <span class="font-bold">Tráfico & Métricas</span>
+              </div>
+              <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">En vivo</span>
+            </button>
             <button onclick="switchTab('hero')" id="tab-btn-hero" class="nav-tab active w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">🌟</span> Encabezado & Hero
             </button>
@@ -237,6 +244,213 @@
 
       <!-- Contenido de las Pestañas -->
       <main class="lg:col-span-9 space-y-6">
+
+        <!-- TAB 0: TRÁFICO Y MÉTRICAS EN TIEMPO REAL -->
+        <section id="tab-analytics" class="tab-content hidden space-y-6">
+          <!-- Cabecera de Métricas -->
+          <div class="glass-panel p-6 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/[0.04] via-transparent to-transparent space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">📊</span>
+                  <h2 class="text-lg font-serif-title font-bold text-white">Tráfico & Métricas en Tiempo Real</h2>
+                  <span id="admin-analytics-status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">● Conectado a Firestore</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-1">Conteo en vivo de visitas, sesiones de alumnos, interacción con el chatbot y conversiones a WhatsApp.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="loadAdminMetrics(true)" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-amber-300 border border-amber-500/30 hover:border-amber-400 flex items-center gap-1.5 transition-all active:scale-95 cursor-pointer shadow-sm">
+                  <span>🔄</span> Actualizar Datos
+                </button>
+              </div>
+            </div>
+
+            <!-- Resumen de Tarjetas Métricas KPI -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-1">
+              <!-- KPI 1: Visitas Totales -->
+              <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/40 transition-all">
+                <div class="flex items-center justify-between text-slate-400 text-xs mb-1">
+                  <span>👥 Visitas Totales</span>
+                  <span class="text-amber-400 text-sm">👁️</span>
+                </div>
+                <div class="text-2xl sm:text-3xl font-black text-white" id="metric-total-views">--</div>
+                <p class="text-[10px] text-slate-500 mt-1">Páginas vistas acumuladas</p>
+              </div>
+
+              <!-- KPI 2: Sesiones Únicas -->
+              <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/40 transition-all">
+                <div class="flex items-center justify-between text-slate-400 text-xs mb-1">
+                  <span>📱 Visitantes Únicos</span>
+                  <span class="text-emerald-400 text-sm">👤</span>
+                </div>
+                <div class="text-2xl sm:text-3xl font-black text-amber-300" id="metric-total-sessions">--</div>
+                <p class="text-[10px] text-slate-500 mt-1">Sesiones de alumnos distintas</p>
+              </div>
+
+              <!-- KPI 3: Visitas Hoy -->
+              <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-amber-500/40 transition-all">
+                <div class="flex items-center justify-between text-slate-400 text-xs mb-1">
+                  <span>📅 Visitas Hoy</span>
+                  <span class="text-amber-400 text-sm">🔥</span>
+                </div>
+                <div class="text-2xl sm:text-3xl font-black text-emerald-400" id="metric-today-sessions">--</div>
+                <p class="text-[10px] text-slate-500 mt-1" id="metric-today-label">Hoy en curso</p>
+              </div>
+
+              <!-- KPI 4: Clics a WhatsApp -->
+              <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/40 transition-all">
+                <div class="flex items-center justify-between text-slate-400 text-xs mb-1">
+                  <span>📲 Clics a WhatsApp</span>
+                  <span class="text-emerald-400 text-sm">💬</span>
+                </div>
+                <div class="text-2xl sm:text-3xl font-black text-emerald-400" id="metric-whatsapp-clicks">--</div>
+                <p class="text-[10px] text-slate-500 mt-1">Contactos y confirmaciones</p>
+              </div>
+            </div>
+
+            <!-- Fila Secundaria de Métricas de Interacción -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-800/80 text-center">
+                <span class="text-xs text-slate-400 block mb-0.5">🤖 Chatbot IA</span>
+                <span class="text-lg font-bold text-white" id="metric-chatbot-msgs">--</span>
+                <span class="text-[9px] text-slate-500 block">consultas respondidas</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-800/80 text-center">
+                <span class="text-xs text-slate-400 block mb-0.5">🎟️ Pases VIP</span>
+                <span class="text-lg font-bold text-amber-300" id="metric-passes-created">--</span>
+                <span class="text-[9px] text-slate-500 block">pases emitidos</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-800/80 text-center">
+                <span class="text-xs text-slate-400 block mb-0.5">📆 Calendarios</span>
+                <span class="text-lg font-bold text-amber-300" id="metric-calendar-adds">--</span>
+                <span class="text-[9px] text-slate-500 block">clases agendadas</span>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-800/80 text-center">
+                <span class="text-xs text-slate-400 block mb-0.5">🎒 Mochilas 100%</span>
+                <span class="text-lg font-bold text-emerald-400" id="metric-mochilas-done">--</span>
+                <span class="text-[9px] text-slate-500 block">alumnos listos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desglose: Dispositivos & Fuentes de Tráfico -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Dispositivos -->
+            <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>📱</span> Dispositivos de tus Alumnos
+              </h3>
+              <div class="space-y-3">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-slate-300 flex items-center gap-1.5"><span>📱</span> Celulares (Móvil)</span>
+                    <span class="text-amber-400" id="metric-device-mobile-pct">0% (0)</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div id="metric-bar-mobile" class="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <span class="text-slate-300 flex items-center gap-1.5"><span>💻</span> Computadoras (Escritorio)</span>
+                    <span class="text-slate-400" id="metric-device-desktop-pct">0% (0)</span>
+                  </div>
+                  <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div id="metric-bar-desktop" class="h-full bg-slate-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 italic">La gran mayoría de los alumnos consulta la página desde su teléfono móvil.</p>
+            </div>
+
+            <!-- Fuentes de Tráfico -->
+            <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-4">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>🌐</span> Origen del Tráfico (De dónde llegan)
+              </h3>
+              <div class="space-y-2 text-xs" id="admin-sources-container">
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                  <span class="text-slate-300 flex items-center gap-2"><span>💬</span> WhatsApp (Grupos / Enlaces)</span>
+                  <span class="font-bold text-emerald-400" id="metric-src-whatsapp">0</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                  <span class="text-slate-300 flex items-center gap-2"><span>📸</span> Instagram (Historias / Bio)</span>
+                  <span class="font-bold text-amber-300" id="metric-src-instagram">0</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                  <span class="text-slate-300 flex items-center gap-2"><span>📘</span> Facebook</span>
+                  <span class="font-bold text-blue-400" id="metric-src-facebook">0</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-900/60 border border-slate-800/80">
+                  <span class="text-slate-300 flex items-center gap-2"><span>🔗</span> Enlace Directo / Navegador</span>
+                  <span class="font-bold text-slate-300" id="metric-src-direct">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Historial de Visitas Recientes (Últimos 7 días) -->
+          <div class="glass-panel p-5 rounded-2xl border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>📈</span> Visitas en los Últimos 7 Días
+              </h3>
+              <span class="text-[10px] text-slate-500">Sesiones registradas por día</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2.5 pt-1" id="admin-daily-history-container">
+              <!-- Generado dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Generador de Enlaces con Rastreo de Campaña -->
+          <div class="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+            <div class="border-b border-slate-800 pb-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>🎯</span> Enlaces con Rastreo para Redes Sociales y Grupos
+              </h3>
+              <p class="text-xs text-slate-400 mt-1">Usa estos enlaces para compartir la página. El sistema sabrá automáticamente de cuál red o grupo vino cada alumno.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <!-- Enlace WhatsApp -->
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3">
+                <div class="truncate">
+                  <span class="text-xs font-bold text-emerald-400 block mb-0.5">💬 Para Grupos de WhatsApp</span>
+                  <code class="text-[11px] text-slate-400 truncate block">https://ritmo-salsero.web.app/?ref=whatsapp</code>
+                </div>
+                <button type="button" onclick="copyCampaignLink('https://ritmo-salsero.web.app/?ref=whatsapp', this)" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-all cursor-pointer active:scale-95">Copiar</button>
+              </div>
+
+              <!-- Enlace Instagram -->
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3">
+                <div class="truncate">
+                  <span class="text-xs font-bold text-rose-400 block mb-0.5">📸 Para Instagram (Bio / Historias)</span>
+                  <code class="text-[11px] text-slate-400 truncate block">https://ritmo-salsero.web.app/?ref=instagram</code>
+                </div>
+                <button type="button" onclick="copyCampaignLink('https://ritmo-salsero.web.app/?ref=instagram', this)" class="shrink-0 px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold transition-all cursor-pointer active:scale-95">Copiar</button>
+              </div>
+
+              <!-- Enlace Facebook -->
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3">
+                <div class="truncate">
+                  <span class="text-xs font-bold text-blue-400 block mb-0.5">📘 Para Facebook (Publicaciones)</span>
+                  <code class="text-[11px] text-slate-400 truncate block">https://ritmo-salsero.web.app/?ref=facebook</code>
+                </div>
+                <button type="button" onclick="copyCampaignLink('https://ritmo-salsero.web.app/?ref=facebook', this)" class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-semibold transition-all cursor-pointer active:scale-95">Copiar</button>
+              </div>
+
+              <!-- Enlace Código QR / Carteles -->
+              <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between gap-3">
+                <div class="truncate">
+                  <span class="text-xs font-bold text-amber-400 block mb-0.5">🔲 Para Carteles o Códigos QR</span>
+                  <code class="text-[11px] text-slate-400 truncate block">https://ritmo-salsero.web.app/?ref=qr_cartel</code>
+                </div>
+                <button type="button" onclick="copyCampaignLink('https://ritmo-salsero.web.app/?ref=qr_cartel', this)" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold transition-all cursor-pointer active:scale-95">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <!-- TAB 1: HERO & ENCABEZADO -->
         <section id="tab-hero" class="tab-content space-y-6">
@@ -1614,6 +1828,7 @@ function pureSha256(ascii) {
         if (typeof syncCloudDataToAdminIfNewer === "function") syncCloudDataToAdminIfNewer();
         updateCloudUserUI();
         if (typeof renderAdminScheduleStudio === "function") renderAdminScheduleStudio();
+        if (typeof initAdminAnalytics === "function") initAdminAnalytics();
       } else {
         loginScreen.classList.remove("hidden");
         dashboard.classList.add("hidden");
@@ -1840,6 +2055,174 @@ function pureSha256(ascii) {
       });
     }
 
+    // ============================================================
+    // PANEL DE MÉTRICAS & TRÁFICO (ANALYTICS)
+    // ============================================================
+    let _metricsListenerUnsubscribe = null;
+    let _lastMetricsData = null;
+
+    function initAdminAnalytics() {
+      if (window.RitmoAnalytics && typeof window.RitmoAnalytics.listenMetrics === "function") {
+        if (_metricsListenerUnsubscribe) {
+          try { _metricsListenerUnsubscribe(); } catch(e) {}
+        }
+        _metricsListenerUnsubscribe = window.RitmoAnalytics.listenMetrics(function(data) {
+          if (data) {
+            _lastMetricsData = data;
+            renderAdminMetrics(data);
+          }
+        });
+      }
+      loadAdminMetrics(false);
+    }
+
+    async function loadAdminMetrics(isManualRefresh = false) {
+      const statusEl = document.getElementById("admin-analytics-status");
+      if (statusEl && isManualRefresh) {
+        statusEl.innerHTML = `⏳ Sincronizando...`;
+      }
+
+      let data = null;
+      if (window.RitmoAnalytics && typeof window.RitmoAnalytics.fetchMetricsOnce === "function") {
+        data = await window.RitmoAnalytics.fetchMetricsOnce();
+      }
+
+      if (!data) {
+        try {
+          const raw = localStorage.getItem("ritmo_local_metrics");
+          if (raw) data = JSON.parse(raw);
+        } catch(e) {}
+      }
+
+      if (data) {
+        _lastMetricsData = data;
+        renderAdminMetrics(data);
+        if (statusEl) {
+          statusEl.innerHTML = `● Conectado a Firestore`;
+          statusEl.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+        }
+        if (isManualRefresh && typeof showToastNotification === "function") {
+          showToastNotification("📊 Métricas actualizadas con éxito.");
+        }
+      } else {
+        if (statusEl) {
+          statusEl.innerHTML = `⚠️ Sin datos aún`;
+          statusEl.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40";
+        }
+      }
+    }
+
+    function renderAdminMetrics(m) {
+      if (!m) return;
+
+      // Fecha de hoy
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      const todayKey = `${now.getFullYear()}_${pad(now.getMonth() + 1)}_${pad(now.getDate())}`;
+
+      // 1. KPIs Principales
+      const totalViews = (m.total_pageviews || 0);
+      const totalSessions = (m.total_sessions || 0);
+      const todaySessions = (m["sessions_" + todayKey] || 0);
+      const waClicks = (m.event_whatsapp_click || 0) + (m.event_whatsapp_booking || 0) + (m.event_whatsapp_share || 0);
+      const chatbotMsgs = (m.event_chatbot_message || 0);
+      const passesCreated = (m.event_pass_opened || 0) + (m.event_pass_downloaded || 0);
+      const calendarAdds = (m.event_calendar_add || 0);
+      const mochilasDone = (m.event_mochila_completed || 0);
+
+      const elViews = document.getElementById("metric-total-views");
+      const elSessions = document.getElementById("metric-total-sessions");
+      const elToday = document.getElementById("metric-today-sessions");
+      const elWa = document.getElementById("metric-whatsapp-clicks");
+      const elBot = document.getElementById("metric-chatbot-msgs");
+      const elPasses = document.getElementById("metric-passes-created");
+      const elCal = document.getElementById("metric-calendar-adds");
+      const elMochila = document.getElementById("metric-mochilas-done");
+
+      if (elViews) elViews.textContent = totalViews.toLocaleString("es-MX");
+      if (elSessions) elSessions.textContent = totalSessions.toLocaleString("es-MX");
+      if (elToday) elToday.textContent = todaySessions.toLocaleString("es-MX");
+      if (elWa) elWa.textContent = waClicks.toLocaleString("es-MX");
+      if (elBot) elBot.textContent = chatbotMsgs.toLocaleString("es-MX");
+      if (elPasses) elPasses.textContent = passesCreated.toLocaleString("es-MX");
+      if (elCal) elCal.textContent = calendarAdds.toLocaleString("es-MX");
+      if (elMochila) elMochila.textContent = mochilasDone.toLocaleString("es-MX");
+
+      // 2. Dispositivos
+      const mobileCount = m.device_mobile || 0;
+      const desktopCount = m.device_desktop || 0;
+      const totalDevices = mobileCount + desktopCount;
+      const mobilePct = totalDevices > 0 ? Math.round((mobileCount / totalDevices) * 100) : 0;
+      const desktopPct = totalDevices > 0 ? (100 - mobilePct) : 0;
+
+      const elMobPct = document.getElementById("metric-device-mobile-pct");
+      const elDeskPct = document.getElementById("metric-device-desktop-pct");
+      const barMob = document.getElementById("metric-bar-mobile");
+      const barDesk = document.getElementById("metric-bar-desktop");
+
+      if (elMobPct) elMobPct.textContent = `${mobilePct}% (${mobileCount})`;
+      if (elDeskPct) elDeskPct.textContent = `${desktopPct}% (${desktopCount})`;
+      if (barMob) barMob.style.width = `${mobilePct}%`;
+      if (barDesk) barDesk.style.width = `${desktopPct}%`;
+
+      // 3. Fuentes de Tráfico
+      const srcWa = document.getElementById("metric-src-whatsapp");
+      const srcIg = document.getElementById("metric-src-instagram");
+      const srcFb = document.getElementById("metric-src-facebook");
+      const srcDirect = document.getElementById("metric-src-direct");
+
+      if (srcWa) srcWa.textContent = (m.source_whatsapp || 0).toLocaleString("es-MX");
+      if (srcIg) srcIg.textContent = (m.source_instagram || 0).toLocaleString("es-MX");
+      if (srcFb) srcFb.textContent = (m.source_facebook || 0).toLocaleString("es-MX");
+      if (srcDirect) srcDirect.textContent = ((m.source_direct || 0) + (m.source_other || 0)).toLocaleString("es-MX");
+
+      // 4. Historial últimos 7 días
+      const historyContainer = document.getElementById("admin-daily-history-container");
+      if (historyContainer) {
+        historyContainer.innerHTML = "";
+        const daysOfWeek = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date();
+          d.setDate(d.getDate() - i);
+          const key = `${d.getFullYear()}_${pad(d.getMonth() + 1)}_${pad(d.getDate())}`;
+          const count = m["sessions_" + key] || 0;
+          const dayName = (i === 0) ? "Hoy" : daysOfWeek[d.getDay()];
+          const dateStr = `${d.getDate()}/${d.getMonth() + 1}`;
+
+          const dayCard = document.createElement("div");
+          dayCard.className = `p-2.5 rounded-xl border text-center transition-all ${
+            i === 0
+              ? "bg-amber-500/10 border-amber-500/40 text-amber-300"
+              : "bg-slate-900/60 border-slate-800 text-slate-300"
+          }`;
+          dayCard.innerHTML = `
+            <span class="text-[10px] font-bold block opacity-75">${dayName}</span>
+            <span class="text-[9px] text-slate-500 block mb-1">${dateStr}</span>
+            <span class="text-base font-black ${i === 0 ? 'text-amber-400' : 'text-white'}">${count}</span>
+            <span class="text-[9px] text-slate-500 block">visitas</span>
+          `;
+          historyContainer.appendChild(dayCard);
+        }
+      }
+    }
+
+    function copyCampaignLink(url, btnEl) {
+      if (!url) return;
+      navigator.clipboard.writeText(url).then(() => {
+        if (btnEl) {
+          const originalText = btnEl.textContent;
+          btnEl.textContent = "¡Copiado! ✓";
+          btnEl.classList.add("bg-emerald-500/30", "text-emerald-200");
+          setTimeout(() => {
+            btnEl.textContent = originalText;
+            btnEl.classList.remove("bg-emerald-500/30", "text-emerald-200");
+          }, 2000);
+        }
+      }).catch(() => {
+        prompt("Copia este enlace de campaña:", url);
+      });
+    }
+
     // Navegación de pestañas
     function switchTab(tabId) {
       if (tabId === "whatsapp") tabId = "social";
@@ -1851,6 +2234,9 @@ function pureSha256(ascii) {
       if (target) target.classList.remove("hidden");
       if (btn) btn.classList.add("active");
 
+      if (tabId === "analytics" && typeof loadAdminMetrics === "function") {
+        loadAdminMetrics();
+      }
       if (tabId === "schedule" && typeof renderAdminScheduleStudio === "function") {
         renderAdminScheduleStudio();
       }

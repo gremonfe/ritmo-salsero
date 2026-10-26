@@ -716,6 +716,9 @@
 
   // MANEJO DE ENTRADA LIBRE DE TEXTO (Detector inteligente de palabras clave)
   function handleUserMessage(rawText) {
+    if (window.RitmoAnalytics && typeof window.RitmoAnalytics.trackEvent === "function") {
+      window.RitmoAnalytics.trackEvent("chatbot_message");
+    }
     addMessage("user", rawText);
     const query = rawText.toLowerCase().trim();
 
