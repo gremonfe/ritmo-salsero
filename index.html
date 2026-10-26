@@ -752,9 +752,9 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
   <script defer src="./assets/firebase_config.js"></script>
-  <script defer src="./assets/schedule_manager.js?v=20261026_04"></script>
-  <script defer src="./assets/site_config_loader.js?v=20261025_17"></script>
-  <script defer src="./assets/chatbot.js?v=20261026_10"></script>
+  <script defer src="./assets/schedule_manager.js?v=20261026_05"></script>
+  <script defer src="./assets/site_config_loader.js?v=20261026_01"></script>
+  <script defer src="./assets/chatbot.js?v=20261026_11"></script>
   <script defer src="./assets/digital_pass.js?v=20261026_01"></script>
 </head>
 
@@ -1884,10 +1884,10 @@
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div class="text-center space-y-3 mb-10">
-          <h2 class="text-2xl sm:text-3xl font-serif-title font-extrabold text-white">
+          <h2 id="faq-title-heading" class="text-2xl sm:text-3xl font-serif-title font-extrabold text-white">
             Preguntas <span class="gold-gradient-text">Frecuentes</span>
           </h2>
-          <p class="text-slate-400 text-sm">
+          <p id="faq-subtitle-text" class="text-slate-400 text-sm">
             Todo lo que necesitas saber antes de tu primera clase en Ritmo Salsero.
           </p>
         </div>
@@ -1904,9 +1904,9 @@
               </div>
               <div>
                 <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-300">
-                  <span>Guía Práctica</span> • <span>Tu Primera Clase</span>
+                  <span id="mochila-badge-text">Guía Práctica • Tu Primera Clase</span>
                 </div>
-                <h3 class="text-lg sm:text-xl font-serif-title font-bold text-white">
+                <h3 id="mochila-title-text" class="text-lg sm:text-xl font-serif-title font-bold text-white">
                   La Mochila del Alumno Salsero
                 </h3>
               </div>
@@ -1926,7 +1926,7 @@
           </div>
 
           <!-- 5 Check items -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+          <div id="mochila-items-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
             
             <!-- Item 1: Calzado -->
             <label class="mochila-item-label flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-900/90 border border-white/[0.08] hover:border-amber-500/40 transition-all cursor-pointer select-none group" id="mochila-box-1">
@@ -2015,7 +2015,7 @@
           </div>
         </div>
 
-        <div class="space-y-4">
+        <div id="faq-accordion-container" class="space-y-4">
           
           <details class="glass-panel rounded-xl p-4 sm:p-5 border border-slate-800 group" open>
             <summary class="font-semibold text-white cursor-pointer list-none flex items-center justify-between">

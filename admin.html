@@ -209,6 +209,12 @@
             <button onclick="switchTab('testimonials')" id="tab-btn-testimonials" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">⭐</span> Experiencias Reales
             </button>
+            <button onclick="switchTab('mochila')" id="tab-btn-mochila" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
+              <span class="text-base">🎒</span> Mochila del Alumno
+            </button>
+            <button onclick="switchTab('faq')" id="tab-btn-faq" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
+              <span class="text-base">❓</span> Preguntas Frecuentes
+            </button>
             <button onclick="switchTab('social')" id="tab-btn-social" class="nav-tab w-full text-left px-3.5 py-2.5 rounded-xl border border-transparent transition-all flex items-center gap-2.5 text-slate-300 hover:text-white cursor-pointer">
               <span class="text-base">💬</span> Contacto & Redes
             </button>
@@ -944,6 +950,122 @@
               <div class="pt-2">
                 <button type="button" onclick="addAdminTestimonial()" class="w-full py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-850 text-slate-300 hover:text-amber-300 border border-dashed border-slate-700 hover:border-amber-400/50 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer">
                   <span>➕</span> Agregar otra experiencia o reseña
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB: MOCHILA DEL ALUMNO (CHECKLIST) -->
+        <!-- ========================================== -->
+        <section id="tab-mochila" class="tab-content hidden space-y-6">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                  <span>🎒</span> Mochila del Alumno (Checklist Interactivo)
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">Edita los elementos y recomendaciones indispensables que los alumnos deben llevar a su primera clase de baile.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="cfg-mochilaSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="cfg-mochilaSectionEnabled" class="sr-only peer" checked onchange="updateSectionToggleBadge('cfg-mochilaSectionEnabled', this.checked)">
+                  <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Encabezados de la Mochila -->
+            <div class="p-4 bg-slate-900/40 rounded-xl border border-slate-800/80 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Insignia Superior (Badge)</label>
+                  <input type="text" id="cfg-mochilaBadge" placeholder="Guía Práctica • Tu Primera Clase" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título de la Tarjeta</label>
+                  <input type="text" id="cfg-mochilaTitle" placeholder="La Mochila del Alumno Salsero" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- Lista Dinámica de Ítems de la Mochila -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Elementos del Checklist:</span>
+                <button type="button" onclick="addAdminMochilaItem()" class="px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/40 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer">
+                  <span>➕</span> Agregar Elemento
+                </button>
+              </div>
+
+              <div id="admin-mochila-container" class="space-y-3">
+                <!-- Inyectado dinámicamente -->
+              </div>
+
+              <div class="pt-2">
+                <button type="button" onclick="addAdminMochilaItem()" class="w-full py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-850 text-slate-300 hover:text-amber-300 border border-dashed border-slate-700 hover:border-amber-400/50 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                  <span>➕</span> Agregar otro elemento al checklist
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB: PREGUNTAS FRECUENTES (FAQ) -->
+        <!-- ========================================== -->
+        <section id="tab-faq" class="tab-content hidden space-y-6">
+          <div class="glass-panel p-6 rounded-2xl border border-white/[0.08] space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h2 class="text-lg font-serif-title font-bold text-white flex items-center gap-2">
+                  <span>❓</span> Preguntas Frecuentes (FAQ)
+                </h2>
+                <p class="text-xs text-slate-400 mt-0.5">Agrega, edita o elimina las preguntas y respuestas comunes para resolver las dudas de nuevos alumnos.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="cfg-faqSectionEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" id="cfg-faqSectionEnabled" class="sr-only peer" checked onchange="updateSectionToggleBadge('cfg-faqSectionEnabled', this.checked)">
+                  <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-400"></div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Encabezados de FAQ -->
+            <div class="p-4 bg-slate-900/40 rounded-xl border border-slate-800/80 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Título de Sección</label>
+                  <input type="text" id="cfg-faqTitle" placeholder="Preguntas Frecuentes" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Subtítulo</label>
+                  <input type="text" id="cfg-faqSubtitle" placeholder="Todo lo que necesitas saber antes de tu primera clase..." class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs focus:border-amber-400 focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- Lista Dinámica de Preguntas y Respuestas -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Preguntas y Respuestas:</span>
+                <button type="button" onclick="addAdminFaqItem()" class="px-3 py-1.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/40 text-xs font-bold transition-all flex items-center gap-1 cursor-pointer">
+                  <span>➕</span> Agregar Pregunta
+                </button>
+              </div>
+
+              <div id="admin-faq-container" class="space-y-4">
+                <!-- Inyectado dinámicamente -->
+              </div>
+
+              <div class="pt-2">
+                <button type="button" onclick="addAdminFaqItem()" class="w-full py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-850 text-slate-300 hover:text-amber-300 border border-dashed border-slate-700 hover:border-amber-400/50 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer">
+                  <span>➕</span> Agregar otra pregunta frecuente
                 </button>
               </div>
             </div>
@@ -1735,6 +1857,12 @@ function pureSha256(ascii) {
       if (tabId === "testimonials" && typeof renderAdminTestimonialsStudio === "function") {
         renderAdminTestimonialsStudio();
       }
+      if (tabId === "mochila" && typeof renderAdminMochilaStudio === "function") {
+        renderAdminMochilaStudio();
+      }
+      if (tabId === "faq" && typeof renderAdminFaqStudio === "function") {
+        renderAdminFaqStudio();
+      }
       if (tabId === "teacher" && typeof updateTeacherPhotoPreview === "function") {
         updateTeacherPhotoPreview();
       }
@@ -2337,6 +2465,40 @@ function pureSha256(ascii) {
         faqSectionCheck.checked = (cfg.faqSectionEnabled !== false);
         updateSectionToggleBadge("cfg-faqSectionEnabled", faqSectionCheck.checked);
       }
+      setVal("cfg-faqTitle", cfg.faqTitle || "Preguntas Frecuentes");
+      setVal("cfg-faqSubtitle", cfg.faqSubtitle || "Todo lo que necesitas saber antes de tu primera clase en Ritmo Salsero.");
+      if (Array.isArray(cfg.faqItems) && cfg.faqItems.length > 0) {
+        adminFaqList = JSON.parse(JSON.stringify(cfg.faqItems));
+      } else {
+        adminFaqList = [
+          { question: "¿Necesito llevar pareja para poder tomar la clase?", answer: "<strong>¡No es necesario!</strong> Gran parte de nuestros alumnos llegan solos. Durante la clase realizamos rotación constante de parejas, lo que te permite aprender a guiar o seguir a diferentes personas, acelerando tu aprendizaje social." },
+          { question: "Nunca he bailado en mi vida y no tengo ritmo, ¿puedo entrar?", answer: "<strong>¡Totalmente!</strong> Las clases de <em>Salsa Principiantes</em> (Martes y Viernes a las 7:00 PM) están diseñadas específicamente para personas desde cero absoluto. Te enseñamos a contar la música y soltar el cuerpo paso a paso con paciencia." },
+          { question: "¿Qué ropa y calzado debo llevar?", answer: "Ropa cómoda y fresca (pants, jeans flexibles o ropa deportiva). En cuanto a calzado, tenis o zapatos con suela lisa que no se trabe en el piso de duela para cuidar tus rodillas al girar." },
+          { question: "¿Qué días hay clase de Cumbia?", answer: "Nuestras clases de <strong>Cumbia Intermedio</strong> se imparten los <strong>Lunes y Viernes de 8:00 PM a 9:00 PM</strong>." }
+        ];
+      }
+      if (typeof renderAdminFaqStudio === "function") renderAdminFaqStudio();
+
+      // Mochila del Alumno
+      const mochilaSectionCheck = document.getElementById("cfg-mochilaSectionEnabled");
+      if (mochilaSectionCheck) {
+        mochilaSectionCheck.checked = (cfg.mochilaSectionEnabled !== false);
+        updateSectionToggleBadge("cfg-mochilaSectionEnabled", mochilaSectionCheck.checked);
+      }
+      setVal("cfg-mochilaBadge", cfg.mochilaBadge || "Guía Práctica • Tu Primera Clase");
+      setVal("cfg-mochilaTitle", cfg.mochilaTitle || "La Mochila del Alumno Salsero");
+      if (Array.isArray(cfg.mochilaItems) && cfg.mochilaItems.length > 0) {
+        adminMochilaList = JSON.parse(JSON.stringify(cfg.mochilaItems));
+      } else {
+        adminMochilaList = [
+          { icon: "👟", title: "Calzado con suela lisa o tenis", desc: "Cuida tus rodillas y tobillos al girar sobre el piso de duela. Evita suelas muy adherentes." },
+          { icon: "👕", title: "Ropa cómoda y fresca", desc: "Pants, leggings, jeans flexibles o playera ligera que te permitan moverte con soltura." },
+          { icon: "💧", title: "Botella de agua personal", desc: "La hidratación es clave. ¡Las clases de salsa y cumbia son un excelente ejercicio aeróbico!" },
+          { icon: "🧖", title: "Toallita quita-sudor con ritmo", desc: "Porque entre tantas vueltas y sabor vas a sudar la camiseta. Te mantendrá fresco para brillar en la siguiente pieza." },
+          { icon: "🎟️", title: "Tu pase o registro de asistencia", desc: "Para confirmar tu lugar y registrar tu entrada directamente en la recepción de Casa de Cultura Neteotiloyan al llegar." }
+        ];
+      }
+      if (typeof renderAdminMochilaStudio === "function") renderAdminMochilaStudio();
       setVal("cfg-venueName", cfg.venueName || "Casa de Cultura Neteotiloyan");
       setVal("cfg-venueQuote", cfg.venueQuote || "Son los mejores");
       setVal("cfg-copyrightYear", cfg.copyrightYear || "2026");
@@ -2481,6 +2643,15 @@ function pureSha256(ascii) {
         // Sede y FAQ
         venueSectionEnabled: document.getElementById("cfg-venueSectionEnabled") ? document.getElementById("cfg-venueSectionEnabled").checked : true,
         faqSectionEnabled: document.getElementById("cfg-faqSectionEnabled") ? document.getElementById("cfg-faqSectionEnabled").checked : true,
+        faqTitle: getVal("cfg-faqTitle", "Preguntas Frecuentes"),
+        faqSubtitle: getVal("cfg-faqSubtitle", "Todo lo que necesitas saber antes de tu primera clase en Ritmo Salsero."),
+        faqItems: (adminFaqList && adminFaqList.length > 0) ? adminFaqList : (current.faqItems || []),
+
+        // Mochila del Alumno
+        mochilaSectionEnabled: document.getElementById("cfg-mochilaSectionEnabled") ? document.getElementById("cfg-mochilaSectionEnabled").checked : true,
+        mochilaBadge: getVal("cfg-mochilaBadge", "Guía Práctica • Tu Primera Clase"),
+        mochilaTitle: getVal("cfg-mochilaTitle", "La Mochila del Alumno Salsero"),
+        mochilaItems: (adminMochilaList && adminMochilaList.length > 0) ? adminMochilaList : (current.mochilaItems || []),
 
         // Precios
         pricingSectionEnabled: document.getElementById("cfg-pricingSectionEnabled") ? document.getElementById("cfg-pricingSectionEnabled").checked : true,
@@ -3571,6 +3742,150 @@ function pureSha256(ascii) {
     function updateAdminTestimonialField(idx, field, val) {
       if (!adminTestimonialsList || !adminTestimonialsList[idx]) return;
       adminTestimonialsList[idx][field] = val;
+    }
+
+    // ==========================================
+    // STUDIO: MOCHILA DEL ALUMNO
+    // ==========================================
+    let adminMochilaList = [];
+
+    function renderAdminMochilaStudio() {
+      const container = document.getElementById("admin-mochila-container");
+      if (!container) return;
+
+      if (!adminMochilaList || adminMochilaList.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center text-slate-400 border border-dashed border-slate-800 rounded-xl">
+            No hay elementos en la mochila. Pulsa "Agregar Elemento" para comenzar.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = adminMochilaList.map((item, idx) => {
+        const iconVal = escapeHtml(item.icon || "🎒");
+        const titleVal = escapeHtml(item.title || "");
+        const descVal = escapeHtml(item.desc || "");
+
+        return `
+          <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-3 relative group">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+              <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                <span>#${idx + 1}</span>
+                <span>Elemento del Checklist</span>
+              </span>
+              <button type="button" onclick="removeAdminMochilaItem(${idx})" class="text-slate-400 hover:text-rose-400 text-xs p-1 rounded hover:bg-rose-500/10 transition-colors cursor-pointer" title="Eliminar este elemento">
+                🗑️ Eliminar
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+              <div class="sm:col-span-1">
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Icono / Emoji</label>
+                <input type="text" value="${iconVal}" maxlength="4" oninput="updateAdminMochilaField(${idx}, 'icon', this.value)" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-base text-center focus:border-amber-400 focus:outline-none">
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-slate-400 mb-1">Título del Elemento</label>
+                <input type="text" value="${titleVal}" oninput="updateAdminMochilaField(${idx}, 'title', this.value)" placeholder="Ej: Calzado con suela lisa" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Descripción / Recomendación</label>
+              <textarea rows="2" oninput="updateAdminMochilaField(${idx}, 'desc', this.value)" placeholder="Explica por qué es importante llevarlo..." class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none leading-relaxed">${descVal}</textarea>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addAdminMochilaItem() {
+      if (!adminMochilaList) adminMochilaList = [];
+      adminMochilaList.push({
+        icon: "🎒",
+        title: "Nuevo elemento",
+        desc: "Recomendación para la clase de baile."
+      });
+      renderAdminMochilaStudio();
+    }
+
+    function removeAdminMochilaItem(idx) {
+      if (!adminMochilaList) return;
+      adminMochilaList.splice(idx, 1);
+      renderAdminMochilaStudio();
+    }
+
+    function updateAdminMochilaField(idx, field, val) {
+      if (!adminMochilaList || !adminMochilaList[idx]) return;
+      adminMochilaList[idx][field] = val;
+    }
+
+    // ==========================================
+    // STUDIO: PREGUNTAS FRECUENTES (FAQ)
+    // ==========================================
+    let adminFaqList = [];
+
+    function renderAdminFaqStudio() {
+      const container = document.getElementById("admin-faq-container");
+      if (!container) return;
+
+      if (!adminFaqList || adminFaqList.length === 0) {
+        container.innerHTML = `
+          <div class="p-6 text-center text-slate-400 border border-dashed border-slate-800 rounded-xl">
+            No hay preguntas frecuentes. Pulsa "Agregar Pregunta" para añadir una.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = adminFaqList.map((item, idx) => {
+        const qVal = escapeHtml(item.question || "");
+        const aVal = escapeHtml(item.answer || "");
+
+        return `
+          <div class="p-4 rounded-xl bg-slate-900/70 border border-slate-800 space-y-3 relative group">
+            <div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+              <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                <span>#${idx + 1}</span>
+                <span>Pregunta Frecuente</span>
+              </span>
+              <button type="button" onclick="removeAdminFaqItem(${idx})" class="text-slate-400 hover:text-rose-400 text-xs p-1 rounded hover:bg-rose-500/10 transition-colors cursor-pointer" title="Eliminar esta pregunta">
+                🗑️ Eliminar
+              </button>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Pregunta (Título)</label>
+              <input type="text" value="${qVal}" oninput="updateAdminFaqField(${idx}, 'question', this.value)" placeholder="Ej: ¿Necesito llevar pareja?" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs font-semibold focus:border-amber-400 focus:outline-none">
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-400 mb-1">Respuesta (Admite formato con &lt;strong&gt;, &lt;em&gt;)</label>
+              <textarea rows="3" oninput="updateAdminFaqField(${idx}, 'answer', this.value)" placeholder="Escribe la respuesta detallada..." class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none leading-relaxed">${aVal}</textarea>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addAdminFaqItem() {
+      if (!adminFaqList) adminFaqList = [];
+      adminFaqList.push({
+        question: "¿Nueva pregunta frecuente?",
+        answer: "Respuesta clara y orientadora para los alumnos."
+      });
+      renderAdminFaqStudio();
+    }
+
+    function removeAdminFaqItem(idx) {
+      if (!adminFaqList) return;
+      adminFaqList.splice(idx, 1);
+      renderAdminFaqStudio();
+    }
+
+    function updateAdminFaqField(idx, field, val) {
+      if (!adminFaqList || !adminFaqList[idx]) return;
+      adminFaqList[idx][field] = val;
     }
 
   </script>

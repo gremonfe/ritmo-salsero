@@ -55,6 +55,58 @@ const DEFAULT_SITE_CONFIG = {
   // Sede, FAQ y Visibilidad
   venueSectionEnabled: true,
   faqSectionEnabled: true,
+  faqTitle: "Preguntas Frecuentes",
+  faqSubtitle: "Todo lo que necesitas saber antes de tu primera clase en Ritmo Salsero.",
+  faqItems: [
+    {
+      question: "¿Necesito llevar pareja para poder tomar la clase?",
+      answer: "<strong>¡No es necesario!</strong> Gran parte de nuestros alumnos llegan solos. Durante la clase realizamos rotación constante de parejas, lo que te permite aprender a guiar o seguir a diferentes personas, acelerando tu aprendizaje social."
+    },
+    {
+      question: "Nunca he bailado en mi vida y no tengo ritmo, ¿puedo entrar?",
+      answer: "<strong>¡Totalmente!</strong> Las clases de <em>Salsa Principiantes</em> (Martes y Viernes a las 7:00 PM) están diseñadas específicamente para personas desde cero absoluto. Te enseñamos a contar la música y soltar el cuerpo paso a paso con paciencia."
+    },
+    {
+      question: "¿Qué ropa y calzado debo llevar?",
+      answer: "Ropa cómoda y fresca (pants, jeans flexibles o ropa deportiva). En cuanto a calzado, tenis o zapatos con suela lisa que no se trabe en el piso de duela para cuidar tus rodillas al girar."
+    },
+    {
+      question: "¿Qué días hay clase de Cumbia?",
+      answer: "Nuestras clases de <strong>Cumbia Intermedio</strong> se imparten los <strong>Lunes y Viernes de 8:00 PM a 9:00 PM</strong>."
+    }
+  ],
+
+  // Mochila del Alumno
+  mochilaSectionEnabled: true,
+  mochilaBadge: "Guía Práctica • Tu Primera Clase",
+  mochilaTitle: "La Mochila del Alumno Salsero",
+  mochilaItems: [
+    {
+      icon: "👟",
+      title: "Calzado con suela lisa o tenis",
+      desc: "Cuida tus rodillas y tobillos al girar sobre el piso de duela. Evita suelas muy adherentes."
+    },
+    {
+      icon: "👕",
+      title: "Ropa cómoda y fresca",
+      desc: "Pants, leggings, jeans flexibles o playera ligera que te permitan moverte con soltura."
+    },
+    {
+      icon: "💧",
+      title: "Botella de agua personal",
+      desc: "La hidratación es clave. ¡Las clases de salsa y cumbia son un excelente ejercicio aeróbico!"
+    },
+    {
+      icon: "🧖",
+      title: "Toallita quita-sudor con ritmo",
+      desc: "Porque entre tantas vueltas y sabor vas a sudar la camiseta. Te mantendrá fresco para brillar en la siguiente pieza."
+    },
+    {
+      icon: "🎟️",
+      title: "Tu pase o registro de asistencia",
+      desc: "Para confirmar tu lugar y registrar tu entrada directamente en la recepción de Casa de Cultura Neteotiloyan al llegar."
+    }
+  ],
 
   // 1. Identidad & Logotipo
   brandName: "RITMO SALSERO",
@@ -935,12 +987,99 @@ function applySiteConfigToDOM(config = null) {
     el.style.display = isVenueEnabled ? "" : "none";
   });
 
-  // 16. Sección Preguntas Frecuentes (FAQ)
+  // 16. Mochila del Alumno Dinámica
+  const mochilaCard = document.getElementById("mochila-salsera-card");
+  const isMochilaEnabled = (cfg.mochilaSectionEnabled !== false);
+  if (mochilaCard) {
+    if (isMochilaEnabled) {
+      mochilaCard.classList.remove("hidden");
+      mochilaCard.style.display = "";
+
+      const mBadge = document.getElementById("mochila-badge-text");
+      if (mBadge && cfg.mochilaBadge) mBadge.textContent = cfg.mochilaBadge;
+
+      const mTitle = document.getElementById("mochila-title-text");
+      if (mTitle && cfg.mochilaTitle) mTitle.textContent = cfg.mochilaTitle;
+
+      const mochilaContainer = document.getElementById("mochila-items-container");
+      if (mochilaContainer && Array.isArray(cfg.mochilaItems) && cfg.mochilaItems.length > 0) {
+        const isSingleOdd = cfg.mochilaItems.length % 2 !== 0;
+        mochilaContainer.innerHTML = cfg.mochilaItems.map((item, idx) => {
+          const num = idx + 1;
+          const isLastOdd = isSingleOdd && idx === cfg.mochilaItems.length - 1;
+          const iconStr = sanitizeHtml(item.icon || "🎒");
+          const titleStr = sanitizeHtml(item.title || "Elemento");
+          const descStr = sanitizeHtml(item.desc || "");
+          const colSpanClass = isLastOdd ? "sm:col-span-2" : "";
+
+          return `
+            <label class="mochila-item-label ${colSpanClass} flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-900/90 border border-white/[0.08] hover:border-amber-500/40 transition-all cursor-pointer select-none group" id="mochila-box-${num}">
+              <input type="checkbox" id="mochila-check-${num}" onchange="toggleMochilaItem(${num})" class="w-5 h-5 rounded mt-0.5 accent-amber-400 cursor-pointer shrink-0">
+              <div class="text-left">
+                <span class="block text-xs font-bold text-white group-hover:text-amber-200 transition-colors flex items-center gap-1.5">
+                  <span>${iconStr}</span> ${titleStr}
+                </span>
+                <span class="block text-[11px] text-slate-400 leading-snug mt-0.5">
+                  ${descStr}
+                </span>
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        if (typeof initMochilaChecklist === "function") {
+          initMochilaChecklist();
+        }
+      }
+    } else {
+      mochilaCard.classList.add("hidden");
+      mochilaCard.style.display = "none";
+    }
+  }
+
+  // 17. Sección Preguntas Frecuentes (FAQ) Dinámicas
   const faqSection = document.getElementById("faq");
+  const isFaqEnabled = (cfg.faqSectionEnabled !== false);
   if (faqSection) {
-    if (cfg.faqSectionEnabled !== false) {
+    if (isFaqEnabled) {
       faqSection.classList.remove("hidden");
       faqSection.style.display = "";
+
+      const faqTitleEl = document.getElementById("faq-title-heading");
+      if (faqTitleEl && cfg.faqTitle) {
+        if (cfg.faqTitle.includes("Frecuentes")) {
+          faqTitleEl.innerHTML = cfg.faqTitle.replace("Frecuentes", '<span class="gold-gradient-text">Frecuentes</span>');
+        } else {
+          faqTitleEl.textContent = cfg.faqTitle;
+        }
+      }
+
+      const faqSubEl = document.getElementById("faq-subtitle-text");
+      if (faqSubEl && cfg.faqSubtitle) {
+        faqSubEl.textContent = cfg.faqSubtitle;
+      }
+
+      const faqContainer = document.getElementById("faq-accordion-container");
+      if (faqContainer && Array.isArray(cfg.faqItems) && cfg.faqItems.length > 0) {
+        faqContainer.innerHTML = cfg.faqItems.map((item, idx) => {
+          const qStr = sanitizeHtml(item.question || "");
+          let aStr = (item.answer || "")
+            .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
+            .replace(/on\w+="[^"]*"/g, "");
+
+          return `
+            <details class="glass-panel rounded-xl p-4 sm:p-5 border border-slate-800 group" ${idx === 0 ? "open" : ""}>
+              <summary class="font-semibold text-white cursor-pointer list-none flex items-center justify-between">
+                <span>${qStr}</span>
+                <span class="theme-accent-text font-bold group-open:rotate-180 transition-transform">▼</span>
+              </summary>
+              <p class="text-slate-300 text-sm mt-3 pt-3 border-t border-slate-800 leading-relaxed">
+                ${aStr}
+              </p>
+            </details>
+          `;
+        }).join("");
+      }
     } else {
       faqSection.classList.add("hidden");
       faqSection.style.display = "none";

@@ -172,7 +172,57 @@
     }
   ],
   "venueSectionEnabled": true,
+  "mochilaSectionEnabled": true,
+  "mochilaBadge": "Guía Práctica • Tu Primera Clase",
+  "mochilaTitle": "La Mochila del Alumno Salsero",
+  "mochilaItems": [
+    {
+      "icon": "👟",
+      "title": "Calzado con suela lisa o tenis",
+      "desc": "Cuida tus rodillas y tobillos al girar sobre el piso de duela. Evita suelas muy adherentes."
+    },
+    {
+      "icon": "👕",
+      "title": "Ropa cómoda y fresca",
+      "desc": "Pants, leggings, jeans flexibles o playera ligera que te permitan moverte con soltura."
+    },
+    {
+      "icon": "💧",
+      "title": "Botella de agua personal",
+      "desc": "La hidratación es clave. ¡Las clases de salsa y cumbia son un excelente ejercicio aeróbico!"
+    },
+    {
+      "icon": "🧖",
+      "title": "Toallita quita-sudor con ritmo",
+      "desc": "Porque entre tantas vueltas y sabor vas a sudar la camiseta. Te mantendrá fresco para brillar en la siguiente pieza."
+    },
+    {
+      "icon": "🎟️",
+      "title": "Tu pase o registro de asistencia",
+      "desc": "Para confirmar tu lugar y registrar tu entrada directamente en la recepción de Casa de Cultura Neteotiloyan al llegar."
+    }
+  ],
   "faqSectionEnabled": true,
+  "faqTitle": "Preguntas Frecuentes",
+  "faqSubtitle": "Todo lo que necesitas saber antes de tu primera clase en Ritmo Salsero.",
+  "faqItems": [
+    {
+      "question": "¿Necesito llevar pareja para poder tomar la clase?",
+      "answer": "<strong>¡No es necesario!</strong> Gran parte de nuestros alumnos llegan solos. Durante la clase realizamos rotación constante de parejas, lo que te permite aprender a guiar o seguir a diferentes personas, acelerando tu aprendizaje social."
+    },
+    {
+      "question": "Nunca he bailado en mi vida y no tengo ritmo, ¿puedo entrar?",
+      "answer": "<strong>¡Totalmente!</strong> Las clases de <em>Salsa Principiantes</em> (Martes y Viernes a las 7:00 PM) están diseñadas específicamente para personas desde cero absoluto. Te enseñamos a contar la música y soltar el cuerpo paso a paso con paciencia."
+    },
+    {
+      "question": "¿Qué ropa y calzado debo llevar?",
+      "answer": "Ropa cómoda y fresca (pants, jeans flexibles o ropa deportiva). En cuanto a calzado, tenis o zapatos con suela lisa que no se trabe en el piso de duela para cuidar tus rodillas al girar."
+    },
+    {
+      "question": "¿Qué días hay clase de Cumbia?",
+      "answer": "Nuestras clases de <strong>Cumbia Intermedio</strong> se imparten los <strong>Lunes y Viernes de 8:00 PM a 9:00 PM</strong>."
+    }
+  ],
   "chatbotEnabled": true,
   "digitalPassEnabled": false,
   "bannerType": "info"

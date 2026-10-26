@@ -2718,18 +2718,28 @@ window.copyInviteFriendMessage = copyInviteFriendMessage;
  */
 const MOCHILA_STORAGE_KEY = "ritmo_mochila_checklist";
 
+function getMochilaTotalItems() {
+  const container = document.getElementById("mochila-items-container");
+  if (container) {
+    const items = container.querySelectorAll(".mochila-item-label");
+    if (items.length > 0) return items.length;
+  }
+  return 5;
+}
+
 function getMochilaState() {
+  const total = getMochilaTotalItems();
   try {
     const raw = localStorage.getItem(MOCHILA_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        while (parsed.length < 5) parsed.push(false);
-        return parsed.slice(0, 5);
+        while (parsed.length < total) parsed.push(false);
+        return parsed.slice(0, total);
       }
     }
   } catch (e) {}
-  return [false, false, false, false, false];
+  return new Array(total).fill(false);
 }
 
 function saveMochilaState(state) {
@@ -2774,14 +2784,14 @@ function updateMochilaItemStyle(itemNum, isChecked) {
 }
 
 function renderMochilaProgress(state, animateToast = false) {
+  const total = getMochilaTotalItems();
   const count = state.filter(Boolean).length;
-  const total = 5;
-  const pct = Math.round((count / total) * 100);
+  const pct = total > 0 ? Math.round((count / total) * 100) : 0;
 
   const badge = document.getElementById("mochila-counter-badge");
   if (badge) {
     badge.textContent = `${count} de ${total} listos`;
-    if (count === total) {
+    if (count === total && total > 0) {
       badge.className = "px-3 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm transition-all";
     } else {
       badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-sm transition-all";
@@ -2791,7 +2801,7 @@ function renderMochilaProgress(state, animateToast = false) {
   const bar = document.getElementById("mochila-progress-bar");
   if (bar) {
     bar.style.width = `${pct}%`;
-    if (count === total) {
+    if (count === total && total > 0) {
       bar.className = "h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-300";
     } else {
       bar.className = "h-full rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-300 transition-all duration-300";
@@ -2800,7 +2810,7 @@ function renderMochilaProgress(state, animateToast = false) {
 
   const successBanner = document.getElementById("mochila-success-banner");
   if (successBanner) {
-    if (count === total) {
+    if (count === total && total > 0) {
       successBanner.style.display = "block";
       if (animateToast && typeof showToastNotification === "function") {
         showToastNotification("🎒 ¡Mochila lista al 100%! Te esperamos hoy en clase.");
