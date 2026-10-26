@@ -511,14 +511,14 @@ function renderMobileDayCards(initialActiveDay) {
         const theme = THEME_STYLES[c.theme] || THEME_STYLES.blue;
 
         slidesHtml += `
-          <div class="mobile-class-card glass-panel p-3.5 sm:p-4 rounded-xl border ${theme.border} ${theme.bg} transition-all relative shadow-md" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
+          <div class="mobile-class-card glass-panel p-3 sm:p-4 rounded-xl border ${theme.border} ${theme.bg} transition-all relative shadow-md" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
             <!-- Cabecera de Tarjeta: Horario y Nivel -->
             <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-white/[0.08]">
-              <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm text-white">
+              <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm text-white whitespace-nowrap">
                 <span class="w-2 h-2 rounded-full theme-accent-bg shrink-0"></span>
                 <span class="tracking-wide">⏰ ${slot.time}</span>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${theme.badgeBg}">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${theme.badgeBg} shrink-0">
                 ${c.badge || c.level}
               </span>
             </div>
