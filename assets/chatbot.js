@@ -834,9 +834,26 @@
   };
 
   // Inicialización automática
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", injectChatbotDOM);
-  } else {
+  function onReady() {
     injectChatbotDOM();
+    try {
+      const url = window.location.href;
+      if (url.includes("chat=horarios") || url.includes("#chat-horarios")) {
+        setTimeout(() => {
+          toggleChatWindow(true);
+          showScheduleFlowDirect();
+        }, 400);
+      } else if (url.includes("chat=open") || url.includes("#chat")) {
+        setTimeout(() => {
+          toggleChatWindow(true);
+        }, 400);
+      }
+    } catch (e) {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", onReady);
+  } else {
+    onReady();
   }
 })();
