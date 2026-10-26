@@ -503,7 +503,7 @@ function renderMobileDayCards(initialActiveDay) {
       `;
     } else {
       slidesHtml += `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
       `;
 
       dayData.classes.forEach(c => {
@@ -511,25 +511,31 @@ function renderMobileDayCards(initialActiveDay) {
         const theme = THEME_STYLES[c.theme] || THEME_STYLES.blue;
 
         slidesHtml += `
-          <div class="mobile-class-card glass-panel p-3 sm:p-4 rounded-xl border ${theme.border} ${theme.bg} transition-all relative shadow-md" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
-            <!-- Cabecera de Tarjeta: Horario y Nivel -->
-            <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-white/[0.08]">
-              <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm text-white whitespace-nowrap">
-                <span class="w-2 h-2 rounded-full theme-accent-bg shrink-0"></span>
-                <span class="tracking-wide">⏰ ${slot.time}</span>
+          <div class="mobile-class-card glass-panel p-4 rounded-2xl border ${theme.border} ${theme.bg} transition-all relative shadow-lg flex flex-col gap-2.5" data-class="${c.type}" data-title="${c.title}" data-level="${c.level}" data-badge="${c.badge || ''}">
+            <!-- Fila 1: Horario a la izquierda y Nivel a la derecha -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 font-bold text-xs sm:text-sm text-amber-300 whitespace-nowrap">
+                <span>⏰</span>
+                <span class="tracking-wide">${slot.time}</span>
               </div>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${theme.badgeBg} shrink-0">
+              <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${theme.badgeBg} shrink-0">
                 ${c.badge || c.level}
               </span>
             </div>
 
-            <!-- Ritmo, Nivel e Icono -->
-            <div class="flex items-center justify-between gap-3">
+            <!-- Fila 2: Título del Ritmo e Ícono -->
+            <div class="border-t border-white/[0.08] pt-2 flex items-center justify-between gap-3">
               <div>
-                <h4 class="font-serif-title font-extrabold text-base sm:text-lg text-white tracking-tight leading-snug">${c.title}</h4>
-                <p class="text-[11px] text-slate-300 font-medium mt-0.5">${c.level}</p>
+                <h4 class="font-serif-title font-extrabold text-lg text-white tracking-wide leading-tight">
+                  ${c.title}
+                </h4>
+                <p class="text-xs text-slate-300 font-medium mt-0.5">
+                  ${c.level}
+                </p>
               </div>
-              <span class="text-xl sm:text-2xl p-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] shrink-0 leading-none">${c.icon || "💃"}</span>
+              <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/[0.1] flex items-center justify-center text-xl shrink-0 shadow-sm">
+                ${c.icon || "💃"}
+              </div>
             </div>
           </div>
         `;
