@@ -2580,4 +2580,234 @@ function initCloudScheduleSync() {
 document.addEventListener("DOMContentLoaded", () => {
   renderAllScheduleComponents();
   initCloudScheduleSync();
+  initMochilaChecklist();
 });
+
+/**
+ * ========================================================
+ * SISTEMA VIRAL DE INVITACIÓN POR WHATSAPP (OPCIÓN 1)
+ * ========================================================
+ */
+let currentInviteRelation = 'pareja';
+
+function getInviteMessageText(relation, name) {
+  const cleanName = (name || '').trim();
+  const nameGreeting = cleanName ? `¡Hola ${cleanName}!` : '¡Hola!';
+  const siteUrl = (typeof window !== "undefined" && window.location.origin && window.location.origin.includes('http'))
+    ? window.location.origin 
+    : 'https://ritmo-salsero.web.app';
+
+  if (relation === 'pareja') {
+    return `${nameGreeting} ❤️ Oye, estuve viendo y quiero que entremos juntos a las clases de Salsa y Cumbia en Casa de Cultura Neteotiloyan con Ritmo Salsero 💃🕺.\n\n¡Nos la vamos a pasar increíble y además hay paquete especial para parejas! ¿Vamos esta semana? Mira los horarios y detalles aquí:\n👉 ${siteUrl}`;
+  } else if (relation === 'familiar') {
+    return `${nameGreeting} 🌟 Oye, me enteré de las clases de Salsa y Cumbia en Casa de Cultura Neteotiloyan con Ritmo Salsero 💃🕺 y pensé que nos encantaría ir juntos/as.\n\nEstá genial para convivir y divertirnos. ¿Nos animamos esta semana? Aquí puedes ver toda la información:\n👉 ${siteUrl}`;
+  } else {
+    // amigo / amiga
+    return `${nameGreeting} 👋 Oye, me acordé de ti: quiero entrar a las clases de Salsa y Cumbia en Casa de Cultura Neteotiloyan con Ritmo Salsero 💃🕺 y quiero que me acompañes.\n\nEmpiezan desde cero y tienen un ambiente súper amigable. ¿Te animas a ir esta semana? Checa los horarios aquí:\n👉 ${siteUrl}`;
+  }
+}
+
+function openInviteFriendModal(presetRelation = null) {
+  const modal = document.getElementById("invite-friend-modal");
+  if (!modal) return;
+
+  if (presetRelation && ['pareja', 'amigo', 'familiar'].includes(presetRelation)) {
+    setInviteRelation(presetRelation);
+  } else {
+    updateInviteChipsUI();
+  }
+
+  updateInviteFriendPreview();
+  modal.style.zIndex = "99999";
+  modal.style.display = "flex";
+  modal.classList.remove("hidden");
+}
+
+function closeInviteFriendModal() {
+  const modal = document.getElementById("invite-friend-modal");
+  if (modal) {
+    modal.style.display = "none";
+    modal.classList.add("hidden");
+  }
+}
+
+function setInviteRelation(rel) {
+  currentInviteRelation = rel;
+  updateInviteChipsUI();
+  updateInviteFriendPreview();
+}
+
+function updateInviteChipsUI() {
+  const chips = document.querySelectorAll(".invite-rel-btn");
+  chips.forEach(chip => {
+    const rel = chip.getAttribute("data-rel");
+    if (rel === currentInviteRelation) {
+      chip.className = "invite-rel-btn px-2.5 py-2 rounded-xl text-xs font-semibold border transition-all text-center flex flex-col items-center gap-1 bg-amber-500/20 border-amber-400 text-amber-200 shadow-sm cursor-pointer";
+    } else {
+      chip.className = "invite-rel-btn px-2.5 py-2 rounded-xl text-xs font-semibold border transition-all text-center flex flex-col items-center gap-1 bg-white/[0.04] border-white/[0.1] text-slate-300 hover:text-white hover:bg-white/[0.08] cursor-pointer";
+    }
+  });
+}
+
+function updateInviteFriendPreview() {
+  const input = document.getElementById("invite-friend-name");
+  const name = input ? input.value : "";
+  const preview = document.getElementById("invite-preview-text");
+  const msg = getInviteMessageText(currentInviteRelation, name);
+  if (preview) {
+    preview.textContent = msg;
+  }
+}
+
+function sendFriendInviteWhatsApp() {
+  const input = document.getElementById("invite-friend-name");
+  const name = input ? input.value : "";
+  const msg = getInviteMessageText(currentInviteRelation, name);
+  const waUrl = "https://wa.me/?text=" + encodeURIComponent(msg);
+  window.open(waUrl, "_blank");
+  closeInviteFriendModal();
+}
+
+function copyInviteFriendMessage() {
+  const input = document.getElementById("invite-friend-name");
+  const name = input ? input.value : "";
+  const msg = getInviteMessageText(currentInviteRelation, name);
+
+  function notifyCopied() {
+    const lbl = document.getElementById("btn-copy-invite-label");
+    if (lbl) {
+      const orig = lbl.textContent;
+      lbl.textContent = "¡Copiado al portapapeles! ✓";
+      setTimeout(() => { lbl.textContent = orig; }, 2500);
+    }
+    if (typeof showToastNotification === "function") {
+      showToastNotification("📋 Mensaje de invitación copiado.");
+    }
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(notifyCopied).catch(() => fallbackInviteCopy(msg, notifyCopied));
+  } else {
+    fallbackInviteCopy(msg, notifyCopied);
+  }
+}
+
+function fallbackInviteCopy(text, callback) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    if (callback) callback();
+  } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+window.openInviteFriendModal = openInviteFriendModal;
+window.closeInviteFriendModal = closeInviteFriendModal;
+window.setInviteRelation = setInviteRelation;
+window.updateInviteFriendPreview = updateInviteFriendPreview;
+window.sendFriendInviteWhatsApp = sendFriendInviteWhatsApp;
+window.copyInviteFriendMessage = copyInviteFriendMessage;
+
+/**
+ * ========================================================
+ * MOCHILA DEL ALUMNO (CHECKLIST INTERACTIVO - OPCIÓN 4)
+ * ========================================================
+ */
+const MOCHILA_STORAGE_KEY = "ritmo_mochila_checklist";
+
+function getMochilaState() {
+  try {
+    const raw = localStorage.getItem(MOCHILA_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length === 4) return parsed;
+    }
+  } catch (e) {}
+  return [false, false, false, false];
+}
+
+function saveMochilaState(state) {
+  try {
+    localStorage.setItem(MOCHILA_STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function initMochilaChecklist() {
+  const card = document.getElementById("mochila-salsera-card");
+  if (!card) return;
+
+  const state = getMochilaState();
+  state.forEach((checked, idx) => {
+    const chk = document.getElementById(`mochila-check-${idx + 1}`);
+    if (chk) chk.checked = Boolean(checked);
+    updateMochilaItemStyle(idx + 1, Boolean(checked));
+  });
+  renderMochilaProgress(state, false);
+}
+
+function toggleMochilaItem(itemNum) {
+  const state = getMochilaState();
+  const chk = document.getElementById(`mochila-check-${itemNum}`);
+  const isChecked = chk ? chk.checked : false;
+  state[itemNum - 1] = isChecked;
+  saveMochilaState(state);
+  updateMochilaItemStyle(itemNum, isChecked);
+  renderMochilaProgress(state, true);
+}
+
+function updateMochilaItemStyle(itemNum, isChecked) {
+  const box = document.getElementById(`mochila-box-${itemNum}`);
+  if (!box) return;
+  if (isChecked) {
+    box.classList.add("bg-amber-500/10", "border-amber-500/50");
+    box.classList.remove("bg-slate-900/60", "border-white/[0.08]");
+  } else {
+    box.classList.remove("bg-amber-500/10", "border-amber-500/50");
+    box.classList.add("bg-slate-900/60", "border-white/[0.08]");
+  }
+}
+
+function renderMochilaProgress(state, animateToast = false) {
+  const count = state.filter(Boolean).length;
+  const total = 4;
+  const pct = Math.round((count / total) * 100);
+
+  const badge = document.getElementById("mochila-counter-badge");
+  if (badge) {
+    badge.textContent = `${count} de ${total} listos`;
+    if (count === total) {
+      badge.className = "px-3 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-sm transition-all";
+    } else {
+      badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-sm transition-all";
+    }
+  }
+
+  const bar = document.getElementById("mochila-progress-bar");
+  if (bar) {
+    bar.style.width = `${pct}%`;
+    if (count === total) {
+      bar.className = "h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-300";
+    } else {
+      bar.className = "h-full rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-300 transition-all duration-300";
+    }
+  }
+
+  const successBanner = document.getElementById("mochila-success-banner");
+  if (successBanner) {
+    if (count === total) {
+      successBanner.style.display = "block";
+      if (animateToast && typeof showToastNotification === "function") {
+        showToastNotification("🎒 ¡Mochila lista al 100%! Te esperamos hoy en clase.");
+      }
+    } else {
+      successBanner.style.display = "none";
+    }
+  }
+}
+
+window.initMochilaChecklist = initMochilaChecklist;
+window.toggleMochilaItem = toggleMochilaItem;
+

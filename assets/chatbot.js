@@ -336,7 +336,8 @@
       { icon: "💰", label: "Precios y Paquetes", action: () => showPricesFlow() },
       { icon: "📅", label: "Días y Horarios", action: () => showScheduleFlow() },
       { icon: "📍", label: "Ubicación en Teotihuacán", action: () => showLocationFlow() },
-      { icon: "👟", label: "¿Ocupo pareja o ropa especial?", action: () => showFaqFlow() }
+      { icon: "👟", label: "¿Ocupo pareja o ropa especial?", action: () => showFaqFlow() },
+      { icon: "👫", label: "¿Tienes con quién venir? Invítalo/a", action: () => showInviteFriendFlow() }
     ]);
   }
 
@@ -538,11 +539,50 @@
 
     botReply(html, true, () => {
       renderOptions([
+        { icon: "🎒", label: "Ver Mochila del Alumno (Checklist)", action: () => scrollToMochilaCard() },
+        { icon: "👫", label: "¿Tienes con quién venir? Invítalo/a", action: () => showInviteFriendFlow() },
         { icon: "🔥", label: "¡Me convencí! Quiero mi clase", primary: true, action: () => startLeadWizard() },
         { icon: "💰", label: "Ver Precios", action: () => showPricesFlow() },
         { icon: "↩️", label: "Menú Principal", action: () => showMainMenuOptions() }
       ]);
     });
+  }
+
+  // FLUJO: Invitar a Pareja o Amigo/a por WhatsApp
+  function showInviteFriendFlow() {
+    addMessage("user", "¿Tienes con quién venir? Invítalo/a");
+
+    const html = `
+      <p class="font-bold text-amber-300 mb-1.5">👫 ¡Bailar Acompañado es Más Divertido!</p>
+      <p class="text-xs text-slate-200 leading-relaxed mb-2">
+        ¿Quieres venir con tu pareja, un amigo/a o familiar? Diseñamos un generador de invitaciones para que le envíes un mensaje personalizado por WhatsApp con un solo clic.
+      </p>
+      <div class="p-2.5 rounded-xl bg-slate-900 border border-amber-500/30 text-xs text-slate-300 space-y-1 mb-2">
+        <p>• <strong>Mi Pareja:</strong> Mensaje cariñoso con paquete dúo.</p>
+        <p>• <strong>Amigo/a o Familiar:</strong> Invitación animada para no faltar.</p>
+      </div>
+    `;
+
+    botReply(html, true, () => {
+      renderOptions([
+        { icon: "📲", label: "Crear Invitación en WhatsApp", primary: true, action: () => {
+          if (typeof window.openInviteFriendModal === 'function') {
+            window.openInviteFriendModal();
+          }
+        }},
+        { icon: "💰", label: "Ver Paquetes en Pareja", action: () => showPricesFlow() },
+        { icon: "↩️", label: "Menú Principal", action: () => showMainMenuOptions() }
+      ]);
+    });
+  }
+
+  function scrollToMochilaCard() {
+    const el = document.getElementById("mochila-salsera-card");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("ring-2", "ring-amber-400");
+      setTimeout(() => el.classList.remove("ring-2", "ring-amber-400"), 2000);
+    }
   }
 
   // FLUJO ASISTIDO: WIZARD DE CALIFICACIÓN DE PROSPECTO (LEAD)
@@ -679,6 +719,18 @@
     addMessage("user", rawText);
     const query = rawText.toLowerCase().trim();
 
+    // 0. Invitar a Pareja, Amigo/a o Familiar (Viral WhatsApp)
+    if (query.includes("invit") || query.includes("amig") || query.includes("familiar") || query.includes("acompañ") || query.includes("acompana")) {
+      showInviteFriendFlowDirect();
+      return;
+    }
+
+    // 0.1 Mochila del Alumno / Checklist de qué llevar
+    if (query.includes("mochila") || query.includes("checklist") || query.includes("que llevar") || query.includes("qué llevar")) {
+      showMochilaFlowDirect();
+      return;
+    }
+
     // 1. Precios / Costos
     if (query.includes("precio") || query.includes("costo") || query.includes("cuanto") || query.includes("cuánto") || query.includes("vale") || query.includes("mensual") || query.includes("paquete") || query.includes("pago") || query.includes("inversion")) {
       showPricesFlowDirect();
@@ -814,8 +866,47 @@
 
     botReply(html, true, () => {
       renderOptions([
+        { icon: "🎒", label: "Mochila del Alumno (Checklist)", action: () => scrollToMochilaCard() },
+        { icon: "👫", label: "¿Tienes con quién venir? Invítalo/a", action: () => showInviteFriendFlow() },
         { icon: "🔥", label: "Probar mi primera clase", primary: true, action: () => startLeadWizard() },
         { icon: "💰", label: "Ver Precios", action: () => showPricesFlow() },
+        { icon: "↩️", label: "Menú Principal", action: () => showMainMenuOptions() }
+      ]);
+    });
+  }
+
+  function showInviteFriendFlowDirect() {
+    const html = `
+      <p class="font-bold text-amber-300 mb-1.5">👫 Invitación a Pareja o Amigos</p>
+      <p class="text-xs text-slate-200 mb-2">
+        Abre el generador para enviar una invitación personalizada por WhatsApp a tu pareja, amigo/a o familiar con un solo toque.
+      </p>
+    `;
+
+    botReply(html, true, () => {
+      renderOptions([
+        { icon: "📲", label: "Abrir Invitación WhatsApp", primary: true, action: () => {
+          if (typeof window.openInviteFriendModal === 'function') {
+            window.openInviteFriendModal();
+          }
+        }},
+        { icon: "↩️", label: "Menú Principal", action: () => showMainMenuOptions() }
+      ]);
+    });
+  }
+
+  function showMochilaFlowDirect() {
+    const html = `
+      <p class="font-bold text-amber-300 mb-1.5">🎒 Tu Mochila Salsera:</p>
+      <p class="text-xs text-slate-200 leading-relaxed mb-2">
+        Solo necesitas 4 cosas: calzado de suela lisa, ropa cómoda y fresca, botella de agua y tu cuota de clase o mensualidad.
+      </p>
+    `;
+
+    botReply(html, true, () => {
+      renderOptions([
+        { icon: "🎒", label: "Ver Checklist Interactivo", primary: true, action: () => scrollToMochilaCard() },
+        { icon: "🔥", label: "Apartar mi lugar", action: () => startLeadWizard() },
         { icon: "↩️", label: "Menú Principal", action: () => showMainMenuOptions() }
       ]);
     });
