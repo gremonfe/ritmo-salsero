@@ -64,13 +64,13 @@ const DEFAULT_SITE_CONFIG = {
   copyrightYear: "2026",
   activeLogoKey: "opcion4", // Por defecto: Opción 4: Sol (Oro)
 
-  // 2. Banner de Avisos & Clase Muestra
+  // 2. Banner de Avisos & Inscripciones
   bannerEnabled: true,
-  freeSampleClassEnabled: true,
-  bannerTextWithSample: "🎉 ¡Inscripciones abiertas este mes! Primera clase muestra GRATIS al registrarte por WhatsApp.",
+  freeSampleClassEnabled: false,
+  bannerTextWithSample: "🎉 ¡Inscripciones abiertas este mes! Consulta horarios e inscríbete por WhatsApp.",
   bannerTextWithoutSample: "🎉 ¡Inscripciones abiertas este mes! Consulta horarios e inscríbete por WhatsApp.",
-  bannerText: "🎉 ¡Inscripciones abiertas este mes! Primera clase muestra GRATIS al registrarte por WhatsApp.",
-  bannerBtnText: "¡Apartar Lugar!",
+  bannerText: "🎉 ¡Inscripciones abiertas este mes! Consulta horarios e inscríbete por WhatsApp.",
+  bannerBtnText: "¡Pedir Informes!",
   bannerBtnUrl: "#horarios",
 
   // 3. Hero Principal

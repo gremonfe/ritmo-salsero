@@ -88,9 +88,6 @@
           </div>
 
           <div class="flex items-center gap-1">
-            <a id="ritmo-chat-direct-wa" href="#" target="_blank" class="p-1.5 rounded-lg text-slate-400 hover:text-emerald-400 hover:bg-emerald-950/40 transition-colors" title="Abrir WhatsApp directamente">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            </a>
             <button type="button" id="ritmo-chat-close-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/60 transition-colors" title="Cerrar chat">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
@@ -123,13 +120,6 @@
           <button type="button" id="ritmo-chat-send-btn" class="w-9 h-9 rounded-xl bg-gradient-to-r from-amber-500 to-amber-400 hover:from-amber-400 hover:to-amber-300 text-slate-950 flex items-center justify-center font-bold shadow transition-transform active:scale-95 flex-shrink-0" title="Enviar mensaje">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </button>
-        </div>
-
-        <!-- Pie de página con enlace directo -->
-        <div class="px-3 py-1.5 bg-slate-950/90 text-center border-t border-white/[0.04] flex-shrink-0">
-          <a id="ritmo-chat-footer-wa" href="#" target="_blank" class="text-[11px] text-amber-400 hover:underline font-semibold inline-flex items-center gap-1.5">
-            <span>💬</span> Chatear directo por WhatsApp
-          </a>
         </div>
       </div>
     `;
@@ -205,12 +195,7 @@
   }
 
   function updateDirectWhatsAppLinks() {
-    const directHeader = document.getElementById("ritmo-chat-direct-wa");
-    const directFooter = document.getElementById("ritmo-chat-footer-wa");
-    const waUrl = getWhatsAppUrl();
-
-    if (directHeader) directHeader.href = waUrl;
-    if (directFooter) directFooter.href = waUrl;
+    // El contacto por WhatsApp se reserva exclusivamente al completar el test de ritmo y nivel
   }
 
   // Abrir o cerrar la ventana
@@ -382,27 +367,114 @@
     });
   }
 
-  // FLUJO: Horarios y Ritmos
-  function showScheduleFlow() {
-    addMessage("user", "Ver Días y Horarios");
+  // Generador dinámico de resumen de Días y Horarios
+  function buildScheduleSummaryHtml() {
     const cfg = getSiteConfigSafe();
     const venue = cfg.venueName || "Casa de Cultura Neteotiloyan";
 
-    const html = `
-      <p class="font-bold text-amber-300 mb-1.5">📅 Días y Ritmos de Clase:</p>
-      <div class="space-y-1.5 text-xs text-slate-200">
-        <p>• <strong>🇨🇺 Salsa Cubana & Rueda de Casino:</strong> Dinámica, divertida y en grupo.</p>
-        <p>• <strong>🌟 Salsa en Línea:</strong> Técnica de giros, musicalidad y postura.</p>
-        <p>• <strong>💃 Cumbia & Sonidero:</strong> Cadencia latina tradicional para disfrutar cada fiesta.</p>
+    let scheduleData = null;
+    try {
+      const raw = localStorage.getItem("ritmo_salsero_schedule_v10");
+      if (raw) scheduleData = JSON.parse(raw);
+    } catch (e) {}
+
+    const defaultDays = [
+      {
+        day: "Lunes",
+        items: [
+          { time: "7:00 PM - 8:00 PM", ritmo: "Salsa Cubana", level: "Nivel Intermedio (Rueda de Casino)" },
+          { time: "8:00 PM - 9:00 PM", ritmo: "Cumbia & Sonidero", level: "Todos los Niveles (Técnica y Vueltas)" }
+        ]
+      },
+      {
+        day: "Martes",
+        items: [
+          { time: "7:00 PM - 8:00 PM", ritmo: "Salsa Cubana", level: "¡Desde Cero! (Bases y Conteo)" },
+          { time: "8:00 PM - 9:00 PM", ritmo: "Salsa en Línea", level: "Principiante (Técnica On 1 y Giros)" }
+        ]
+      },
+      {
+        day: "Jueves",
+        items: [
+          { time: "7:00 PM - 8:00 PM", ritmo: "Salsa Cubana", level: "Nivel Intermedio (Figuras y Musicalidad)" },
+          { time: "8:00 PM - 9:00 PM", ritmo: "Salsa en Línea", level: "Principiante (Transiciones y Fluidez)" }
+        ]
+      },
+      {
+        day: "Viernes",
+        items: [
+          { time: "7:00 PM - 8:00 PM", ritmo: "Salsa Cubana", level: "¡Desde Cero! (Repaso y Práctica)" },
+          { time: "8:00 PM - 9:00 PM", ritmo: "Cumbia & Sonidero", level: "Todos los Niveles (Social & Sabor)" }
+        ]
+      }
+    ];
+
+    let dayList = defaultDays;
+    if (scheduleData && scheduleData.days && scheduleData.slots) {
+      const extracted = [];
+      const order = [1, 2, 4, 5];
+      order.forEach(dayIdx => {
+        const d = scheduleData.days[dayIdx];
+        if (d && d.hasClasses && Array.isArray(d.classes) && d.classes.length > 0) {
+          const items = d.classes.map(c => {
+            const slot = scheduleData.slots[c.slotIndex];
+            const time = slot ? slot.time.replace(" a ", " - ") : "7:00 PM - 8:00 PM";
+            const focus = c.focus ? ` • ${c.focus}` : "";
+            return {
+              time: time,
+              ritmo: c.title || "Clase",
+              level: (c.level || "") + focus
+            };
+          });
+          extracted.push({ day: d.name || "Día", items });
+        }
+      });
+      if (extracted.length > 0) dayList = extracted;
+    }
+
+    const cardsHtml = dayList.map(d => `
+      <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs space-y-1.5 shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1">
+          <span class="font-bold text-amber-300 flex items-center gap-1.5">
+            <span>📆</span> ${escapeHtml(d.day)}
+          </span>
+          <span class="text-[10px] font-mono text-slate-400 bg-slate-800 px-1.5 py-0.5 rounded">2 clases</span>
+        </div>
+        ${d.items.map(it => `
+          <div class="flex items-start justify-between gap-1.5 text-[11px] pt-0.5">
+            <div class="leading-snug">
+              <span class="font-semibold text-white">• ${escapeHtml(it.ritmo)}</span>
+              <span class="text-[10px] text-slate-400 block pl-2">${escapeHtml(it.level)}</span>
+            </div>
+            <span class="font-mono text-[10px] text-amber-300 whitespace-nowrap bg-amber-400/10 border border-amber-400/20 px-1.5 py-0.5 rounded font-bold">${escapeHtml(it.time)}</span>
+          </div>
+        `).join("")}
       </div>
-      <p class="text-[11px] text-slate-300 mt-2">
-        📍 Impartidas en <strong>${escapeHtml(venue)}</strong>. Contamos con grupos para principiantes desde cero y niveles avanzados.
+    `).join("");
+
+    return `
+      <p class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
+        <span>📅</span> Días y Horarios Oficiales:
       </p>
+      <div class="space-y-1.5 mb-2 max-h-[250px] overflow-y-auto pr-1">
+        ${cardsHtml}
+      </div>
+      <div class="p-2 rounded-xl bg-slate-900/60 border border-slate-800 text-[11px] text-slate-300 space-y-0.5">
+        <p>🏛️ <strong>Sede:</strong> ${escapeHtml(venue)}</p>
+        <p class="text-slate-400 text-[10px]">🛑 <em>Miércoles, Sábado y Domingo no hay clases presenciales.</em></p>
+      </div>
     `;
+  }
+
+  // FLUJO: Horarios y Ritmos
+  function showScheduleFlow() {
+    addMessage("user", "Ver Días y Horarios");
+    const html = buildScheduleSummaryHtml();
 
     botReply(html, true, () => {
       renderOptions([
-        { icon: "🔥", label: "Apartar mi Clase Muestra", primary: true, action: () => startLeadWizard() },
+        { icon: "🎯", label: "Apartar mi lugar", primary: true, action: () => startLeadWizard() },
+        { icon: "💰", label: "Ver Precios", action: () => showPricesFlow() },
         { icon: "📍", label: "¿Dónde están ubicados?", action: () => showLocationFlow() },
         { icon: "↩️", label: "Menú Principal", action: () => showMainMenuOptions() }
       ]);
@@ -646,18 +718,19 @@
       return;
     }
 
-    // 6. Respuesta por defecto con fallback a WhatsApp
+    // 6. Respuesta orientadora sin enlace prematuro a WhatsApp
     const defaultMsg = `
-      <p class="text-xs text-slate-200 leading-relaxed mb-2">
-        Para responderte con exactitud sobre esa duda específica, ¿te gustaría que te conecte directamente con el profesor <strong>Manuel Gonzales</strong> por WhatsApp?
+      <p class="text-xs text-slate-200 leading-relaxed mb-1.5">
+        Puedo orientarte con toda la información de <strong>precios, días y horarios, ubicación y vestimenta</strong>.
       </p>
-      <a href="${getWhatsAppUrl('¡Hola Manuel! Tengo una duda sobre las clases: ' + rawText)}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 text-slate-950 font-bold text-xs shadow transition-transform active:scale-95">
-        <span>📲</span> Chatear con Manuel
-      </a>
+      <p class="text-[11px] text-slate-300">
+        Para comunicarte directamente con el profesor <strong>Manuel Gonzales</strong>, completa primero tus datos (ritmo y nivel) y te conectaré a su WhatsApp con tu ficha lista.
+      </p>
     `;
 
     botReply(defaultMsg, true, () => {
       renderOptions([
+        { icon: "🎯", label: "Apartar lugar y contactar", primary: true, action: () => startLeadWizard() },
         { icon: "💰", label: "Ver Precios", action: () => showPricesFlow() },
         { icon: "📅", label: "Ver Horarios", action: () => showScheduleFlow() },
         { icon: "↩️", label: "Menú Principal", action: () => showMainMenuOptions() }
@@ -684,7 +757,7 @@
 
     botReply(html, true, () => {
       renderOptions([
-        { icon: "🔥", label: "Apartar mi lugar", primary: true, action: () => startLeadWizard() },
+        { icon: "🎯", label: "Apartar mi lugar", primary: true, action: () => startLeadWizard() },
         { icon: "📅", label: "Ver Horarios", action: () => showScheduleFlow() },
         { icon: "↩️", label: "Menú Principal", action: () => showMainMenuOptions() }
       ]);
@@ -692,22 +765,12 @@
   }
 
   function showScheduleFlowDirect() {
-    const cfg = getSiteConfigSafe();
-    const venue = cfg.venueName || "Casa de Cultura Neteotiloyan";
-
-    const html = `
-      <p class="font-bold text-amber-300 mb-1.5">📅 Horarios y Ritmos:</p>
-      <div class="space-y-1 text-xs text-slate-200">
-        <p>• <strong>Salsa Cubana:</strong> Rueda de Casino y figuras tradicionales.</p>
-        <p>• <strong>Salsa en Línea:</strong> Giros, técnica de pareja y postura.</p>
-        <p>• <strong>Cumbia & Sonidero:</strong> Cadencia social y sabor latino.</p>
-      </div>
-      <p class="text-[11px] text-slate-300 mt-2">📍 Sede: <strong>${escapeHtml(venue)}</strong>.</p>
-    `;
+    const html = buildScheduleSummaryHtml();
 
     botReply(html, true, () => {
       renderOptions([
-        { icon: "🔥", label: "Apartar mi lugar", primary: true, action: () => startLeadWizard() },
+        { icon: "🎯", label: "Apartar mi lugar", primary: true, action: () => startLeadWizard() },
+        { icon: "💰", label: "Ver Precios", action: () => showPricesFlow() },
         { icon: "📍", label: "Ver Ubicación", action: () => showLocationFlow() },
         { icon: "↩️", label: "Menú Principal", action: () => showMainMenuOptions() }
       ]);
