@@ -2723,10 +2723,13 @@ function getMochilaState() {
     const raw = localStorage.getItem(MOCHILA_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length === 4) return parsed;
+      if (Array.isArray(parsed)) {
+        while (parsed.length < 5) parsed.push(false);
+        return parsed.slice(0, 5);
+      }
     }
   } catch (e) {}
-  return [false, false, false, false];
+  return [false, false, false, false, false];
 }
 
 function saveMochilaState(state) {
@@ -2772,7 +2775,7 @@ function updateMochilaItemStyle(itemNum, isChecked) {
 
 function renderMochilaProgress(state, animateToast = false) {
   const count = state.filter(Boolean).length;
-  const total = 4;
+  const total = 5;
   const pct = Math.round((count / total) * 100);
 
   const badge = document.getElementById("mochila-counter-badge");

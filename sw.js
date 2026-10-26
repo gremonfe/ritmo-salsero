@@ -1,5 +1,5 @@
 // Service Worker para Ritmo Salsero PWA (Instalación en Celulares)
-const CACHE_NAME = "ritmo-salsero-v19";
+const CACHE_NAME = "ritmo-salsero-v20";
 const CORE_ASSETS = [
   "./",
   "./index.html",

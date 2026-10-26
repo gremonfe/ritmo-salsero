@@ -726,7 +726,7 @@
     }
 
     // 0.1 Mochila del Alumno / Checklist de qué llevar
-    if (query.includes("mochila") || query.includes("checklist") || query.includes("que llevar") || query.includes("qué llevar")) {
+    if (query.includes("mochila") || query.includes("checklist") || query.includes("que llevar") || query.includes("qué llevar") || query.includes("toalla") || query.includes("sudor")) {
       showMochilaFlowDirect();
       return;
     }
@@ -899,7 +899,7 @@
     const html = `
       <p class="font-bold text-amber-300 mb-1.5">🎒 Tu Mochila Salsera:</p>
       <p class="text-xs text-slate-200 leading-relaxed mb-2">
-        Solo necesitas 4 cosas: calzado de suela lisa, ropa cómoda y fresca, botella de agua y tu cuota de clase o mensualidad.
+        Lleva tus 5 esenciales: calzado de suela lisa, ropa cómoda y fresca, botella de agua, toallita quita-sudor y tu pase o registro de asistencia.
       </p>
     `;
 

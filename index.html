@@ -752,9 +752,9 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
   <script defer src="./assets/firebase_config.js"></script>
-  <script defer src="./assets/schedule_manager.js?v=20261026_03"></script>
+  <script defer src="./assets/schedule_manager.js?v=20261026_04"></script>
   <script defer src="./assets/site_config_loader.js?v=20261025_17"></script>
-  <script defer src="./assets/chatbot.js?v=20261026_09"></script>
+  <script defer src="./assets/chatbot.js?v=20261026_10"></script>
   <script defer src="./assets/digital_pass.js?v=20261026_01"></script>
 </head>
 
@@ -1915,7 +1915,7 @@
             <!-- Progreso badge -->
             <div class="flex items-center gap-2 self-start sm:self-auto">
               <span id="mochila-counter-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 shadow-sm transition-all">
-                0 de 4 listos
+                0 de 5 listos
               </span>
             </div>
           </div>
@@ -1925,7 +1925,7 @@
             <div id="mochila-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-amber-300 transition-all duration-300" style="width: 0%;"></div>
           </div>
 
-          <!-- 4 Check items -->
+          <!-- 5 Check items -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
             
             <!-- Item 1: Calzado -->
@@ -1967,15 +1967,28 @@
               </div>
             </label>
 
-            <!-- Item 4: Cuota -->
+            <!-- Item 4: Toallita para el Sudor -->
             <label class="mochila-item-label flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-900/90 border border-white/[0.08] hover:border-amber-500/40 transition-all cursor-pointer select-none group" id="mochila-box-4">
               <input type="checkbox" id="mochila-check-4" onchange="toggleMochilaItem(4)" class="w-5 h-5 rounded mt-0.5 accent-amber-400 cursor-pointer shrink-0">
               <div class="text-left">
                 <span class="block text-xs font-bold text-white group-hover:text-amber-200 transition-colors flex items-center gap-1.5">
-                  <span>🪙</span> Cuota de clase o mensualidad
+                  <span>🧖</span> Toallita quita-sudor con ritmo
                 </span>
                 <span class="block text-[11px] text-slate-400 leading-snug mt-0.5">
-                  Para tu clase suelta ($80) o pago mensual al llegar a Casa de Cultura Neteotiloyan.
+                  Porque entre tantas vueltas y sabor vas a sudar la camiseta. Te mantendrá fresco para brillar en la siguiente pieza.
+                </span>
+              </div>
+            </label>
+
+            <!-- Item 5: Registro y Acceso (Sin mención de dinero ni clase muestra) -->
+            <label class="mochila-item-label sm:col-span-2 flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 hover:bg-slate-900/90 border border-white/[0.08] hover:border-amber-500/40 transition-all cursor-pointer select-none group" id="mochila-box-5">
+              <input type="checkbox" id="mochila-check-5" onchange="toggleMochilaItem(5)" class="w-5 h-5 rounded mt-0.5 accent-amber-400 cursor-pointer shrink-0">
+              <div class="text-left">
+                <span class="block text-xs font-bold text-white group-hover:text-amber-200 transition-colors flex items-center gap-1.5">
+                  <span>🎟️</span> Tu pase o registro de asistencia
+                </span>
+                <span class="block text-[11px] text-slate-400 leading-snug mt-0.5">
+                  Para confirmar tu lugar y registrar tu entrada directamente en la recepción de Casa de Cultura Neteotiloyan al llegar.
                 </span>
               </div>
             </label>
