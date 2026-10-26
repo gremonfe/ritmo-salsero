@@ -335,40 +335,9 @@
       { icon: "🔥", label: "Quiero mi Primera Clase", primary: true, action: () => startLeadWizard() },
       { icon: "💰", label: "Precios y Paquetes", action: () => showPricesFlow() },
       { icon: "📅", label: "Días y Horarios", action: () => showScheduleFlow() },
-      { icon: "🎵", label: "Prueba tu Ritmo (Conteo 1-2-3)", action: () => showRhythmAudioFlow() },
       { icon: "📍", label: "Ubicación en Teotihuacán", action: () => showLocationFlow() },
       { icon: "👟", label: "¿Ocupo pareja o ropa especial?", action: () => showFaqFlow() }
     ]);
-  }
-
-  // FLUJO: Prueba tu Ritmo (Conteo 1-2-3... 5-6-7)
-  function showRhythmAudioFlow() {
-    addMessage("user", "Prueba tu Ritmo (Conteo 1-2-3)");
-    const html = `
-      <p class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
-        <span>🎵</span> ¿Cómo se cuenta la Salsa?
-      </p>
-      <p class="text-xs text-slate-200 mb-2 leading-relaxed">
-        La Salsa se baila en frases musicales de <strong>8 tiempos</strong> divididas en 2 bloques:<br>
-        • <strong>1 - 2 - 3</strong> (Paso, paso, paso) + <strong>4 (Pausa)</strong><br>
-        • <strong>5 - 6 - 7</strong> (Paso, paso, paso) + <strong>8 (Pausa)</strong>
-      </p>
-      <div class="p-2.5 rounded-xl bg-slate-900/80 border border-amber-500/20 text-xs text-slate-300 space-y-2">
-        <p class="text-amber-300 font-semibold">🎧 Tenemos un reproductor interactivo con metrónomo y clave de son en tiempo real:</p>
-        <button type="button" onclick="if(window.RitmoAudioPlayer){window.location.hash='prueba-tu-ritmo';RitmoAudioPlayer.start();}else{window.location.hash='prueba-tu-ritmo';}" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-extrabold text-xs shadow-md transition-all active:scale-95">
-          <span>▶️</span> Abrir Metrónomo y Escuchar Ritmo
-        </button>
-      </div>
-    `;
-
-    botReply(html, true, () => {
-      renderOptions([
-        { icon: "🎯", label: "Apartar mi lugar", primary: true, action: () => startLeadWizard() },
-        { icon: "📅", label: "Ver Horarios", action: () => showScheduleFlow() },
-        { icon: "💰", label: "Ver Precios", action: () => showPricesFlow() },
-        { icon: "↩️", label: "Menú Principal", action: () => showMainMenuOptions() }
-      ]);
-    });
   }
 
   // FLUJO: Precios y Paquetes
@@ -719,12 +688,6 @@
     // 2. Horarios / Días / Calendario
     if (query.includes("horario") || query.includes("hora") || query.includes("dia") || query.includes("días") || query.includes("dias") || query.includes("sabado") || query.includes("sábado") || query.includes("semana") || query.includes("cuando") || query.includes("cuándo") || query.includes("calendario") || query.includes("calendar") || query.includes("recordatorio")) {
       showScheduleFlowDirect();
-      return;
-    }
-
-    // 2b. Ritmo / Conteo / Metrónomo / Pasos
-    if (query.includes("ritmo") || query.includes("conteo") || query.includes("tiempo") || query.includes("musica") || query.includes("música") || query.includes("clave") || query.includes("metronomo") || query.includes("metrónomo") || query.includes("aprender a contar")) {
-      showRhythmAudioFlow();
       return;
     }
 
