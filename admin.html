@@ -316,7 +316,7 @@
               </h2>
             </div>
 
-            <!-- Interruptores -->
+            <!-- Interruptores y Tipo de Aviso -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="flex items-center justify-between p-3.5 bg-slate-900/60 rounded-xl border border-slate-800">
                 <div>
@@ -324,6 +324,7 @@
                     <span class="text-xs font-bold text-white">Barra de Avisos</span>
                     <span id="cfg-bannerEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Visible</span>
                   </div>
+                  <p class="text-[10px] text-slate-400 mt-0.5">Muestra u oculta el cintillo superior en todo el sitio.</p>
                 </div>
                 <label class="relative inline-flex items-center cursor-pointer">
                   <input type="checkbox" id="cfg-bannerEnabled" onchange="handleBannerToggleChange(this.checked)" class="sr-only peer" checked>
@@ -331,17 +332,38 @@
                 </label>
               </div>
 
-              <div class="flex items-center justify-between p-3.5 bg-slate-900/60 rounded-xl border border-slate-800">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-white">Clase Muestra Gratis</span>
-                    <span id="cfg-freeSampleClassEnabled-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Activa</span>
-                  </div>
-                </div>
-                <label class="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" id="cfg-freeSampleClassEnabled" onchange="handleFreeSampleToggleChange(this.checked)" class="sr-only peer" checked>
-                  <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-400"></div>
-                </label>
+              <div class="p-3 bg-slate-900/60 rounded-xl border border-slate-800">
+                <label class="block text-xs font-bold text-white mb-1.5">🎨 Estilo Visual del Aviso</label>
+                <select id="cfg-bannerType" onchange="updateBannerLivePreview()" class="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+                  <option value="info">📢 Dorado Oficial (Avisos Generales)</option>
+                  <option value="urgent">🛑 Rojo / Alerta (Feriado o Suspensión)</option>
+                  <option value="special">🎉 Verde Esmeralda (Taller o Práctica Especial)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Plantillas Rápidas para Feriados y Eventos -->
+            <div class="p-4 bg-slate-900/40 rounded-xl border border-slate-800 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                  <span>⚡</span> Plantillas Rápidas (Avisos de Casa de Cultura)
+                </span>
+                <span class="text-[10px] text-slate-400">1 clic para rellenar</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Selecciona un aviso predefinido para cargarlo automáticamente en segundos:</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                <button type="button" onclick="applyBannerPreset('feriado')" class="p-2.5 rounded-xl bg-rose-950/50 hover:bg-rose-900/70 text-rose-200 border border-rose-500/40 text-xs font-bold text-center transition-all active:scale-95 cursor-pointer shadow-sm">
+                  🛑 Día Feriado
+                </button>
+                <button type="button" onclick="applyBannerPreset('evento')" class="p-2.5 rounded-xl bg-rose-950/50 hover:bg-rose-900/70 text-rose-200 border border-rose-500/40 text-xs font-bold text-center transition-all active:scale-95 cursor-pointer shadow-sm">
+                  🏛️ Evento Cívico
+                </button>
+                <button type="button" onclick="applyBannerPreset('taller')" class="p-2.5 rounded-xl bg-emerald-950/50 hover:bg-emerald-900/70 text-emerald-200 border border-emerald-500/40 text-xs font-bold text-center transition-all active:scale-95 cursor-pointer shadow-sm">
+                  🎉 Taller Especial
+                </button>
+                <button type="button" onclick="applyBannerPreset('inscripciones')" class="p-2.5 rounded-xl bg-amber-950/50 hover:bg-amber-900/70 text-amber-200 border border-amber-500/40 text-xs font-bold text-center transition-all active:scale-95 cursor-pointer shadow-sm">
+                  📢 Inscripciones
+                </button>
               </div>
             </div>
 
@@ -2144,6 +2166,7 @@ function pureSha256(ascii) {
         bannerCheck.checked = (cfg.bannerEnabled === true || cfg.bannerEnabled === "true" || (cfg.bannerEnabled !== false && cfg.bannerEnabled !== "false" && cfg.bannerEnabled !== 0));
         updateBannerVisibilityBadge(bannerCheck.checked);
       }
+      setVal("cfg-bannerType", cfg.bannerType || "info");
       const freeSampleCheck = document.getElementById("cfg-freeSampleClassEnabled");
       if (freeSampleCheck) {
         freeSampleCheck.checked = (cfg.freeSampleClassEnabled === true || cfg.freeSampleClassEnabled === "true" || (cfg.freeSampleClassEnabled !== false && cfg.freeSampleClassEnabled !== "false" && cfg.freeSampleClassEnabled !== 0));
@@ -2383,6 +2406,7 @@ function pureSha256(ascii) {
 
         // Banner & Clase Muestra
         bannerEnabled: document.getElementById("cfg-bannerEnabled") ? document.getElementById("cfg-bannerEnabled").checked : true,
+        bannerType: getVal("cfg-bannerType", "info"),
         freeSampleClassEnabled: document.getElementById("cfg-freeSampleClassEnabled") ? document.getElementById("cfg-freeSampleClassEnabled").checked : false,
         bannerTextWithSample: getVal("cfg-bannerTextWithSample", "🎉 ¡Inscripciones abiertas este mes! Primera clase muestra GRATIS al registrarte por WhatsApp."),
         bannerTextWithoutSample: getVal("cfg-bannerTextWithoutSample", "🎉 ¡Inscripciones abiertas este mes! Consulta horarios e inscríbete por WhatsApp."),
@@ -2707,14 +2731,73 @@ function pureSha256(ascii) {
       updateBannerLivePreview();
     }
 
+    // Plantillas rápidas para días feriados, eventos y talleres en Casa de Cultura
+    function applyBannerPreset(key) {
+      const bannerInput = document.getElementById("cfg-bannerTextWithoutSample");
+      const bannerWithInput = document.getElementById("cfg-bannerTextWithSample");
+      const typeSelect = document.getElementById("cfg-bannerType");
+      const btnTextInput = document.getElementById("cfg-bannerBtnText");
+      const btnUrlInput = document.getElementById("cfg-bannerBtnUrl");
+
+      let text = "";
+      let type = "info";
+      let btnText = "¡Pedir Informes!";
+      let btnUrl = "#horarios";
+
+      if (key === 'feriado') {
+        text = "⚠️ Aviso: Por día feriado oficial, no habrá clases presenciales en Casa de Cultura. ¡Reanudamos en el siguiente día de clase!";
+        type = "urgent";
+        btnText = "Ver Horarios";
+        btnUrl = "#horarios";
+      } else if (key === 'evento') {
+        text = "🏛️ Aviso: Actividades presenciales suspendidas hoy por evento cívico/cultural en el recinto. ¡Nos vemos en la siguiente sesión!";
+        type = "urgent";
+        btnText = "Ver Calendario";
+        btnUrl = "#horarios";
+      } else if (key === 'taller') {
+        text = "🎉 ¡Taller especial y práctica de Rueda de Casino este fin de semana en Casa de Cultura! Cupo limitado.";
+        type = "special";
+        btnText = "¡Apartar Lugar!";
+        btnUrl = "#horarios";
+      } else if (key === 'inscripciones') {
+        text = "🎉 ¡Inscripciones abiertas este mes! Aprende Salsa y Cumbia desde cero en Casa de Cultura Neteotiloyan.";
+        type = "info";
+        btnText = "¡Pedir Informes!";
+        btnUrl = "#horarios";
+      }
+
+      if (bannerInput) bannerInput.value = text;
+      if (bannerWithInput) bannerWithInput.value = text;
+      if (typeSelect) typeSelect.value = type;
+      if (btnTextInput) btnTextInput.value = btnText;
+      if (btnUrlInput) btnUrlInput.value = btnUrl;
+
+      const bannerToggle = document.getElementById("cfg-bannerEnabled");
+      if (bannerToggle && !bannerToggle.checked) {
+        bannerToggle.checked = true;
+        handleBannerToggleChange(true);
+      }
+      updateBannerLivePreview();
+      if (typeof showAdminToast === 'function') {
+        showAdminToast("Plantilla '" + key + "' cargada con éxito. Recuerda pulsar 'Guardar Cambios'.", "⚡");
+      }
+    }
+
     // Actualizar vista previa en vivo del texto del banner en admin
     function updateBannerLivePreview() {
       const preview = document.getElementById("banner-live-preview-text");
       if (!preview) return;
-      const isFreeSample = document.getElementById("cfg-freeSampleClassEnabled")?.checked ?? true;
-      const withSample = document.getElementById("cfg-bannerTextWithSample")?.value || "🎉 ¡Inscripciones abiertas este mes! Primera clase muestra GRATIS al registrarte por WhatsApp.";
       const withoutSample = document.getElementById("cfg-bannerTextWithoutSample")?.value || "🎉 ¡Inscripciones abiertas este mes! Consulta horarios e inscríbete por WhatsApp.";
-      preview.textContent = isFreeSample ? withSample : withoutSample;
+      const type = document.getElementById("cfg-bannerType")?.value || "info";
+
+      preview.textContent = withoutSample;
+      if (type === 'urgent') {
+        preview.className = "text-rose-400 font-semibold truncate";
+      } else if (type === 'special') {
+        preview.className = "text-emerald-400 font-semibold truncate";
+      } else {
+        preview.className = "text-slate-200 truncate";
+      }
     }
 
     // ==========================================

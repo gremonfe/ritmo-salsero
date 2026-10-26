@@ -66,6 +66,7 @@ const DEFAULT_SITE_CONFIG = {
 
   // 2. Banner de Avisos & Inscripciones
   bannerEnabled: true,
+  bannerType: "info", // "info" (dorado) | "urgent" (rojo/suspensión) | "special" (verde/taller)
   freeSampleClassEnabled: false,
   bannerTextWithSample: "🎉 ¡Inscripciones abiertas este mes! Consulta horarios e inscríbete por WhatsApp.",
   bannerTextWithoutSample: "🎉 ¡Inscripciones abiertas este mes! Consulta horarios e inscríbete por WhatsApp.",
@@ -321,6 +322,15 @@ function applySiteConfigToDOM(config = null) {
       if (bannerBtn) {
         bannerBtn.textContent = cfg.bannerBtnText || (hasFreeSample ? "¡Apartar Clase Muestra!" : "¡Pedir Informes!");
         bannerBtn.href = cfg.bannerBtnUrl || "#horarios";
+      }
+
+      // Estilo visual del banner según tipo (Normal, Urgente, Especial)
+      const bType = cfg.bannerType || "info";
+      banner.classList.remove("bg-rose-950/95", "border-rose-500/50", "text-rose-100", "bg-emerald-950/95", "border-emerald-500/50", "text-emerald-100");
+      if (bType === "urgent") {
+        banner.classList.add("bg-rose-950/95", "border-rose-500/50", "text-rose-100");
+      } else if (bType === "special") {
+        banner.classList.add("bg-emerald-950/95", "border-emerald-500/50", "text-emerald-100");
       }
     } else {
       banner.classList.add("hidden");

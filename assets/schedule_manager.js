@@ -829,9 +829,13 @@ function closeCalendarModal() {
 }
 
 function addToGoogleCalendar() {
+  const cfg = (typeof getSiteConfigSafe === "function") ? getSiteConfigSafe() : {};
+  const venue = cfg.venueName || "Casa de Cultura Neteotiloyan";
+  const address = cfg.addressFull || "Casa de Cultura Neteotiloyan, Av. 16 de Septiembre s/n, Centro, San Martín de las Pirámides, Edo. Méx.";
+
   const title = "Clases de Baile • Ritmo Salsero";
-  const details = "Clases semanales de Salsa Cubana, Salsa en Línea y Cumbia en Casa de Cultura Neteotiloyan.\n\nHorario:\n• 7:00 PM a 8:00 PM (Primer bloque)\n• 8:00 PM a 9:00 PM (Segundo bloque)\n\n📍 Casa de Cultura Neteotiloyan, San Lucas Xolox, Tecámac\nWeb: https://ritmo-salsero.web.app/#horarios";
-  const location = "Casa de Cultura Neteotiloyan, San Lucas Xolox, Tecámac, Méx.";
+  const details = `Clases semanales de Salsa Cubana, Salsa en Línea y Cumbia en ${venue}.\n\nHorario:\n• 7:00 PM a 8:00 PM (Primer bloque)\n• 8:00 PM a 9:00 PM (Segundo bloque)\n\n📍 ${address}\nWeb: https://ritmo-salsero.web.app/#horarios`;
+  const location = address;
 
   const now = new Date();
   const diff = (1 - now.getDay() + 7) % 7;
@@ -853,9 +857,13 @@ function addToGoogleCalendar() {
 }
 
 function downloadIcsCalendar() {
+  const cfg = (typeof getSiteConfigSafe === "function") ? getSiteConfigSafe() : {};
+  const venue = cfg.venueName || "Casa de Cultura Neteotiloyan";
+  const address = cfg.addressFull || "Casa de Cultura Neteotiloyan, Av. 16 de Septiembre s/n, Centro, San Martín de las Pirámides, Edo. Méx.";
+
   const title = "Clases de Baile • Ritmo Salsero";
-  const details = "Clases semanales de Salsa Cubana, Salsa en Línea y Cumbia en Casa de Cultura Neteotiloyan. Llevar calzado cómodo y agua.";
-  const location = "Casa de Cultura Neteotiloyan, San Lucas Xolox, Tecámac, Méx.";
+  const details = `Clases semanales de Salsa Cubana, Salsa en Línea y Cumbia en ${venue}. Llevar calzado cómodo y agua.`;
+  const location = address;
 
   const now = new Date();
   const pad = n => String(n).padStart(2, "0");
