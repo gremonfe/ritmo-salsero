@@ -134,9 +134,10 @@ Tu sitio cuenta con un panel administrativo visual para que no tengas que editar
 1. **Acceso al Panel:**
    - Puedes entrar desde cualquier navegador abriendo:
      `https://tu-sitio.com/admin.html` (o desde el enlace discreto *"⚙️ Acceso a Administración"* en el pie de página de `index.html`).
-2. **Contraseña Maestra Inicial:**
-   - La contraseña predeterminada es: **`admin123`**
-   - *Importante:* Puedes cambiarla en cualquier momento dentro de la pestaña **"🔐 Seguridad & Respaldos"**.
+2. **Autenticación Segura (Firebase Auth):**
+   - El acceso está protegido directamente con **Firebase Authentication** (Google Cloud).
+   - Inicia sesión con tu correo electrónico y la contraseña que configuraste en tu consola de Firebase.
+   - Si olvidas tu contraseña, puedes hacer clic en *"¿Olvidaste tu contraseña?"* en la pantalla de inicio para recibir un enlace de restablecimiento seguro por correo.
 3. **¿Qué puedes gestionar desde el panel?**
    - **🌟 Encabezado & Hero:** Textos de bienvenida, slogan, llamadas a la acción (botones) y estadísticas.
    - **📢 Aviso Promocional:** Activa o desactiva la barra dorada superior con anuncios de nuevos cursos o promociones.

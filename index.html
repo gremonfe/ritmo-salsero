@@ -751,10 +751,10 @@
   <!-- Firebase SDK (v10 compat) para sincronización en tiempo real en la nube -->
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
-  <script defer src="./assets/firebase_config.js"></script>
+  <script defer src="./assets/firebase_config.js?v=20261125_01"></script>
   <script defer src="./assets/analytics_tracker.js?v=20261026_01"></script>
-  <script defer src="./assets/schedule_manager.js?v=20261026_05"></script>
-  <script defer src="./assets/site_config_loader.js?v=20261026_01"></script>
+  <script defer src="./assets/schedule_manager.js?v=20261126_03"></script>
+  <script defer src="./assets/site_config_loader.js?v=20261126_03"></script>
   <script defer src="./assets/chatbot.js?v=20261026_11"></script>
   <script defer src="./assets/digital_pass.js?v=20261026_01"></script>
 </head>
@@ -949,6 +949,12 @@
                 </svg>
                 <span>Ver Horarios Semanales</span>
               </a>
+              <button type="button" onclick="openReviewModal()" class="btn-outline-gold w-full sm:w-auto min-h-[48px] justify-center text-sm py-3 px-7 active:scale-95 transition-all cursor-pointer">
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span>Dejar una Reseña</span>
+              </button>
             </div>
 
             <!-- Redes Sociales Oficiales del Hero -->
@@ -995,6 +1001,18 @@
                   <span class="text-xs font-medium tracking-wide">YouTube</span>
                 </a>
               </div>
+            </div>
+
+            <!-- Botón directo a Ubicación de la Sede -->
+            <div class="pt-1 flex items-center justify-center lg:justify-start">
+              <a href="#ubicacion" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/30 hover:border-amber-400/60 text-amber-200 hover:text-white text-xs font-bold tracking-wide transition-all shadow-sm active:scale-95">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Ver Ubicación • Casa de Cultura Neteotiloyan</span>
+                <span class="text-amber-400">↓</span>
+              </a>
             </div>
           </div>
 
@@ -1046,20 +1064,36 @@
           </h2>
         </div>
 
-        <!-- BARRA DISCRETA DE ACCIONES DEL HORARIO (DESCARGA Y COMPARTIR) -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
-          <button type="button" onclick="openInviteFriendModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 hover:text-amber-200 border border-amber-500/30 hover:border-amber-500/50 text-xs font-semibold shadow-sm transition-all active:scale-95 cursor-pointer" title="Invitar a tu pareja o un amigo/a por WhatsApp">
-            <span>👫</span>
-            <span>Invitar Pareja / Amigo/a</span>
-          </button>
-          <button type="button" onclick="downloadSchedulePngDirectly()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-800 text-amber-300 hover:text-amber-200 border border-amber-400/30 hover:border-amber-400/60 text-xs font-semibold shadow-sm transition-all active:scale-95 cursor-pointer" title="Descargar cartel oficial del horario para celular">
-            <span>📥</span>
-            <span>Descargar (PNG)</span>
-          </button>
-          <button type="button" onclick="shareScheduleImageViaWhatsApp()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 hover:text-emerald-200 border border-emerald-500/30 hover:border-emerald-500/50 text-xs font-semibold shadow-sm transition-all active:scale-95 cursor-pointer" title="Compartir horario directo a WhatsApp">
-            <span>📲</span>
-            <span>WhatsApp</span>
-          </button>
+        <!-- TARJETA LIMPIA: DESCARGAR CALENDARIO Y COMPARTIR EN WHATSAPP -->
+        <div class="mb-6 sm:mb-8 p-4 sm:p-5 rounded-2xl bg-[#0B1428]/90 border border-white/[0.1] shadow-xl backdrop-blur-md">
+          <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="text-center md:text-left space-y-1">
+              <p class="text-sm sm:text-base font-bold text-white">
+                Guarda o comparte el horario oficial
+              </p>
+              <p class="text-xs text-slate-300">
+                Descarga el calendario en tu celular o compártelo por WhatsApp en un toque.
+              </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto shrink-0">
+              <!-- Compartir en WhatsApp -->
+              <button type="button" onclick="shareScheduleImageViaWhatsApp()" class="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#25D366] hover:bg-[#22c55e] text-slate-950 font-extrabold text-sm shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer whitespace-nowrap" title="Compartir horario oficial por WhatsApp">
+                <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.031 2C6.504 2 2.008 6.496 2.008 12.023c0 1.766.461 3.49 1.337 5.012L2 22l5.105-1.339a9.974 9.974 0 004.926 1.298h.004c5.526 0 10.023-4.497 10.023-10.024C22.058 6.496 17.561 2 12.031 2zm5.845 14.234c-.247.694-1.448 1.328-2.002 1.409-.506.075-1.163.106-1.878-.121-.434-.138-.991-.323-1.703-.63-2.997-1.293-4.953-4.324-5.103-4.524-.15-.2-1.219-1.622-1.219-3.095 0-1.472.771-2.196 1.045-2.495.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.431-.07.674.514.249.599.848 2.072.923 2.222.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.314.39-.449.524-.15.149-.306.312-.131.611.174.299.776 1.281 1.667 2.075 1.145 1.021 2.111 1.338 2.41 1.487.299.15.474.125.648-.075.175-.2.748-.873.947-1.173.2-.299.399-.249.673-.15.274.1 1.745.823 2.044.973.299.15.499.224.573.349.075.125.075.723-.172 1.417z"/>
+                </svg>
+                <span>Compartir por WhatsApp</span>
+              </button>
+
+              <!-- Descargar Calendario -->
+              <button type="button" onclick="downloadSchedulePngDirectly()" class="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-md shadow-amber-400/15 active:scale-95 transition-all cursor-pointer whitespace-nowrap" title="Descargar calendario en alta calidad">
+                <svg class="w-4 h-4 stroke-[2.5] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>Descargar Calendario</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <!-- CONTROLES COMPLETOS EXCLUSIVOS PARA DESKTOP (PANTALLAS >= 768px) -->
@@ -1088,9 +1122,9 @@
                 <span class="text-sm">👫</span>
                 <span>Invitar Amigo/a</span>
               </button>
-              <button id="btn-download-dynamic-schedule" onclick="openShareScheduleModal()" class="text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Compartir horario por WhatsApp o descargar imagen PNG">
-                <span class="text-sm">📲</span>
-                <span>Compartir / PNG</span>
+              <button id="btn-download-dynamic-schedule" onclick="openShareScheduleModal()" class="text-xs text-slate-950 bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#2bf075] hover:to-[#17a393] font-black flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg transition-all shadow-md shadow-emerald-500/25 cursor-pointer whitespace-nowrap active:scale-95" title="Compartir horario por WhatsApp o descargar cartel">
+                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 2C6.504 2 2.008 6.496 2.008 12.023c0 1.766.461 3.49 1.337 5.012L2 22l5.105-1.339a9.974 9.974 0 004.926 1.298h.004c5.526 0 10.023-4.497 10.023-10.024C22.058 6.496 17.561 2 12.031 2zm5.845 14.234c-.247.694-1.448 1.328-2.002 1.409-.506.075-1.163.106-1.878-.121-.434-.138-.991-.323-1.703-.63-2.997-1.293-4.953-4.324-5.103-4.524-.15-.2-1.219-1.622-1.219-3.095 0-1.472.771-2.196 1.045-2.495.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.431-.07.674.514.249.599.848 2.072.923 2.222.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.314.39-.449.524-.15.149-.306.312-.131.611.174.299.776 1.281 1.667 2.075 1.145 1.021 2.111 1.338 2.41 1.487.299.15.474.125.648-.075.175-.2.748-.873.947-1.173.2-.299.399-.249.673-.15.274.1 1.745.823 2.044.973.299.15.499.224.573.349.075.125.075.723-.172 1.417z"/></svg>
+                <span>Compartir Horario</span>
               </button>
               <button onclick="openAddToCalendarModal()" class="text-xs text-slate-200 bg-white/[0.04] hover:bg-white/[0.08] hover:text-white border border-white/[0.12] font-semibold flex items-center justify-center gap-1 px-3 py-2 rounded-lg transition-all shadow-sm cursor-pointer whitespace-nowrap active:scale-95" title="Añadir recordatorio a Google Calendar o Apple Calendar">
                 <span>📅</span>
@@ -1113,9 +1147,10 @@
               </span>
               <div id="schedule-filters-container" class="flex items-center gap-1.5 flex-nowrap sm:flex-wrap">
                 <button type="button" onclick="setScheduleLevelFilter('all')" class="schedule-filter-btn active text-xs font-semibold px-3 py-1.5 rounded-lg border theme-accent-border theme-accent-bg whitespace-nowrap transition-colors shadow-sm cursor-pointer" data-filter="all">Todos</button>
-                <button type="button" onclick="setScheduleLevelFilter('principiante')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="principiante">Principiantes</button>
+                <button type="button" onclick="setScheduleLevelFilter('basico')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="basico">Básico</button>
                 <button type="button" onclick="setScheduleLevelFilter('intermedio')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="intermedio">Intermedio</button>
-                <button type="button" onclick="setScheduleLevelFilter('multinivel')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="multinivel">Multinivel</button>
+                <button type="button" onclick="setScheduleLevelFilter('avanzado')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="avanzado">Avanzado</button>
+                <button type="button" onclick="setScheduleLevelFilter('todos')" class="schedule-filter-btn text-xs font-normal px-3 py-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] hover:border-white/20 whitespace-nowrap transition-colors cursor-pointer" data-filter="todos">Todos los Niveles</button>
               </div>
             </div>
 
@@ -1188,73 +1223,69 @@
               
               <!-- FILA 1: 7:00 PM A 8:00 PM -->
               <tr class="hover:bg-slate-900/40 transition-colors">
-                <td class="p-4 sm:p-5 align-middle sticky left-0 z-10 bg-[#081024] border-r theme-border shadow-md">
-                  <div class="font-serif-title font-bold theme-accent-text text-sm sm:text-base">7:00 PM</div>
-                  <div class="text-[11px] text-slate-400 uppercase tracking-widest">a 8:00 PM</div>
-                  <div class="mt-2 inline-flex items-center gap-1 text-[10px] theme-accent-text font-medium">
-                    <span class="w-1.5 h-1.5 rounded-full theme-accent-bg"></span> 60 minutos
+                <td class="p-4 sm:p-5 align-middle sticky left-0 z-10 bg-[#0B132B] border-r-2 border-amber-500/30 shadow-xl">
+                  <div class="font-serif-title font-extrabold text-amber-300 text-base sm:text-lg">7:00 PM</div>
+                  <div class="text-[11px] text-slate-300 font-semibold uppercase tracking-widest">a 8:00 PM</div>
+                  <div class="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 60 min
                   </div>
                 </td>
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-intermedio" data-title="Salsa Cubana" data-level="Nivel Intermedio" data-badge="Nivel Intermedio">
-                  <div class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 text-left">
+                  <div class="class-card p-3.5 rounded-xl border border-blue-500/40 bg-gradient-to-br from-[#0B1A3A] to-[#071126] hover:from-[#0F224C] hover:to-[#0B1A3A] text-left shadow-md shadow-blue-950/50 transition-all">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Intermedio</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/25 text-blue-200 border border-blue-400/40">Intermedio</span>
                       <span class="text-sm">💃</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
-                    <p class="text-xs text-slate-300 font-medium">Rueda de Casino y Vueltas</p>
-                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Lunes</span>
-
+                    <h3 class="font-serif-title font-extrabold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
+                    <p class="text-xs text-blue-100 font-medium">Rueda de Casino y Vueltas</p>
+                    <div class="mt-2.5 pt-2 border-t border-blue-500/25 flex items-center justify-between text-[11px] text-slate-300">
+                      <span class="font-semibold">Lunes</span>
                     </div>
                   </div>
                 </td>
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa Cubana" data-level="Nivel Básico" data-badge="Básico">
-                  <div class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 text-left">
+                  <div class="class-card p-3.5 rounded-xl border border-emerald-500/40 bg-gradient-to-br from-[#06291C] to-[#041911] hover:from-[#093826] hover:to-[#06291C] text-left shadow-md shadow-emerald-950/50 transition-all">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Básico</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">Básico</span>
                       <span class="text-sm">🌱</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
-                    <p class="text-xs text-slate-300 font-medium">Bases, Tiempos y Conteo</p>
-                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Martes</span>
-
+                    <h3 class="font-serif-title font-extrabold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
+                    <p class="text-xs text-emerald-100 font-medium">Bases, Tiempos y Conteo</p>
+                    <div class="mt-2.5 pt-2 border-t border-emerald-500/25 flex items-center justify-between text-[11px] text-slate-300">
+                      <span class="font-semibold">Martes</span>
                     </div>
                   </div>
                 </td>
-                <td class="p-3 align-middle text-center bg-slate-950/20 schedule-cell" data-class="descanso">
-                  <div class="p-4 rounded-xl border border-dashed border-slate-800 text-slate-500 text-xs">
-                    <span class="block text-lg mb-1">🌙</span>
-                    <span class="font-medium">Sin Clases</span>
-                    <span class="block text-[10px] text-slate-600 mt-1">Día de descanso</span>
+                <td class="p-3 align-middle text-center bg-slate-950/30 schedule-cell" data-class="descanso">
+                  <div class="p-4 rounded-xl border border-dashed border-slate-700/80 bg-slate-900/60 text-slate-300 text-xs">
+                    <span class="block text-2xl mb-1">🌙</span>
+                    <span class="font-bold text-white text-sm">Sin Clases</span>
+                    <span class="block text-[11px] text-slate-400 mt-1">Día de descanso</span>
                   </div>
                 </td>
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-intermedio" data-title="Salsa Cubana" data-level="Nivel Intermedio" data-badge="Nivel Intermedio">
-                  <div class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 text-left">
+                  <div class="class-card p-3.5 rounded-xl border border-blue-500/40 bg-gradient-to-br from-[#0B1A3A] to-[#071126] hover:from-[#0F224C] hover:to-[#0B1A3A] text-left shadow-md shadow-blue-950/50 transition-all">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Intermedio</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/25 text-blue-200 border border-blue-400/40">Intermedio</span>
                       <span class="text-sm">💃</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
-                    <p class="text-xs text-slate-300 font-medium">Figuras y Estilo en Pareja</p>
-                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Jueves</span>
-
+                    <h3 class="font-serif-title font-extrabold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
+                    <p class="text-xs text-blue-100 font-medium">Figuras y Estilo en Pareja</p>
+                    <div class="mt-2.5 pt-2 border-t border-blue-500/25 flex items-center justify-between text-[11px] text-slate-300">
+                      <span class="font-semibold">Jueves</span>
                     </div>
                   </div>
                 </td>
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa Cubana" data-level="Nivel Básico" data-badge="Básico">
-                  <div class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 text-left">
+                  <div class="class-card p-3.5 rounded-xl border border-emerald-500/40 bg-gradient-to-br from-[#06291C] to-[#041911] hover:from-[#093826] hover:to-[#06291C] text-left shadow-md shadow-emerald-950/50 transition-all">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Básico</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/25 text-emerald-200 border border-emerald-400/40">Básico</span>
                       <span class="text-sm">🌱</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
-                    <p class="text-xs text-slate-300 font-medium">Repaso y Práctica Social</p>
-                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Viernes</span>
-
+                    <h3 class="font-serif-title font-extrabold text-white text-sm sm:text-base leading-tight">Salsa Cubana</h3>
+                    <p class="text-xs text-emerald-100 font-medium">Repaso y Práctica Social</p>
+                    <div class="mt-2.5 pt-2 border-t border-emerald-500/25 flex items-center justify-between text-[11px] text-slate-300">
+                      <span class="font-semibold">Viernes</span>
                     </div>
                   </div>
                 </td>
@@ -1262,73 +1293,69 @@
 
               <!-- FILA 2: 8:00 PM A 9:00 PM -->
               <tr class="hover:bg-slate-900/40 transition-colors">
-                <td class="p-4 sm:p-5 align-middle sticky left-0 z-10 bg-[#081024] border-r theme-border shadow-md">
-                  <div class="font-serif-title font-bold theme-accent-text text-sm sm:text-base">8:00 PM</div>
-                  <div class="text-[11px] text-slate-400 uppercase tracking-widest">a 9:00 PM</div>
-                  <div class="mt-2 inline-flex items-center gap-1 text-[10px] theme-accent-text font-medium">
-                    <span class="w-1.5 h-1.5 rounded-full theme-accent-bg"></span> 60 minutos
+                <td class="p-4 sm:p-5 align-middle sticky left-0 z-10 bg-[#0B132B] border-r-2 border-amber-500/30 shadow-xl">
+                  <div class="font-serif-title font-extrabold text-amber-300 text-base sm:text-lg">8:00 PM</div>
+                  <div class="text-[11px] text-slate-300 font-semibold uppercase tracking-widest">a 9:00 PM</div>
+                  <div class="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 60 min
                   </div>
                 </td>
                 <td class="p-3 align-middle schedule-cell" data-class="cumbia" data-title="Cumbia" data-level="Todos los Niveles" data-badge="Todos los Niveles">
-                  <div class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1D1408]/90 text-left">
+                  <div class="class-card p-3.5 rounded-xl border border-amber-500/45 bg-gradient-to-br from-[#331E05] to-[#1C1003] hover:from-[#472A08] hover:to-[#331E05] text-left shadow-md shadow-amber-950/50 transition-all">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded theme-badge">Cumbia Sabrosa</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/45">Cumbia Sabrosa</span>
                       <span class="text-sm">🥁</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Cumbia</h3>
-                    <p class="text-xs text-slate-300 font-medium">Básico a Intermedio</p>
-                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Lunes</span>
-
+                    <h3 class="font-serif-title font-extrabold text-white text-sm sm:text-base leading-tight">Cumbia</h3>
+                    <p class="text-xs text-amber-100 font-medium">Básico a Intermedio</p>
+                    <div class="mt-2.5 pt-2 border-t border-amber-500/25 flex items-center justify-between text-[11px] text-slate-300">
+                      <span class="font-semibold">Lunes</span>
                     </div>
                   </div>
                 </td>
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa en Línea" data-level="Nivel Principiante" data-badge="Principiante">
-                  <div class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#0C1326]/90 text-left">
+                  <div class="class-card p-3.5 rounded-xl border border-rose-500/40 bg-gradient-to-br from-[#330C19] to-[#1C060D] hover:from-[#4A1124] hover:to-[#330C19] text-left shadow-md shadow-rose-950/50 transition-all">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">Nivel Principiante</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/25 text-rose-200 border border-rose-400/40">Básico</span>
                       <span class="text-sm">👠</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa en Línea</h3>
-                    <p class="text-xs text-slate-300 font-medium">Cross Body Lead y Giros</p>
-                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Martes</span>
-
+                    <h3 class="font-serif-title font-extrabold text-white text-sm sm:text-base leading-tight">Salsa en Línea</h3>
+                    <p class="text-xs text-rose-100 font-medium">Cross Body Lead y Giros</p>
+                    <div class="mt-2.5 pt-2 border-t border-rose-500/25 flex items-center justify-between text-[11px] text-slate-300">
+                      <span class="font-semibold">Martes</span>
                     </div>
                   </div>
                 </td>
-                <td class="p-3 align-middle text-center bg-slate-950/20 schedule-cell" data-class="descanso">
-                  <div class="p-4 rounded-xl border border-dashed border-slate-800 text-slate-500 text-xs">
-                    <span class="block text-lg mb-1">🌙</span>
-                    <span class="font-medium">Sin Clases</span>
-                    <span class="block text-[10px] text-slate-600 mt-1">Día de descanso</span>
+                <td class="p-3 align-middle text-center bg-slate-950/30 schedule-cell" data-class="descanso">
+                  <div class="p-4 rounded-xl border border-dashed border-slate-700/80 bg-slate-900/60 text-slate-300 text-xs">
+                    <span class="block text-2xl mb-1">🌙</span>
+                    <span class="font-bold text-white text-sm">Sin Clases</span>
+                    <span class="block text-[11px] text-slate-400 mt-1">Día de descanso</span>
                   </div>
                 </td>
                 <td class="p-3 align-middle schedule-cell" data-class="salsa-principiante" data-title="Salsa en Línea" data-level="Nivel Principiante" data-badge="Principiante">
-                  <div class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1F0E13]/90 text-left">
+                  <div class="class-card p-3.5 rounded-xl border border-rose-500/40 bg-gradient-to-br from-[#330C19] to-[#1C060D] hover:from-[#4A1124] hover:to-[#330C19] text-left shadow-md shadow-rose-950/50 transition-all">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">Nivel Avanzado</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/25 text-rose-200 border border-rose-400/40">Nivel Avanzado</span>
                       <span class="text-sm">🔥</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Salsa</h3>
-                    <p class="text-xs text-slate-300 font-medium">Velocidad y técnica máster</p>
-                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Jueves</span>
-
+                    <h3 class="font-serif-title font-extrabold text-white text-sm sm:text-base leading-tight">Salsa</h3>
+                    <p class="text-xs text-rose-100 font-medium">Velocidad y técnica máster</p>
+                    <div class="mt-2.5 pt-2 border-t border-rose-500/25 flex items-center justify-between text-[11px] text-slate-300">
+                      <span class="font-semibold">Jueves</span>
                     </div>
                   </div>
                 </td>
                 <td class="p-3 align-middle schedule-cell" data-class="cumbia" data-title="Cumbia" data-level="Todos los Niveles" data-badge="Todos los Niveles">
-                  <div class="class-card p-3.5 rounded-xl border border-slate-800 bg-[#1D1408]/90 text-left">
+                  <div class="class-card p-3.5 rounded-xl border border-amber-500/45 bg-gradient-to-br from-[#331E05] to-[#1C1003] hover:from-[#472A08] hover:to-[#331E05] text-left shadow-md shadow-amber-950/50 transition-all">
                     <div class="flex items-center justify-between mb-1.5">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded theme-badge">Cumbia Sabrosa</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/45">Cumbia Sabrosa</span>
                       <span class="text-sm">🥁</span>
                     </div>
-                    <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">Cumbia</h3>
-                    <p class="text-xs text-slate-300 font-medium">Nivel Intermedio</p>
-                    <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Viernes</span>
-
+                    <h3 class="font-serif-title font-extrabold text-white text-sm sm:text-base leading-tight">Cumbia</h3>
+                    <p class="text-xs text-amber-100 font-medium">Nivel Intermedio</p>
+                    <div class="mt-2.5 pt-2 border-t border-amber-500/25 flex items-center justify-between text-[11px] text-slate-300">
+                      <span class="font-semibold">Viernes</span>
                     </div>
                   </div>
                 </td>
@@ -1391,9 +1418,9 @@
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span id="ritmo-1-tag" class="text-[11px] font-medium tracking-wide px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-slate-300">Mar y Vie • 7 PM</span>
-                <span class="text-xs theme-accent-text font-bold">Principiante</span>
+                <span class="text-xs theme-accent-text font-bold">Nivel Básico</span>
               </div>
-              <h3 id="ritmo-1-title" class="font-serif-title font-bold text-xl text-white theme-hover-accent transition-colors">Salsa Principiantes</h3>
+              <h3 id="ritmo-1-title" class="font-serif-title font-bold text-xl text-white theme-hover-accent transition-colors">Salsa Nivel Básico</h3>
               <p id="ritmo-1-subtitle" class="text-xs theme-accent-text font-medium mt-1">Aprende desde cero</p>
               <p id="ritmo-1-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">
                 Dominarás el tiempo musical (1-2-3, 5-6-7), postura, giros básicos y soltura corporal. Cero estrés y sin necesidad de llevar pareja.
@@ -1420,9 +1447,9 @@
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span id="ritmo-2-tag" class="text-[11px] font-medium tracking-wide px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-slate-300">Lun y Jue • 7 PM</span>
-                <span class="text-xs theme-accent-text font-bold">Intermedio</span>
+                <span class="text-xs theme-accent-text font-bold">Nivel Intermedio</span>
               </div>
-              <h3 id="ritmo-2-title" class="font-serif-title font-bold text-xl text-white theme-hover-accent transition-colors">Salsa Intermedios</h3>
+              <h3 id="ritmo-2-title" class="font-serif-title font-bold text-xl text-white theme-hover-accent transition-colors">Salsa Nivel Intermedio</h3>
               <p id="ritmo-2-subtitle" class="text-xs theme-accent-text font-medium mt-1">Figuras y Dinamismo</p>
               <p id="ritmo-2-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">
                 Aumenta tu repertorio de figuras en pista social, giros dobles, cross body lead, cambio de manos y conexión en pareja.
@@ -1449,9 +1476,9 @@
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span id="ritmo-3-tag" class="text-[11px] font-medium tracking-wide px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-slate-300">Mar y Jue • 8 PM</span>
-                <span class="text-xs theme-accent-text font-bold">Avanzado</span>
+                <span class="text-xs theme-accent-text font-bold">Nivel Avanzado</span>
               </div>
-              <h3 id="ritmo-3-title" class="font-serif-title font-bold text-xl text-white theme-hover-accent transition-colors">Salsa Avanzados</h3>
+              <h3 id="ritmo-3-title" class="font-serif-title font-bold text-xl text-white theme-hover-accent transition-colors">Salsa Nivel Avanzado</h3>
               <p id="ritmo-3-subtitle" class="text-xs theme-accent-text font-medium mt-1">Velocidad, Shines y Estilo</p>
               <p id="ritmo-3-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">
                 Técnica de alto nivel para bailar con precisión a velocidades rápidas, giros múltiples limpios y expresión escénica.
@@ -1478,9 +1505,9 @@
             <div>
               <div class="flex items-center justify-between mb-4">
                 <span id="ritmo-4-tag" class="text-[11px] font-medium tracking-wide px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.08] text-slate-300">Lun y Vie • 8 PM</span>
-                <span class="text-xs theme-accent-text font-bold">Intermedio</span>
+                <span class="text-xs theme-accent-text font-bold">Todos los Niveles</span>
               </div>
-              <h3 id="ritmo-4-title" class="font-serif-title font-bold text-xl text-white theme-hover-accent transition-colors">Cumbia Intermedio</h3>
+              <h3 id="ritmo-4-title" class="font-serif-title font-bold text-xl text-white theme-hover-accent transition-colors">Cumbia • Todos los Niveles</h3>
               <p id="ritmo-4-subtitle" class="text-xs theme-accent-text font-medium mt-1">Sabor, Cadencia y Vueltas</p>
               <p id="ritmo-4-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">
                 Aprende la cadencia latina, estilo sonidero y figuras tradicionales para disfrutar en cualquier fiesta o evento social.
@@ -1591,6 +1618,55 @@
 
             </div>
 
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION: VIDEOS & REDES SOCIALES EN ACCIÓN -->
+    <section id="videos" class="py-16 bg-[#060B1A] relative border-b border-white/[0.06] scroll-mt-24 cv-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-badge text-xs font-semibold uppercase tracking-widest">
+            <span id="videos-badge-text">🎬 Pasión en la Pista</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif-title font-extrabold text-white" id="videos-title-container">
+            Nuestras Clases en <span class="gold-gradient-text">Acción</span>
+          </h2>
+          <p id="videos-subtitle-text" class="text-slate-300 text-sm sm:text-base">
+            El ambiente, energía y progreso de nuestros alumnos en Casa de Cultura.
+          </p>
+        </div>
+
+        <!-- Video Cards Grid -->
+        <div id="videos-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-stretch">
+          <!-- Inyectado dinámicamente por JavaScript -->
+        </div>
+
+        <!-- Social Channels Footer CTA Banner -->
+        <div class="mt-12 p-6 rounded-2xl bg-[#0A0F1F]/90 border border-white/[0.08] max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left shadow-lg">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-xl theme-icon-box flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <h4 class="font-serif-title font-bold text-white text-base">¿Quieres ver más videos diarios?</h4>
+              <p class="text-xs text-slate-300 mt-0.5">Publicamos historias, pasos de baile, coreografías y ensayos en nuestras redes sociales oficiales.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap justify-center flex-shrink-0">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="dynamic-social-instagram inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-white text-xs font-medium shadow-sm transition-all">
+              <span>Instagram</span>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="dynamic-social-facebook inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-white text-xs font-medium shadow-sm transition-all">
+              <span>Facebook</span>
+            </a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="dynamic-social-tiktok inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.12] text-white text-xs font-medium shadow-sm transition-all">
+              <span>TikTok</span>
+            </a>
           </div>
         </div>
 
@@ -1751,8 +1827,28 @@
           </p>
         </div>
 
+        <!-- Resumen de calificación promedio + filtros inteligentes por clase -->
+        <div id="testimonials-summary-bar" class="mb-8 flex flex-col items-center gap-3.5"></div>
+
         <div id="testimonials-grid-container" class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           <!-- Inyectado dinámicamente por site_config_loader.js con soporte de fotos e iniciales -->
+        </div>
+
+        <!-- Botón de paginación progresiva ("Ver más experiencias" / "Mostrar menos") -->
+        <div id="testimonials-pagination-bar" class="mt-7 text-center"></div>
+
+        <!-- Botón para que alumnos dejen su propia experiencia -->
+        <div class="mt-10 text-center">
+          <div class="inline-flex flex-col sm:flex-row items-center gap-3 p-4 sm:px-6 rounded-2xl bg-[#0B1428]/80 border border-white/[0.1] shadow-lg">
+            <div class="text-center sm:text-left">
+              <p class="text-sm font-bold text-white">¿Ya tomas clases con nosotros?</p>
+              <p class="text-xs text-slate-300">Cuéntanos cómo ha sido tu experiencia en la pista.</p>
+            </div>
+            <button type="button" onclick="openReviewModal()" class="btn-gold px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider font-extrabold flex items-center gap-2 whitespace-nowrap cursor-pointer active:scale-95">
+              <span>⭐</span>
+              <span>Dejar mi experiencia</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -1776,19 +1872,19 @@
               Nuestras clases se imparten en la prestigiada <strong class="text-white">Casa de Cultura de San Martín de las Pirámides</strong>. Un espacio seguro, céntrico, con duela de madera adecuada para giros y un ambiente 100% familiar.
             </p>
 
-            <div class="space-y-3.5">
-              <div id="venue-address-row" class="flex items-start gap-3.5 text-slate-200">
-                <span class="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.08] theme-accent-text flex items-center justify-center shrink-0 mt-0.5">
+            <div class="space-y-2.5">
+              <div id="venue-address-row" class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-slate-200">
+                <span class="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 </span>
                 <div>
                   <strong class="block text-white text-sm">Dirección</strong>
-                  <span id="contact-address-full" class="text-xs text-slate-400">San Martín de las Pirámides, Estado de México (a unos minutos de la Zona Arqueológica).</span>
+                  <span id="contact-address-full" class="text-xs text-slate-300 leading-relaxed">San Martín de las Pirámides, Estado de México (a unos minutos de la Zona Arqueológica).</span>
                 </div>
               </div>
 
-              <div id="venue-phone-row" class="flex items-start gap-3.5 text-slate-200">
-                <span class="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.08] theme-accent-text flex items-center justify-center shrink-0 mt-0.5">
+              <div id="venue-phone-row" class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-slate-200">
+                <span class="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
                 </span>
                 <div>
@@ -1797,29 +1893,29 @@
                 </div>
               </div>
 
-              <div class="flex items-start gap-3.5 text-slate-200">
-                <span class="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.08] theme-accent-text flex items-center justify-center shrink-0 mt-0.5">
+              <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-slate-200">
+                <span class="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </span>
                 <div>
                   <strong class="block text-white text-sm">Días y Horarios de Clase</strong>
-                  <span class="text-xs text-slate-400">Lunes, Martes, Jueves y Viernes de 7:00 PM a 9:00 PM.</span>
+                  <span class="text-xs text-slate-300">Lunes, Martes, Jueves y Viernes de 7:00 PM a 9:00 PM.</span>
                 </div>
               </div>
 
-              <div class="flex items-start gap-3.5 text-slate-200">
-                <span class="w-7 h-7 rounded-lg bg-white/[0.04] border border-white/[0.08] theme-accent-text flex items-center justify-center shrink-0 mt-0.5">
+              <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.07] text-slate-200">
+                <span class="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
                   <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 </span>
                 <div>
-                  <strong class="block text-white text-sm">Estacionamiento</strong>
-                  <span class="text-xs text-slate-400">Puedes estacionar en los alrededores de la Casa de Cultura y acceso a transporte local.</span>
+                  <strong class="block text-white text-sm">Estacionamiento y Acceso</strong>
+                  <span class="text-xs text-slate-300">Puedes estacionar en los alrededores de la Casa de Cultura y acceso a transporte local.</span>
                 </div>
               </div>
             </div>
 
-            <div class="pt-2 flex flex-wrap gap-4">
-              <a id="contact-maps-link" href="https://maps.google.com/?q=Casa+de+Cultura+San+Martin+de+las+Piramides" target="_blank" class="btn-gold text-xs uppercase py-3 px-6">
+            <div class="pt-2 flex flex-wrap gap-3">
+              <a id="contact-maps-link" href="https://maps.google.com/?q=Casa+de+Cultura+Neteotiloyan+San+Martin+de+las+Piramides" target="_blank" rel="noopener noreferrer" class="btn-gold text-xs uppercase py-3 px-6">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -1833,44 +1929,45 @@
             </div>
           </div>
 
-          <!-- Stylized Map & Cultural Emblem Card -->
+          <!-- Tarjeta Interactiva de Mapa y Sede -->
           <div class="lg:col-span-6">
-            <div class="p-6 sm:p-8 rounded-2xl bg-[#0A0F1F]/90 border border-white/[0.08] relative overflow-hidden space-y-6 shadow-xl">
-              <div class="flex items-center justify-between border-b border-white/[0.08] pb-4">
+            <div class="p-4 sm:p-6 rounded-2xl bg-[#0B1226]/95 border border-amber-400/20 relative overflow-hidden space-y-4 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
                 <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 rounded-lg theme-icon-box flex items-center justify-center font-bold">
+                  <div class="w-10 h-10 rounded-xl theme-icon-box flex items-center justify-center font-bold shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
                   </div>
                   <div>
-                    <h4 id="venue-name-title" class="font-bold text-white text-sm">Casa de Cultura Neteotiloyan</h4>
+                    <h4 id="venue-name-title" class="font-bold text-white text-sm sm:text-base">Casa de Cultura Neteotiloyan</h4>
                     <p id="venue-quote-text" class="text-xs theme-accent-text font-medium">"Son los mejores"</p>
                   </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 text-[10px] font-semibold uppercase tracking-wider border border-emerald-500/30">
-                  Sede Activa
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold uppercase tracking-wider border border-emerald-500/30 shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span>Sede Activa</span>
                 </span>
               </div>
 
-              <!-- Visual Map Mockup / Decorative Box -->
-              <div class="relative h-56 rounded-xl bg-gradient-to-br from-slate-900 via-[#0A122A] to-slate-950 border border-white/[0.08] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
-                <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:16px_16px]"></div>
-                
-                <div class="relative z-10 space-y-2">
-                  <div class="w-10 h-10 rounded-xl theme-accent-bg flex items-center justify-center mx-auto shadow-md">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                  </div>
-                  <h5 class="font-serif-title font-bold text-white text-base">San Martín de las Pirámides</h5>
-                  <p class="text-xs text-slate-400 max-w-sm">
-                    A pasos del centro y con la magia milenaria de las Pirámides de Teotihuacán.
-                  </p>
-                </div>
+              <!-- Mapa Interactivo Real de Google Maps -->
+              <div class="relative h-72 sm:h-80 rounded-xl overflow-hidden border border-white/[0.12] bg-slate-950 shadow-inner">
+                <iframe
+                  title="Mapa de Casa de Cultura Neteotiloyan en San Martín de las Pirámides"
+                  src="https://maps.google.com/maps?q=Casa+de+Cultura+Neteotiloyan+San+Martin+de+las+Piramides&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-full border-0"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen>
+                </iframe>
               </div>
 
-              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.08] text-xs text-slate-300 flex items-center justify-between">
-                <span>¿Primera vez que asistes?</span>
-                <button onclick="openBookingModal('General')" class="theme-accent-text hover:text-white font-medium underline underline-offset-2">
-                  Te apartamos lugar en recepción →
-                </button>
+              <div class="flex items-center justify-between gap-3 px-1 text-xs text-slate-300">
+                <span class="flex items-center gap-1.5">
+                  <span class="text-amber-400">📍</span>
+                  <span>San Martín de las Pirámides • A pasos del centro</span>
+                </span>
+                <a href="https://maps.google.com/?q=Casa+de+Cultura+Neteotiloyan+San+Martin+de+las+Piramides" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:text-amber-200 font-bold whitespace-nowrap hover:underline">
+                  Cómo llegar →
+                </a>
               </div>
             </div>
           </div>
@@ -2956,21 +3053,33 @@
         </p>
       </div>
 
-      <div class="space-y-2.5 pt-2">
+      <div class="space-y-3 pt-2">
         <!-- Opción 1: Enviar imagen directo a WhatsApp -->
-        <button type="button" onclick="shareScheduleImageViaWhatsApp()" class="w-full p-3.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 hover:border-emerald-400 flex items-center justify-between text-left transition-all group cursor-pointer shadow-sm active:scale-95">
+        <button type="button" onclick="shareScheduleImageViaWhatsApp()" class="w-full p-4 rounded-xl bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#2bf075] hover:to-[#17a393] text-slate-950 flex items-center justify-between text-left transition-all group cursor-pointer shadow-lg shadow-emerald-500/25 active:scale-95">
           <div class="flex items-center gap-3">
-            <span class="text-2xl">📲</span>
+            <svg class="w-7 h-7 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12.031 2C6.504 2 2.008 6.496 2.008 12.023c0 1.766.461 3.49 1.337 5.012L2 22l5.105-1.339a9.974 9.974 0 004.926 1.298h.004c5.526 0 10.023-4.497 10.023-10.024C22.058 6.496 17.561 2 12.031 2zm5.845 14.234c-.247.694-1.448 1.328-2.002 1.409-.506.075-1.163.106-1.878-.121-.434-.138-.991-.323-1.703-.63-2.997-1.293-4.953-4.324-5.103-4.524-.15-.2-1.219-1.622-1.219-3.095 0-1.472.771-2.196 1.045-2.495.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.431-.07.674.514.249.599.848 2.072.923 2.222.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.174-.314.39-.449.524-.15.149-.306.312-.131.611.174.299.776 1.281 1.667 2.075 1.145 1.021 2.111 1.338 2.41 1.487.299.15.474.125.648-.075.175-.2.748-.873.947-1.173.2-.299.399-.249.673-.15.274.1 1.745.823 2.044.973.299.15.499.224.573.349.075.125.075.723-.172 1.417z"/></svg>
             <div>
-              <span class="block text-xs font-bold text-emerald-300">Compartir por WhatsApp</span>
-              <span class="block text-[11px] text-slate-300">Enviar imagen oficial a un contacto o grupo</span>
+              <span class="block text-sm font-black">Enviar Directo a WhatsApp</span>
+              <span class="block text-xs font-semibold text-slate-900">Compartir con amigos o grupos de chat</span>
             </div>
           </div>
-          <span class="text-xs text-emerald-400 group-hover:translate-x-1 transition-transform">→</span>
+          <span class="text-sm font-black group-hover:translate-x-1 transition-transform">→</span>
         </button>
 
-        <!-- Opción 2: Copiar imagen al portapapeles -->
-        <button type="button" onclick="copyScheduleImageToClipboard()" class="w-full p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] flex items-center justify-between text-left transition-all group cursor-pointer active:scale-95">
+        <!-- Opción 2: Descargar cartel PNG -->
+        <button type="button" onclick="downloadSchedulePngDirectly()" class="w-full p-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center justify-between text-left transition-all group cursor-pointer shadow-md shadow-amber-400/20 active:scale-95">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📥</span>
+            <div>
+              <span class="block text-xs font-extrabold">Descargar Cartel en Alta Calidad</span>
+              <span class="block text-[11px] font-medium text-slate-900">Guardar en tu galería o carrete de fotos</span>
+            </div>
+          </div>
+          <span class="text-xs font-bold">Descargar</span>
+        </button>
+
+        <!-- Opción 3: Copiar imagen al portapapeles -->
+        <button type="button" onclick="copyScheduleImageToClipboard()" class="w-full p-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.12] flex items-center justify-between text-left transition-all group cursor-pointer active:scale-95">
           <div class="flex items-center gap-3">
             <span class="text-lg">📋</span>
             <div>
@@ -3244,7 +3353,7 @@
   </button>
 
   <!-- REDES SOCIALES FLOTANTES / BOTÓN DE WHATSAPP -->
-  <a href="https://wa.me/525512345678" target="_blank" id="floating-wa-btn" class="dynamic-wa-link flex fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-4 md:bottom-6 md:right-6 z-40 p-3 sm:p-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl transition-all hover:scale-105 active:scale-95 items-center justify-center group" aria-label="Contactar por WhatsApp">
+  <a href="https://wa.me/525512345678" target="_blank" rel="noopener noreferrer" id="floating-wa-btn" class="dynamic-wa-link flex fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] right-4 md:bottom-6 md:right-6 z-40 p-3 sm:p-4 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl transition-all hover:scale-105 active:scale-95 items-center justify-center group" aria-label="Contactar por WhatsApp">
     <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="currentColor" viewBox="0 0 24 24">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
@@ -3272,6 +3381,310 @@
       <span class="text-[10px] font-medium mt-1">Sede</span>
     </a>
   </nav>
+
+  <!-- MODAL: ENVIAR EXPERIENCIA REAL (RESEÑA DE ALUMNO CON MODERACIÓN Y ANTI-SPAM) -->
+  <div id="review-submit-modal" style="display: none; z-index: 99999;" class="fixed inset-0 z-[99999] modal-backdrop hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto" onclick="if (event.target === this) closeReviewModal();">
+    <div class="bg-[#0B0F19] border border-white/[0.12] rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="closeReviewModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-sm p-1.5 rounded-lg hover:bg-white/[0.06] transition-colors cursor-pointer" aria-label="Cerrar modal">✕</button>
+
+      <!-- VISTA 1: FORMULARIO -->
+      <div id="review-form-view">
+      <div class="text-center space-y-1 mb-4">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-400/15 text-amber-300 border border-amber-400/30 text-lg">⭐</span>
+        <h3 class="font-serif-title font-bold text-lg text-white">Comparte tu Experiencia</h3>
+        <p class="text-xs text-slate-400">Tu opinión ayuda a que más personas se animen a bailar en Casa de Cultura.</p>
+      </div>
+
+      <form id="student-review-form" onsubmit="handleStudentReviewSubmit(event)" class="space-y-3.5 text-left">
+        <!-- Campo Honeypot invisible anti-bot (no llenar) -->
+        <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+          <label for="review-website-hp">Sitio web</label>
+          <input type="text" id="review-website-hp" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <!-- Nombre -->
+        <div>
+          <label for="review-name" class="block text-xs font-semibold text-slate-300 mb-1">Tu nombre *</label>
+          <input type="text" id="review-name" required minlength="2" maxlength="60" placeholder="Ej: Mariana G. o Luis & Ana" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+        </div>
+
+        <!-- Nivel / Clase -->
+        <div>
+          <label for="review-level" class="block text-xs font-semibold text-slate-300 mb-1">¿Qué clase tomas? *</label>
+          <select id="review-level" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+            <option value="Salsa Cubana">Salsa Cubana</option>
+            <option value="Salsa en Línea">Salsa en Línea</option>
+            <option value="Cumbia">Cumbia</option>
+            <option value="Salsa & Cumbia">Salsa & Cumbia</option>
+          </select>
+        </div>
+
+        <!-- Estrellas interactivas -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tu calificación *</label>
+          <div id="review-stars-picker" class="flex items-center gap-1.5">
+            <button type="button" onclick="setReviewStars(1)" data-star="1" class="review-star-btn text-2xl text-amber-400 hover:scale-110 transition-transform cursor-pointer" aria-label="1 estrella">★</button>
+            <button type="button" onclick="setReviewStars(2)" data-star="2" class="review-star-btn text-2xl text-amber-400 hover:scale-110 transition-transform cursor-pointer" aria-label="2 estrellas">★</button>
+            <button type="button" onclick="setReviewStars(3)" data-star="3" class="review-star-btn text-2xl text-amber-400 hover:scale-110 transition-transform cursor-pointer" aria-label="3 estrellas">★</button>
+            <button type="button" onclick="setReviewStars(4)" data-star="4" class="review-star-btn text-2xl text-amber-400 hover:scale-110 transition-transform cursor-pointer" aria-label="4 estrellas">★</button>
+            <button type="button" onclick="setReviewStars(5)" data-star="5" class="review-star-btn text-2xl text-amber-400 hover:scale-110 transition-transform cursor-pointer" aria-label="5 estrellas">★</button>
+            <span id="review-stars-label" class="ml-2 text-xs font-bold text-amber-300">5 de 5 estrellas</span>
+          </div>
+          <input type="hidden" id="review-stars-val" value="5">
+        </div>
+
+        <!-- Comentario -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="review-text" class="block text-xs font-semibold text-slate-300">Tu comentario *</label>
+            <span id="review-char-count" class="text-[11px] text-slate-400">0 / 500</span>
+          </div>
+          <textarea id="review-text" required minlength="15" maxlength="500" rows="3" oninput="updateReviewCharCount()" placeholder="Cuéntanos qué te ha gustado de las clases, el ambiente o tu avance..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none resize-none"></textarea>
+        </div>
+
+        <!-- Foto opcional desde el celular -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tu foto (Opcional)</label>
+          <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-900/80 border border-slate-700/80">
+            <div id="review-photo-preview-box" class="w-12 h-12 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-sm shrink-0 overflow-hidden">
+              📷
+            </div>
+            <div class="flex-1 min-w-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.08] hover:bg-white/[0.14] text-white text-xs font-semibold cursor-pointer transition-colors">
+                <span>Subir foto del celular</span>
+                <input type="file" id="review-photo-input" accept="image/*" class="hidden" onchange="handleReviewPhotoSelect(event)">
+              </label>
+              <button type="button" id="review-photo-clear-btn" onclick="clearReviewPhoto()" class="hidden ml-2 text-[11px] text-rose-400 hover:underline cursor-pointer">Quitar</button>
+              <p class="text-[11px] text-slate-400 mt-1">Si no subes foto, mostraremos tus iniciales.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp privado anti-spam -->
+        <div>
+          <label for="review-phone" class="block text-xs font-semibold text-slate-300 mb-1">Tu número de WhatsApp (10 dígitos) *</label>
+          <input type="tel" id="review-phone" required inputmode="numeric" placeholder="Ej: 5512345678" maxlength="15" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:border-amber-400 focus:outline-none">
+          <p class="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
+            <span>🔒</span>
+            <span>Privado: nunca se publica en la web. Solo valida alumnos reales y evita spam.</span>
+          </p>
+        </div>
+
+        <!-- Mensaje de estado / error -->
+        <div id="review-form-msg" class="hidden text-xs p-3 rounded-xl font-medium"></div>
+
+        <button type="submit" id="review-submit-btn" class="btn-gold w-full justify-center py-3 rounded-xl text-xs uppercase tracking-wider font-extrabold shadow-lg shadow-amber-500/20 cursor-pointer active:scale-95">
+          <span>✨</span> Enviar mi Experiencia
+        </button>
+      </form>
+      </div>
+
+      <!-- VISTA 2: PANTALLA DE CONFIRMACIÓN (RESEÑA ENVIADA) -->
+      <div id="review-success-view" class="hidden py-6 px-2 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400/50 text-emerald-300 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
+          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h3 class="font-serif-title font-extrabold text-xl text-white">¡Reseña Enviada!</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Muchas gracias por compartir tu experiencia en <strong class="text-amber-300">Ritmo Salsero</strong>.
+          </p>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Aparecerá publicada en la sección de Experiencias Reales en cuanto el administrador la apruebe.
+          </p>
+        </div>
+        <div class="pt-2">
+          <button type="button" onclick="closeReviewModal()" class="btn-gold w-full justify-center py-3 rounded-xl text-xs uppercase tracking-wider font-extrabold shadow-lg shadow-amber-500/20 cursor-pointer active:scale-95">
+            Entendido, volver al sitio
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      let _reviewPhotoDataUrl = "";
+      let _reviewModalOpenedAt = 0;
+
+      window.openReviewModal = function() {
+        const modal = document.getElementById("review-submit-modal");
+        if (!modal) return;
+        _reviewModalOpenedAt = Date.now();
+        const formView = document.getElementById("review-form-view");
+        const successView = document.getElementById("review-success-view");
+        if (formView) formView.classList.remove("hidden");
+        if (successView) successView.classList.add("hidden");
+        const msgEl = document.getElementById("review-form-msg");
+        if (msgEl) msgEl.classList.add("hidden");
+        modal.style.display = "flex";
+        modal.classList.remove("hidden");
+      };
+
+      window.closeReviewModal = function() {
+        const modal = document.getElementById("review-submit-modal");
+        if (!modal) return;
+        modal.style.display = "none";
+        modal.classList.add("hidden");
+      };
+
+      window.setReviewStars = function(rating) {
+        const val = Math.min(5, Math.max(1, parseInt(rating, 10) || 5));
+        const input = document.getElementById("review-stars-val");
+        if (input) input.value = String(val);
+        const label = document.getElementById("review-stars-label");
+        if (label) label.textContent = val + " de 5 estrella" + (val === 1 ? "" : "s");
+        document.querySelectorAll(".review-star-btn").forEach(btn => {
+          const s = parseInt(btn.getAttribute("data-star"), 10);
+          btn.classList.toggle("text-amber-400", s <= val);
+          btn.classList.toggle("text-slate-600", s > val);
+        });
+      };
+
+      window.updateReviewCharCount = function() {
+        const ta = document.getElementById("review-text");
+        const cnt = document.getElementById("review-char-count");
+        if (ta && cnt) cnt.textContent = ta.value.length + " / 500";
+      };
+
+      window.clearReviewPhoto = function() {
+        _reviewPhotoDataUrl = "";
+        const inp = document.getElementById("review-photo-input");
+        if (inp) inp.value = "";
+        const box = document.getElementById("review-photo-preview-box");
+        if (box) box.innerHTML = "📷";
+        const clearBtn = document.getElementById("review-photo-clear-btn");
+        if (clearBtn) clearBtn.classList.add("hidden");
+      };
+
+      // Recorta al centro en cuadrado 240x240 y comprime (~15-25 KB) para subida instantánea desde móvil
+      window.handleReviewPhotoSelect = function(e) {
+        const file = e.target && e.target.files && e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          showReviewMsg("Selecciona un archivo de imagen válido (JPG, PNG, WEBP).", true);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onload = function() {
+            const size = 240;
+            const canvas = document.createElement("canvas");
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            const minSide = Math.min(img.width, img.height);
+            const sx = (img.width - minSide) / 2;
+            const sy = (img.height - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            let dataUrl = canvas.toDataURL("image/jpeg", 0.76);
+            if (dataUrl.length > 60000) {
+              dataUrl = canvas.toDataURL("image/jpeg", 0.55);
+            }
+            _reviewPhotoDataUrl = dataUrl;
+            const box = document.getElementById("review-photo-preview-box");
+            if (box) box.innerHTML = `<img src="${dataUrl}" alt="Vista previa" class="w-full h-full object-cover">`;
+            const clearBtn = document.getElementById("review-photo-clear-btn");
+            if (clearBtn) clearBtn.classList.remove("hidden");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      function showReviewMsg(text, isError) {
+        const msgEl = document.getElementById("review-form-msg");
+        if (!msgEl) return;
+        msgEl.textContent = text;
+        msgEl.className = isError
+          ? "text-xs p-3 rounded-xl font-medium bg-rose-500/15 border border-rose-500/35 text-rose-300"
+          : "text-xs p-3 rounded-xl font-medium bg-emerald-500/15 border border-emerald-500/35 text-emerald-200";
+        msgEl.classList.remove("hidden");
+      }
+
+      window.handleStudentReviewSubmit = async function(e) {
+        e.preventDefault();
+        const hp = (document.getElementById("review-website-hp")?.value || "").trim();
+        if (hp !== "") {
+          // Bot detectado silenciosamente
+          closeReviewModal();
+          return;
+        }
+        if (Date.now() - _reviewModalOpenedAt < 2500) {
+          showReviewMsg("Por favor tómate un segundo para escribir tu experiencia.", true);
+          return;
+        }
+
+        const lastSent = parseInt(localStorage.getItem("ritmo_review_submitted_at") || "0", 10);
+        if (lastSent && (Date.now() - lastSent) < 3600000) {
+          showReviewMsg("Ya recibimos tu experiencia recientemente desde este dispositivo. ¡Muchas gracias!", true);
+          return;
+        }
+
+        const name = (document.getElementById("review-name")?.value || "").trim();
+        const role = (document.getElementById("review-level")?.value || "").trim();
+        const stars = parseInt(document.getElementById("review-stars-val")?.value || "5", 10);
+        const text = (document.getElementById("review-text")?.value || "").trim();
+        const phone = (document.getElementById("review-phone")?.value || "").replace(/\D/g, "");
+
+        if (name.length < 2) {
+          showReviewMsg("Escribe tu nombre (mínimo 2 letras).", true);
+          return;
+        }
+        if (text.length < 15) {
+          showReviewMsg("Cuéntanos un poquito más sobre tu experiencia (mínimo 15 caracteres).", true);
+          return;
+        }
+        if (phone.length < 10 || phone.length > 15) {
+          showReviewMsg("Ingresa un número de WhatsApp válido de 10 dígitos.", true);
+          return;
+        }
+
+        const btn = document.getElementById("review-submit-btn");
+        try {
+          if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = "<span>⏳</span> Enviando...";
+          }
+          if (!window.RitmoFirebase || typeof window.RitmoFirebase.submitReview !== "function") {
+            throw new Error("Servicio en la nube no disponible. Recarga la página e intenta de nuevo.");
+          }
+          await window.RitmoFirebase.submitReview({
+            name,
+            role,
+            stars,
+            text,
+            phone,
+            photo: _reviewPhotoDataUrl
+          });
+          localStorage.setItem("ritmo_review_submitted_at", String(Date.now()));
+          document.getElementById("student-review-form")?.reset();
+          clearReviewPhoto();
+          setReviewStars(5);
+          updateReviewCharCount();
+          const formView = document.getElementById("review-form-view");
+          const successView = document.getElementById("review-success-view");
+          if (formView) formView.classList.add("hidden");
+          if (successView) successView.classList.remove("hidden");
+        } catch (err) {
+          console.error("Error enviando reseña:", err);
+          if (err && (err.code === "permission-denied" || String(err.message || "").includes("Missing or insufficient permissions"))) {
+            showReviewMsg("Ya existe una experiencia registrada con este número de WhatsApp (o los datos no cumplen el formato).", true);
+          } else {
+            showReviewMsg("⚠️ " + (err.message || "No se pudo enviar tu reseña. Intenta de nuevo."), true);
+          }
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = "<span>✨</span> Enviar mi Experiencia";
+          }
+        }
+      };
+    })();
+  </script>
 
 </body>
 </html>

@@ -59,7 +59,7 @@ const DEFAULT_SCHEDULE_CONFIG = {
           slotIndex: 0,
           title: "Salsa Cubana",
           level: "Nivel Básico",
-          badge: "¡Desde Cero!",
+          badge: "Básico",
           focus: "Bases, Tiempos y Conteo",
           desc: "Paso básico cubano (Guapea), dile que no, enchufa y coordinación auditiva. ¡Ideal si empiezas de cero!",
           points: [
@@ -74,8 +74,8 @@ const DEFAULT_SCHEDULE_CONFIG = {
         {
           slotIndex: 1,
           title: "Salsa en Línea",
-          level: "Nivel Principiante",
-          badge: "Principiante",
+          level: "Nivel Básico",
+          badge: "Básico",
           focus: "Estilo On 1 y Giros",
           desc: "Fundamentos de Salsa en Línea: Cross Body Lead, postura correcta y elegancia de brazos.",
           points: [
@@ -122,8 +122,8 @@ const DEFAULT_SCHEDULE_CONFIG = {
         {
           slotIndex: 1,
           title: "Salsa en Línea",
-          level: "Nivel Principiante",
-          badge: "Principiante",
+          level: "Nivel Básico",
+          badge: "Básico",
           focus: "Transiciones y Fluidez",
           desc: "Combinaciones de vueltas, giros dobles básicos y soltura en pista.",
           points: [
@@ -146,7 +146,7 @@ const DEFAULT_SCHEDULE_CONFIG = {
           slotIndex: 0,
           title: "Salsa Cubana",
           level: "Nivel Básico",
-          badge: "¡Desde Cero!",
+          badge: "Básico",
           focus: "Repaso y Práctica Social",
           desc: "Consolidación de pasos aprendidos en la semana con música real y técnica guiada.",
           points: [
@@ -199,60 +199,60 @@ const DEFAULT_SCHEDULE_CONFIG = {
 
 const THEME_STYLES = {
   blue: {
-    border: "border-white/[0.08] hover:border-blue-400/50",
-    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
-    badgeBg: "bg-blue-500/10 text-blue-300 border-blue-500/20",
-    accentText: "text-slate-300",
-    borderTop: "border-white/[0.06]"
+    border: "border-blue-500/40 hover:border-blue-400 shadow-md shadow-blue-950/50",
+    bg: "bg-gradient-to-br from-[#0B1A3A] to-[#071126] hover:from-[#0F224C] hover:to-[#0B1A3A]",
+    badgeBg: "bg-blue-500/25 text-blue-200 border-blue-400/40 font-bold",
+    accentText: "text-blue-100",
+    borderTop: "border-blue-500/25"
   },
   emerald: {
-    border: "border-white/[0.08] hover:border-emerald-400/50",
-    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
-    badgeBg: "bg-emerald-500/10 text-emerald-300 border-emerald-500/20",
-    accentText: "text-slate-300",
-    borderTop: "border-white/[0.06]"
+    border: "border-emerald-500/40 hover:border-emerald-400 shadow-md shadow-emerald-950/50",
+    bg: "bg-gradient-to-br from-[#06291C] to-[#041911] hover:from-[#093826] hover:to-[#06291C]",
+    badgeBg: "bg-emerald-500/25 text-emerald-200 border-emerald-400/40 font-bold",
+    accentText: "text-emerald-100",
+    borderTop: "border-emerald-500/25"
   },
   amber: {
-    border: "border-white/[0.08] hover:border-amber-400/50",
-    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
-    badgeBg: "bg-amber-500/10 text-amber-300 border-amber-500/20",
-    accentText: "text-slate-300",
-    borderTop: "border-white/[0.06]"
+    border: "border-amber-500/45 hover:border-amber-300 shadow-md shadow-amber-950/50",
+    bg: "bg-gradient-to-br from-[#331E05] to-[#1C1003] hover:from-[#472A08] hover:to-[#331E05]",
+    badgeBg: "bg-amber-500/25 text-amber-200 border-amber-400/45 font-bold",
+    accentText: "text-amber-100",
+    borderTop: "border-amber-500/25"
   },
   rose: {
-    border: "border-white/[0.08] hover:border-rose-400/50",
-    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
-    badgeBg: "bg-rose-500/10 text-rose-300 border-rose-500/20",
-    accentText: "text-slate-300",
-    borderTop: "border-white/[0.06]"
+    border: "border-rose-500/40 hover:border-rose-400 shadow-md shadow-rose-950/50",
+    bg: "bg-gradient-to-br from-[#330C19] to-[#1C060D] hover:from-[#4A1124] hover:to-[#330C19]",
+    badgeBg: "bg-rose-500/25 text-rose-200 border-rose-400/40 font-bold",
+    accentText: "text-rose-100",
+    borderTop: "border-rose-500/25"
   },
   purple: {
-    border: "border-white/[0.08] hover:border-purple-400/50",
-    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
-    badgeBg: "bg-purple-500/10 text-purple-300 border-purple-500/20",
-    accentText: "text-slate-300",
-    borderTop: "border-white/[0.06]"
+    border: "border-purple-500/40 hover:border-purple-400 shadow-md shadow-purple-950/50",
+    bg: "bg-gradient-to-br from-[#260E38] to-[#14061F] hover:from-[#36134F] hover:to-[#260E38]",
+    badgeBg: "bg-purple-500/25 text-purple-200 border-purple-400/40 font-bold",
+    accentText: "text-purple-100",
+    borderTop: "border-purple-500/25"
   },
   orange: {
-    border: "border-white/[0.08] hover:border-orange-400/50",
-    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
-    badgeBg: "bg-orange-500/10 text-orange-300 border-orange-500/20",
-    accentText: "text-slate-300",
-    borderTop: "border-white/[0.06]"
+    border: "border-orange-500/40 hover:border-orange-400 shadow-md shadow-orange-950/50",
+    bg: "bg-gradient-to-br from-[#2E1508] to-[#1A0A04] hover:from-[#3E1C0A] hover:to-[#2E1508]",
+    badgeBg: "bg-orange-500/25 text-orange-200 border-orange-400/40 font-bold",
+    accentText: "text-orange-100",
+    borderTop: "border-orange-500/25"
   },
   cyan: {
-    border: "border-white/[0.08] hover:border-cyan-400/50",
-    bg: "bg-[#0A0F1F]/90 hover:bg-[#0D152A]",
-    badgeBg: "bg-cyan-500/10 text-cyan-300 border-cyan-500/20",
-    accentText: "text-slate-300",
-    borderTop: "border-white/[0.06]"
+    border: "border-cyan-500/40 hover:border-cyan-400 shadow-md shadow-cyan-950/50",
+    bg: "bg-gradient-to-br from-[#072636] to-[#04151F] hover:from-[#0B354C] hover:to-[#072636]",
+    badgeBg: "bg-cyan-500/25 text-cyan-200 border-cyan-400/40 font-bold",
+    accentText: "text-cyan-100",
+    borderTop: "border-cyan-500/25"
   },
   slate: {
-    border: "border-dashed border-white/[0.06]",
-    bg: "bg-slate-950/20",
-    badgeBg: "bg-white/[0.03] text-slate-400 border-white/[0.06]",
-    accentText: "text-slate-400",
-    borderTop: "border-white/[0.06]"
+    border: "border-dashed border-slate-700/80 hover:border-slate-600",
+    bg: "bg-slate-900/60 hover:bg-slate-900/80",
+    badgeBg: "bg-slate-800/80 text-slate-300 border-slate-700 font-semibold",
+    accentText: "text-slate-300",
+    borderTop: "border-slate-800"
   }
 };
 
@@ -382,6 +382,14 @@ function resetScheduleToDefault() {
 /**
  * Renderiza la tabla completa semanal (Parrilla)
  */
+function normalizeUnifiedLevelLabel(val) {
+  const s = String(val || "").trim();
+  const low = s.toLowerCase();
+  if (low.includes("desde cero") || low === "principiante" || low === "principiantes") return "Básico";
+  if (low === "nivel principiante") return "Nivel Básico";
+  return s;
+}
+
 function renderScheduleTable() {
   const tbody = document.getElementById("schedule-table-body");
   if (!tbody) return;
@@ -395,11 +403,11 @@ function renderScheduleTable() {
     html += `
       <tr class="hover:bg-slate-900/40 transition-colors">
         <!-- Columna Hora (Fijada a la izquierda en scroll horizontal móvil) -->
-        <td class="p-4 sm:p-5 align-middle sticky left-0 z-10 bg-[#081024] border-r theme-border shadow-md">
-          <div class="font-serif-title font-bold theme-accent-text text-sm sm:text-base">${slot.label}</div>
-          <div class="text-[11px] text-slate-400 uppercase tracking-widest">${slot.sublabel}</div>
-          <div class="mt-2 inline-flex items-center gap-1 text-[10px] theme-accent-text font-medium">
-            <span class="w-1.5 h-1.5 rounded-full theme-accent-bg"></span> ${slot.duration}
+        <td class="p-4 sm:p-5 align-middle sticky left-0 z-10 bg-[#0B132B] border-r-2 border-amber-500/30 shadow-xl">
+          <div class="font-serif-title font-extrabold text-amber-300 text-base sm:text-lg">${slot.label}</div>
+          <div class="text-[11px] text-slate-300 font-semibold uppercase tracking-widest">${slot.sublabel}</div>
+          <div class="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> ${slot.duration}
           </div>
         </td>
     `;
@@ -411,11 +419,11 @@ function renderScheduleTable() {
       if (!dayData || !dayData.hasClasses) {
         // Día sin clases (ej. Miércoles)
         html += `
-          <td class="p-3 align-middle text-center bg-slate-950/20 schedule-cell" data-class="descanso">
-            <div class="p-4 rounded-xl border border-dashed border-slate-800 text-slate-500 text-xs relative group">
-              <span class="block text-lg mb-1">${dayData?.restIcon || "🌙"}</span>
-              <span class="font-medium text-slate-400">${dayData?.restTitle || "Sin Clases"}</span>
-              <span class="block text-[10px] text-slate-600 mt-1">${dayData?.restSubtitle || "Día de descanso"}</span>
+          <td class="p-3 align-middle text-center bg-slate-950/30 schedule-cell" data-class="descanso">
+            <div class="p-4 rounded-xl border border-dashed border-slate-700/80 bg-slate-900/60 text-slate-300 text-xs relative group">
+              <span class="block text-2xl mb-1">${dayData?.restIcon || "🌙"}</span>
+              <span class="font-bold text-white text-sm">${dayData?.restTitle || "Sin Clases"}</span>
+              <span class="block text-[11px] text-slate-400 mt-1">${dayData?.restSubtitle || "Día de descanso"}</span>
             </div>
           </td>
         `;
@@ -439,17 +447,16 @@ function renderScheduleTable() {
               <div class="class-card p-3.5 rounded-xl border ${theme.border} ${theme.bg} text-left relative transition-all">
                 
                 <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${theme.badgeBg}">
-                    ${classItem.badge || classItem.level}
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded border ${theme.badgeBg}">
+                    ${normalizeUnifiedLevelLabel(classItem.badge || classItem.level)}
                   </span>
                   <span class="text-sm">${classItem.icon || "💃"}</span>
                 </div>
 
-                <h3 class="font-serif-title font-bold text-white text-sm sm:text-base leading-tight">${classItem.title}</h3>
-                <p class="text-xs ${theme.accentText} font-medium mt-0.5 line-clamp-1">${classItem.focus || classItem.level}</p>
+                <h3 class="font-serif-title font-extrabold text-white text-sm sm:text-base leading-tight">${classItem.title}</h3>
 
                 <div class="mt-2.5 pt-2 border-t ${theme.borderTop} flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-300">
-                  <span class="font-medium whitespace-nowrap">${dayData.name}</span>
+                  <span class="font-semibold whitespace-nowrap">${dayData.name}</span>
                 </div>
               </div>
             </td>
@@ -519,21 +526,16 @@ function renderMobileDayCards(initialActiveDay) {
                 <span class="tracking-wide">${slot.time}</span>
               </div>
               <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${theme.badgeBg} shrink-0">
-                ${c.badge || c.level}
+                ${normalizeUnifiedLevelLabel(c.badge || c.level)}
               </span>
             </div>
 
             <!-- Fila 2: Título del Ritmo e Ícono -->
-            <div class="border-t border-white/[0.08] pt-2 flex items-center justify-between gap-3">
-              <div>
-                <h4 class="font-serif-title font-extrabold text-lg text-white tracking-wide leading-tight">
-                  ${c.title}
-                </h4>
-                <p class="text-xs text-slate-300 font-medium mt-0.5">
-                  ${c.level}
-                </p>
-              </div>
-              <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/[0.1] flex items-center justify-center text-xl shrink-0 shadow-sm">
+            <div class="border-t border-white/[0.08] pt-2.5 flex items-center justify-between gap-3">
+              <h4 class="font-serif-title font-extrabold text-lg text-white tracking-wide leading-tight">
+                ${c.title}
+              </h4>
+              <div class="w-10 h-10 rounded-xl bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-xl shrink-0 shadow-sm">
                 ${c.icon || "💃"}
               </div>
             </div>
@@ -1041,7 +1043,7 @@ function populateEditorFields(dayIndex, focusSlot = null) {
           <!-- Ritmo / Título -->
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Ritmo / Título Principal</label>
-            <input type="text" id="slot-${slotIndex}-title" value="${classItem.title}" placeholder="Ej. Salsa Cubana, Cumbia, Bachata" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
+            <input type="text" id="slot-${slotIndex}-title" value="${classItem.title}" placeholder="Ej. Salsa Cubana, Salsa en Línea, Cumbia" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:border-amber-400 focus:outline-none">
           </div>
 
           <!-- BOTONES RÁPIDOS PERSONALIZABLES -->
@@ -1712,73 +1714,40 @@ function drawRitmoSunEmblem(ctx, x, y, size) {
 }
 
 /**
- * Renderiza el lienzo completo del horario web oficial en Ultra Alta Resolución
+ * Renderiza el lienzo completo del horario web oficial en Alta Resolución
+ * Estilo Editorial Claro (Marfil, Azul Marino y Oro) — Ultra legible para WhatsApp e impresión, cero neón.
  */
 function renderScheduleCanvasContent(canvas, ctx, logoImg) {
   const W = 1080;
-  const H = 1920; // Formato Vertical 9:16 Minimalista (Obsidian & Gold de Lujo, Sin Saturación de Color)
+  const H = 1620; // Formato Vertical 2:3 Editorial limpio y legible para WhatsApp
 
-  // 1. FONDO NOCTURNO ELEGANTE Y SUAVE (OBSIDIANA SUAVE, NO DAÑA LA VISTA)
-  const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-  bgGrad.addColorStop(0, "#050814");
-  bgGrad.addColorStop(0.25, "#081024");
-  bgGrad.addColorStop(0.65, "#060D1E");
-  bgGrad.addColorStop(1, "#030610");
+  const COLOR_CREAM_BG = "#FAF6EC";
+  const COLOR_NAVY = "#0B1F36";
+  const COLOR_GOLD = "#C99D36";
+  const COLOR_GOLD_LIGHT = "#E8C052";
+  const COLOR_CARD_BG = "#FFFDF8";
+  const COLOR_CARD_BORDER = "#D8B96A";
+
+  const FONT_MAIN = "'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+
+  // 1. FONDO MARFIL / CREMA LIMPIO (SIN NEÓN)
+  const bgGrad = ctx.createRadialGradient(W / 2, H * 0.35, 100, W / 2, H / 2, H * 0.85);
+  bgGrad.addColorStop(0, "#FDFBF4");
+  bgGrad.addColorStop(0.65, COLOR_CREAM_BG);
+  bgGrad.addColorStop(1, "#F3ECE0");
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // Halo de iluminación tenue y cálida en la cabecera
-  const ambient = ctx.createRadialGradient(W / 2, 190, 30, W / 2, 220, 650);
-  ambient.addColorStop(0, "rgba(229, 184, 75, 0.16)");
-  ambient.addColorStop(0.6, "rgba(229, 184, 75, 0.03)");
-  ambient.addColorStop(1, "rgba(0, 0, 0, 0)");
-  ctx.fillStyle = ambient;
-  ctx.fillRect(0, 0, W, H);
-
-  // Puntos estelares sutiles y delicados
-  ctx.save();
-  ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
-  const starSeeds = [
-    [90, 80, 1.8], [240, 150, 1.2], [460, 90, 2], [730, 130, 1.2],
-    [970, 75, 1.8], [110, 520, 1.2], [980, 590, 1.8], [95, 1080, 1.5],
-    [975, 1220, 1.2], [85, 1620, 1.8], [980, 1700, 1.8], [540, 1890, 1.2]
-  ];
-  starSeeds.forEach(([sx, sy, sr]) => {
-    ctx.beginPath();
-    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
-    ctx.fill();
-  });
-  ctx.restore();
-
-  // 2. MARCO DORADO FINO Y ELEGANTE
-  ctx.save();
-  ctx.lineWidth = 3;
-  const borderGrad = ctx.createLinearGradient(0, 0, W, H);
-  borderGrad.addColorStop(0, "#F7E5A9");
-  borderGrad.addColorStop(0.35, "#D8A738");
-  borderGrad.addColorStop(0.7, "#8C6314");
-  borderGrad.addColorStop(1, "#F7E5A9");
-  ctx.strokeStyle = borderGrad;
-  drawCanvasRoundRect(ctx, 30, 30, W - 60, H - 60, 24);
-  ctx.stroke();
-
-  // Marco interior sutil
-  ctx.lineWidth = 1;
-  ctx.strokeStyle = "rgba(229, 184, 75, 0.35)";
-  drawCanvasRoundRect(ctx, 42, 42, W - 84, H - 84, 18);
-  ctx.stroke();
-  ctx.restore();
-
-  // 3. ENCABEZADO MINIMALISTA CENTRADO
-  // Logotipo / Emblema
-  const emblemSize = 125;
+  // 2. LOGOTIPO CENTRADO ARRIBA (INTACTO)
+  const emblemSize = 200;
   const emblemX = (W - emblemSize) / 2;
-  const emblemY = 60;
+  const emblemY = 28;
   if (logoImg && logoImg.complete && logoImg.naturalWidth > 0) {
     try {
       ctx.save();
-      ctx.shadowColor = "rgba(0, 0, 0, 0.7)";
-      ctx.shadowBlur = 16;
+      ctx.shadowColor = "rgba(11, 31, 54, 0.22)";
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
       ctx.drawImage(logoImg, emblemX, emblemY, emblemSize, emblemSize);
       ctx.restore();
     } catch (e) {
@@ -1788,267 +1757,301 @@ function renderScheduleCanvasContent(canvas, ctx, logoImg) {
     drawRitmoSunEmblem(ctx, emblemX, emblemY, emblemSize);
   }
 
-  // Tipografía moderna, redondeada y amigable para la vista (Plus Jakarta Sans / Clean Modern UI)
-  const FONT_FRIENDLY = "'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-
-  // Título: RITMO SALSERO (Elegante dorado champán, nítido y amigable)
+  // 3. ENCABEZADO TIPOGRAFÍA EDITORIAL
   ctx.save();
   ctx.textAlign = "center";
-  ctx.font = "800 52px " + FONT_FRIENDLY;
-  const titleGrad = ctx.createLinearGradient(W / 2 - 240, 190, W / 2 + 240, 235);
-  titleGrad.addColorStop(0, "#FFF9E6");
-  titleGrad.addColorStop(0.4, "#E5B84B");
-  titleGrad.addColorStop(0.8, "#B8861B");
-  titleGrad.addColorStop(1, "#FDF3C7");
-  ctx.fillStyle = titleGrad;
-  ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
-  ctx.shadowBlur = 14;
-  ctx.fillText("RITMO SALSERO", W / 2, 230);
 
-  // Eslogan sobrio y moderno
-  ctx.font = "700 15px " + FONT_FRIENDLY;
-  ctx.fillStyle = "#D4AF37";
-  ctx.shadowBlur = 4;
-  ctx.fillText("ACADEMIA DE BAILE • SALSA & CUMBIA", W / 2, 264);
+  // Título Principal: RITMO SALSERO
+  ctx.font = "900 72px " + FONT_MAIN;
+  ctx.fillStyle = COLOR_NAVY;
+  ctx.fillText("RITMO SALSERO", W / 2, 296);
 
-  // Sede Oficial sutil y clara
-  ctx.font = "500 14px " + FONT_FRIENDLY;
-  ctx.fillStyle = "#CBD5E1";
-  ctx.shadowBlur = 0;
-  ctx.fillText("📍 Casa de Cultura Neteotiloyan • San Martín de las Pirámides", W / 2, 296);
+  // Subtítulo con líneas doradas a los costados
+  const subTitle = "ACADEMIA DE BAILE  •  SALSA & CUMBIA";
+  ctx.font = "800 21px " + FONT_MAIN;
+  ctx.fillStyle = COLOR_NAVY;
+  ctx.fillText(subTitle, W / 2, 338);
+
+  const subMetrics = ctx.measureText(subTitle);
+  const subHalf = subMetrics.width / 2;
+  ctx.strokeStyle = COLOR_GOLD;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(36, 331);
+  ctx.lineTo(W / 2 - subHalf - 18, 331);
+  ctx.moveTo(W / 2 + subHalf + 18, 331);
+  ctx.lineTo(W - 36, 331);
+  ctx.stroke();
+
+  // Ubicación
+  ctx.font = "600 22px " + FONT_MAIN;
+  ctx.fillStyle = "#1E293B";
+  ctx.fillText("Casa de Cultura Neteotiloyan  •  San Martín de las Pirámides", W / 2, 376);
   ctx.restore();
 
-  // 4. DISTRIBUCIÓN EN CUADRÍCULA 2x2 CON DIVISOR DE MIÉRCOLES (MÁXIMA CLARIDAD Y EQUILIBRIO VISUAL)
-  // Lunes y Martes arriba (Fila 1), Miércoles divisor en medio, Jueves y Viernes abajo (Fila 2)
+  // 4. DISTRIBUCIÓN 2x2 EN CONTENEDORES CÁLIDOS POR DÍA (OPCIÓN B — CADA DÍA ENCERRADO)
   const slots = currentSchedule.slots || [
     { label: "7:00 PM", sublabel: "a 8:00 PM", time: "7:00 PM a 8:00 PM" },
     { label: "8:00 PM", sublabel: "a 9:00 PM", time: "8:00 PM a 9:00 PM" }
   ];
 
-  // Configuración de los 4 días de clase en cuadrícula 2x2
-  // Ancho útil = 980px (X=50 a X=1030). Separación entre columnas = 20px. Ancho de cada tarjeta = 480px.
+  const colW = 492;
+  const leftX = 36;
+  const rightX = W - 36 - colW; // 552
+
   const dayConfigs = [
-    { dayIndex: 1, name: "LUNES", x: 50, y: 330, width: 480, height: 660 },
-    { dayIndex: 2, name: "MARTES", x: 550, y: 330, width: 480, height: 660 },
-    { dayIndex: 4, name: "JUEVES", x: 50, y: 1098, width: 480, height: 660 },
-    { dayIndex: 5, name: "VIERNES", x: 550, y: 1098, width: 480, height: 660 }
+    { dayIndex: 1, name: "LUNES", x: leftX, y: 396, width: colW, height: 396 },
+    { dayIndex: 2, name: "MARTES", x: rightX, y: 396, width: colW, height: 396 },
+    { dayIndex: 4, name: "JUEVES", x: leftX, y: 988, width: colW, height: 396 },
+    { dayIndex: 5, name: "VIERNES", x: rightX, y: 988, width: colW, height: 396 }
   ];
 
-  // Separador Miércoles de Descanso Semanal (Elegante cinta dorada obsidiana)
-  const miercolesY = 1010;
-  const miercolesW = 980;
-  const miercolesX = 50;
-  const miercolesH = 68;
-
-  ctx.save();
-  const mGrad = ctx.createLinearGradient(miercolesX, miercolesY, miercolesX + miercolesW, miercolesY + miercolesH);
-  mGrad.addColorStop(0, "rgba(14, 22, 42, 0.90)");
-  mGrad.addColorStop(0.5, "rgba(24, 34, 62, 0.90)");
-  mGrad.addColorStop(1, "rgba(14, 22, 42, 0.90)");
-  ctx.fillStyle = mGrad;
-  ctx.strokeStyle = "rgba(229, 184, 75, 0.45)";
-  ctx.lineWidth = 1.2;
-  if (ctx.setLineDash) ctx.setLineDash([8, 6]);
-  drawCanvasRoundRect(ctx, miercolesX, miercolesY, miercolesW, miercolesH, 16);
-  ctx.fill();
-  ctx.stroke();
-  if (ctx.setLineDash) ctx.setLineDash([]);
-
-  ctx.textAlign = "center";
-  ctx.font = "800 20px " + FONT_FRIENDLY;
-  ctx.fillStyle = "#F3CA65";
-  ctx.fillText("🌙  MIÉRCOLES  •  DESCANSO SEMANAL", W / 2, miercolesY + 31);
-
-  ctx.font = "500 14px " + FONT_FRIENDLY;
-  ctx.fillStyle = "#94A3B8";
-  ctx.fillText("Día sin clases presenciales  •  Recarga de energía para retomar Jueves y Viernes", W / 2, miercolesY + 53);
-  ctx.restore();
-
-  // Renderizar las 4 tarjetas de días (Lunes, Martes, Jueves, Viernes)
   dayConfigs.forEach(dConf => {
     const dayData = currentSchedule.days ? currentSchedule.days[dConf.dayIndex] : null;
     if (!dayData || !dayData.classes) return;
-    render2x2DayCardOnCanvas(ctx, dConf.x, dConf.y, dConf.width, dConf.height, dConf.name, dayData, slots, FONT_FRIENDLY);
+    render2x2DayCardOnCanvas(ctx, dConf.x, dConf.y, dConf.width, dConf.height, dConf.name, dayData, slots, FONT_MAIN);
   });
 
-  // 5. PIE DE PÁGINA / MARCA DE AGUA ELEGANTE
+  // 5. BANNER CENTRAL: MIÉRCOLES (DESCANSO SEMANAL)
+  const miercData = currentSchedule.days ? currentSchedule.days[3] : null;
+  const mX = 36;
+  const mY = 816;
+  const mW = W - 72; // 1008
+  const mH = 148;
+
   ctx.save();
-  ctx.strokeStyle = "rgba(229, 184, 75, 0.25)";
-  ctx.lineWidth = 1;
+  ctx.fillStyle = COLOR_NAVY;
+  drawCanvasRoundRect(ctx, mX, mY, mW, mH, 20);
+  ctx.fill();
+
+  // Título MIÉRCOLES con líneas doradas a los lados
+  ctx.textAlign = "center";
+  ctx.font = "800 40px " + FONT_MAIN;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillText("MIÉRCOLES", W / 2, mY + 52);
+
+  const mMetrics = ctx.measureText("MIÉRCOLES");
+  const mHalf = mMetrics.width / 2;
+  ctx.strokeStyle = COLOR_GOLD_LIGHT;
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.moveTo(120, 1805);
-  ctx.lineTo(W - 120, 1805);
+  ctx.moveTo(mX + 60, mY + 39);
+  ctx.lineTo(W / 2 - mHalf - 28, mY + 39);
+  ctx.moveTo(W / 2 + mHalf + 28, mY + 39);
+  ctx.lineTo(mX + mW - 60, mY + 39);
   ctx.stroke();
 
-  ctx.textAlign = "center";
-  ctx.font = "700 15px " + FONT_FRIENDLY;
-  ctx.fillStyle = "#E5B84B";
-  ctx.fillText("✨ RITMO SALSERO  •  ACADEMIA DE BAILE  •  SAN MARTÍN DE LAS PIRÁMIDES ✨", W / 2, 1838);
+  // Subtítulo dorado DESCANSO SEMANAL
+  ctx.font = "800 30px " + FONT_MAIN;
+  ctx.fillStyle = COLOR_GOLD_LIGHT;
+  const restTitle = (miercData && miercData.restTitle ? miercData.restTitle : "DESCANSO SEMANAL").toUpperCase();
+  ctx.fillText(restTitle, W / 2, mY + 95);
 
-  ctx.font = "500 14px " + FONT_FRIENDLY;
-  ctx.fillStyle = "#94A3B8";
-  ctx.fillText("Informes e inscripciones por WhatsApp  •  ¡Aprende a bailar y vive el ritmo!", W / 2, 1864);
+  // Texto en cursiva
+  ctx.font = "italic 600 20px " + FONT_MAIN;
+  ctx.fillStyle = "#F1F5F9";
+  const restSub = (miercData && miercData.restSubtitle) ? miercData.restSubtitle : "Día sin clases presenciales.";
+  ctx.fillText(restSub, W / 2, mY + 128);
+  ctx.restore();
+
+  // 6. PIE DE PÁGINA SÓLIDO AZUL MARINO
+  const footY = 1468;
+  const footH = H - footY; // 152
+  ctx.save();
+  ctx.fillStyle = COLOR_NAVY;
+  ctx.fillRect(0, footY, W, footH);
+
+  ctx.textAlign = "center";
+  ctx.font = "800 22px " + FONT_MAIN;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillText("CLASES PRESENCIALES  •  PUEDES ASISTIR SIN PAREJA", W / 2, footY + 52);
+
+  // Línea dorada divisoria en footer
+  ctx.strokeStyle = COLOR_GOLD_LIGHT;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(0, footY + 78);
+  ctx.lineTo(W, footY + 78);
+  ctx.stroke();
+
+  ctx.font = "700 20px " + FONT_MAIN;
+  ctx.fillStyle = "#E2E8F0";
+  ctx.fillText("RITMO SALSERO  •  SAN MARTÍN DE LAS PIRÁMIDES", W / 2, footY + 118);
   ctx.restore();
 }
 
 /**
- * Dibuja una tarjeta de día completa en cuadrícula 2x2 (480px ancho x 660px alto)
+ * Dibuja el contenedor cálido de cada día (Opción B: Fondo champán/arena + marco dorado + cabecera + 2 clases)
  */
 function render2x2DayCardOnCanvas(ctx, x, y, width, height, dayName, dayData, slots, fontFriendly) {
   const FF = fontFriendly || "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif";
+  const COLOR_NAVY = "#0B1F36";
+  const COLOR_GOLD = "#C99D36";
+  const cardH = height || 396;
+
+  // 1. Contenedor envolvente del día (Tono champán cálido con marco dorado)
   ctx.save();
-
-  // Contenedor del Día (Obsidiana con borde dorado fino)
-  const cardGrad = ctx.createLinearGradient(x, y, x, y + height);
-  cardGrad.addColorStop(0, "rgba(9, 17, 36, 0.94)");
-  cardGrad.addColorStop(1, "rgba(5, 10, 22, 0.96)");
-  ctx.fillStyle = cardGrad;
-  ctx.strokeStyle = "rgba(229, 184, 75, 0.38)";
-  ctx.lineWidth = 1.5;
-  drawCanvasRoundRect(ctx, x, y, width, height, 20);
+  ctx.shadowColor = "rgba(11, 31, 54, 0.10)";
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetY = 4;
+  ctx.fillStyle = "#EAE0C8";
+  drawCanvasRoundRect(ctx, x, y, width, cardH, 24);
   ctx.fill();
+  ctx.shadowColor = "transparent";
+
+  ctx.strokeStyle = COLOR_GOLD;
+  ctx.lineWidth = 3;
+  drawCanvasRoundRect(ctx, x, y, width, cardH, 24);
   ctx.stroke();
 
-  // Cabecera del Día (Amigable y nítida)
-  ctx.font = "800 28px " + FF;
-  ctx.fillStyle = "#F3CA65";
-  ctx.textAlign = "left";
-  ctx.fillText("📅 " + dayName, x + 24, y + 40);
+  // 2. Cabecera del Día (Píldora azul marino anidada dentro del contenedor)
+  const pad = 14;
+  const headerH = 54;
+  ctx.fillStyle = COLOR_NAVY;
+  drawCanvasRoundRect(ctx, x + pad, y + pad, width - pad * 2, headerH, 14);
+  ctx.fill();
 
-  ctx.font = "700 13px " + FF;
-  ctx.fillStyle = "#94A3B8";
-  ctx.textAlign = "right";
-  ctx.fillText("2 Clases • 7 & 8 PM", x + width - 24, y + 38);
-
-  // Línea divisoria cabecera
-  ctx.strokeStyle = "rgba(229, 184, 75, 0.20)";
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(x + 20, y + 54);
-  ctx.lineTo(x + width - 20, y + 54);
-  ctx.stroke();
-
+  ctx.font = "800 30px " + FF;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.textAlign = "center";
+  ctx.fillText(dayName, x + width / 2, y + pad + 37);
   ctx.restore();
 
-  // Las 2 Clases del Día (7 PM y 8 PM) dispuestas verticalmente con altura amplia
-  const boxW = width - 32; // 448px
-  const boxH = 274;
-  const boxX = x + 16;
-  const gap = 16;
+  // 3. Las 2 Sub-Tarjetas Blancas de Clase dentro del contenedor del día
+  const boxW = width - pad * 2;
+  const boxH = 138;
+  const gap = 14;
+  const startY = y + pad + headerH + gap;
 
   [0, 1].forEach(slotIdx => {
-    const slot = slots[slotIdx] || { time: slotIdx === 0 ? "7:00 PM a 8:00 PM" : "8:00 PM a 9:00 PM" };
+    const slot = slots[slotIdx] || {
+      label: slotIdx === 0 ? "7:00 PM" : "8:00 PM",
+      sublabel: slotIdx === 0 ? "a 8:00 PM" : "a 9:00 PM",
+      time: slotIdx === 0 ? "7:00 PM a 8:00 PM" : "8:00 PM a 9:00 PM"
+    };
     const classItem = dayData.classes.find(c => c.slotIndex === slotIdx);
     if (!classItem) return;
 
-    const boxY = y + 70 + slotIdx * (boxH + gap);
-    render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, slot.time, FF);
+    const boxY = startY + slotIdx * (boxH + gap);
+    render2x2ClassBoxOnCanvas(ctx, x + pad, boxY, boxW, boxH, classItem, slot, FF);
   });
 }
 
 /**
- * Dibuja una sub-tarjeta de clase con espacio generoso y tipografía amigable
+ * Dibuja una tarjeta de clase individual limpia: Hora a la izquierda | Separador dorado | Info + Pill a la derecha
  */
-function render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, timeStr, fontFriendly) {
+function render2x2ClassBoxOnCanvas(ctx, boxX, boxY, boxW, boxH, classItem, slotObj, fontFriendly) {
   const FF = fontFriendly || "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif";
+  const COLOR_NAVY = "#0B1F36";
+  const COLOR_GOLD = "#C99D36";
+
   ctx.save();
 
-  const normTitle = (classItem.title || "").toLowerCase();
-  const normLevel = (classItem.level || "").toLowerCase();
-
-  // Colores sofisticados y templados (Cero neón chillante que lastime la vista)
-  let bgGradStart = "rgba(14, 26, 52, 0.80)";
-  let bgGradEnd = "rgba(7, 13, 26, 0.90)";
-  let borderColor = "rgba(56, 189, 248, 0.30)";
-  let badgeBg = "rgba(56, 189, 248, 0.14)";
-  let badgeBorder = "rgba(56, 189, 248, 0.45)";
-  let badgeText = "#BAE6FD";
-  let rhythmTag = "ESTILO CASINO";
-
-  if (normTitle.includes("cumbia")) {
-    bgGradStart = "rgba(30, 22, 10, 0.80)";
-    bgGradEnd = "rgba(15, 10, 5, 0.90)";
-    borderColor = "rgba(229, 184, 75, 0.35)";
-    badgeBg = "rgba(229, 184, 75, 0.15)";
-    badgeBorder = "rgba(229, 184, 75, 0.50)";
-    badgeText = "#FDE68A";
-    rhythmTag = "SONIDERA Y TRADICIONAL";
-  } else if (normTitle.includes("línea") || normTitle.includes("linea")) {
-    bgGradStart = "rgba(32, 16, 24, 0.80)";
-    bgGradEnd = "rgba(16, 8, 12, 0.90)";
-    borderColor = "rgba(244, 114, 138, 0.30)";
-    badgeBg = "rgba(244, 114, 138, 0.15)";
-    badgeBorder = "rgba(244, 114, 138, 0.45)";
-    badgeText = "#FECDD3";
-    rhythmTag = "ESTILO ON 1 & GIROS";
-  }
-
-  // Estilo específico del badge según nivel
-  if (normLevel.includes("cero") || normLevel.includes("básico") || normLevel.includes("basico")) {
-    badgeBg = "rgba(16, 185, 129, 0.16)";
-    badgeBorder = "rgba(16, 185, 129, 0.45)";
-    badgeText = "#6EE7B7";
-  } else if (normLevel.includes("todos") || normLevel.includes("multinivel")) {
-    badgeBg = "rgba(229, 184, 75, 0.16)";
-    badgeBorder = "rgba(229, 184, 75, 0.45)";
-    badgeText = "#FDE68A";
-  }
-
-  // Fondo de la sub-tarjeta
-  const boxGrad = ctx.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
-  boxGrad.addColorStop(0, bgGradStart);
-  boxGrad.addColorStop(1, bgGradEnd);
-  ctx.fillStyle = boxGrad;
-  ctx.strokeStyle = borderColor;
-  ctx.lineWidth = 1.2;
+  // 1. Fondo blanco cálido limpio con borde dorado sutil (dentro del contenedor Opción B)
+  ctx.fillStyle = "#FFFDF9";
+  ctx.strokeStyle = "#D4BA7A";
+  ctx.lineWidth = 1.8;
   drawCanvasRoundRect(ctx, boxX, boxY, boxW, boxH, 16);
   ctx.fill();
   ctx.stroke();
 
-  // 1. Horario en la parte superior izquierda
-  ctx.textAlign = "left";
-  ctx.font = "700 17px " + FF;
-  ctx.fillStyle = "#E2E8F0";
-  ctx.fillText("⏰ " + timeStr, boxX + 20, boxY + 36);
+  // 2. Columna Izquierda: Horario en 2 líneas (ej. "7:00 PM a" / "8:00 PM")
+  let timeLine1 = "7:00 PM a";
+  let timeLine2 = "8:00 PM";
+  if (typeof slotObj === "string") {
+    const parts = slotObj.split(/\s+a\s+/i);
+    if (parts.length === 2) {
+      timeLine1 = parts[0].trim() + " a";
+      timeLine2 = parts[1].trim();
+    } else {
+      timeLine1 = slotObj;
+      timeLine2 = "";
+    }
+  } else if (slotObj && slotObj.label) {
+    timeLine1 = slotObj.label.trim() + " a";
+    timeLine2 = (slotObj.sublabel || "").replace(/^a\s+/i, "").trim();
+  }
 
-  // 2. Nombre del Baile + Icono en tipografía grande, amigable y clara
-  ctx.font = "32px sans-serif";
-  ctx.fillText(classItem.icon || "💃", boxX + 20, boxY + 94);
+  const timeColW = 148;
+  ctx.textAlign = "center";
+  ctx.fillStyle = COLOR_NAVY;
+  ctx.font = "800 24px " + FF;
+  if (timeLine2) {
+    ctx.fillText(timeLine1, boxX + timeColW / 2 + 2, boxY + 60);
+    ctx.fillText(timeLine2, boxX + timeColW / 2 + 2, boxY + 92);
+  } else {
+    ctx.fillText(timeLine1, boxX + timeColW / 2 + 2, boxY + 76);
+  }
 
-  ctx.font = "800 30px " + FF;
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(classItem.title || "Salsa", boxX + 66, boxY + 94);
-
-  // 3. Subtítulo / Enfoque sutil en tono dorado suave
-  ctx.font = "700 14px " + FF;
-  ctx.fillStyle = "#D4AF37";
-  const focusText = classItem.focus ? classItem.focus : rhythmTag;
-  ctx.fillText(focusText, boxX + 22, boxY + 130);
-
-  // 4. Insignia de Nivel amplia y destacada (Píldora centrada)
-  const badgeStr = (classItem.badge || classItem.level || "NIVEL BASE").toUpperCase();
-  const badgeH = 46;
-  const badgeW = boxW - 40; // 408px
-  const badgeX = boxX + 20;
-  const badgeY = boxY + 152;
-
-  ctx.fillStyle = badgeBg;
-  ctx.strokeStyle = badgeBorder;
-  ctx.lineWidth = 1.2;
-  drawCanvasRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, 12);
-  ctx.fill();
+  // 3. Separador Vertical Dorado interno
+  const sepX = boxX + timeColW + 8;
+  ctx.strokeStyle = COLOR_GOLD;
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(sepX, boxY + 20);
+  ctx.lineTo(sepX, boxY + boxH - 20);
   ctx.stroke();
 
-  ctx.font = "800 15px " + FF;
-  ctx.fillStyle = badgeText;
-  ctx.textAlign = "center";
-  ctx.fillText(badgeStr, badgeX + badgeW / 2, badgeY + 29);
+  // 4. Columna Derecha: Título y Badge sólido de alto contraste
+  const contentX = sepX + 18;
+  const maxTextW = boxX + boxW - contentX - 14;
 
-  // 5. Reafirmación inferior de asistencia
-  ctx.font = "500 13px " + FF;
-  ctx.fillStyle = "#64748B";
+  ctx.textAlign = "left";
+  ctx.fillStyle = COLOR_NAVY;
+
+  // Título (auto-ajuste si es muy largo, centrado verticalmente junto con la píldora)
+  const titleStr = classItem.title || "Salsa";
+  let titleSize = 28;
+  ctx.font = "800 " + titleSize + "px " + FF;
+  while (ctx.measureText(titleStr).width > maxTextW && titleSize > 20) {
+    titleSize -= 1;
+    ctx.font = "800 " + titleSize + "px " + FF;
+  }
+  ctx.fillText(titleStr, contentX, boxY + 56);
+
+  // 5. Píldora de Nivel (Colores sólidos nítidos, sin descripción intermedia)
+  const normTheme = (classItem.theme || "").toLowerCase();
+  const normLevel = (classItem.level || "").toLowerCase();
+  const normBadge = (classItem.badge || "").toLowerCase();
+  const normTitle = titleStr.toLowerCase();
+
+  let pillBg = "#1967B8"; // Azul Intermedio
+  let pillText = "#FFFFFF";
+
+  if (normTheme === "emerald" || normLevel.includes("básico") || normLevel.includes("basico") || normBadge.includes("cero")) {
+    pillBg = "#198F4B"; // Verde Básico
+    pillText = "#FFFFFF";
+  } else if (normTheme === "amber" || normTitle.includes("cumbia") || normLevel.includes("todos") || normLevel.includes("multinivel")) {
+    pillBg = "#F2C547"; // Amarillo Dorado Cumbia / Todos los niveles
+    pillText = "#0B1F36";
+  } else if (normTheme === "rose" || normTitle.includes("línea") || normTitle.includes("linea") || normLevel.includes("principiante")) {
+    pillBg = "#D45076"; // Rosa / Frambuesa En Línea
+    pillText = "#FFFFFF";
+  } else if (normTheme === "orange" || normLevel.includes("avanzado")) {
+    pillBg = "#D95B26";
+    pillText = "#FFFFFF";
+  } else if (normTheme === "purple") {
+    pillBg = "#7C3AED";
+    pillText = "#FFFFFF";
+  } else if (normTheme === "cyan") {
+    pillBg = "#0E7490";
+    pillText = "#FFFFFF";
+  }
+
+  const badgeLabel = normalizeUnifiedLevelLabel(classItem.badge || classItem.level || "TODOS LOS NIVELES").toUpperCase();
+  ctx.font = "800 15px " + FF;
+  const labelW = ctx.measureText(badgeLabel).width;
+  const pillH = 36;
+  const pillW = Math.min(maxTextW, Math.max(labelW + 36, 155));
+  const pillY = boxY + 72;
+
+  ctx.fillStyle = pillBg;
+  drawCanvasRoundRect(ctx, contentX, pillY, pillW, pillH, 18);
+  ctx.fill();
+
+  ctx.fillStyle = pillText;
   ctx.textAlign = "center";
-  ctx.fillText("✓ Asiste sin pareja  •  ✓ Todos los niveles", boxX + boxW / 2, boxY + 236);
+  ctx.fillText(badgeLabel, contentX + pillW / 2, pillY + 24, pillW - 16);
 
   ctx.restore();
 }
@@ -2147,7 +2150,7 @@ function downloadDynamicScheduleImage() {
 function getOrCreateScheduleCanvas() {
   const canvas = document.createElement("canvas");
   canvas.width = 1080;
-  canvas.height = 1920;
+  canvas.height = 1620;
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
@@ -2162,7 +2165,7 @@ function getOrCreateScheduleCanvas() {
   } catch (err) {
     const freshCanvas = document.createElement("canvas");
     freshCanvas.width = 1080;
-    freshCanvas.height = 1920;
+    freshCanvas.height = 1620;
     const freshCtx = freshCanvas.getContext("2d");
     renderScheduleCanvasContent(freshCanvas, freshCtx, null);
     return freshCanvas;

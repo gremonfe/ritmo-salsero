@@ -226,28 +226,28 @@ const DEFAULT_SITE_CONFIG = {
 
   ritmo1Icon: "🌱",
   ritmo1Tag: "Mar y Vie • 7 PM",
-  ritmo1Title: "Salsa Principiantes",
+  ritmo1Title: "Salsa Nivel Básico",
   ritmo1Subtitle: "¡Aprende desde cero!",
   ritmo1Desc: "Dominarás el tiempo musical (1-2-3, 5-6-7), postura, giros básicos y soltura corporal. Cero estrés y sin necesidad de llevar pareja.",
   ritmo1Points: "Paso básico, lateral y cruzado\nEscucha rítmica y tiempo musical\nGiros sencillos individuales y en pareja",
 
   ritmo2Icon: "⚡",
   ritmo2Tag: "Lun y Jue • 7 PM",
-  ritmo2Title: "Salsa Intermedios",
+  ritmo2Title: "Salsa Nivel Intermedio",
   ritmo2Subtitle: "Figuras y Dinamismo",
   ritmo2Desc: "Aumenta tu repertorio de figuras en pista social, giros dobles, cross body lead, cambio de manos y conexión en pareja.",
   ritmo2Points: "Enchufe, vacila y combinaciones fluidas\nTécnica de conducción y seguimiento\nShines y estilo de brazos",
 
   ritmo3Icon: "🔥",
   ritmo3Tag: "Mar y Jue • 8 PM",
-  ritmo3Title: "Salsa Avanzados",
+  ritmo3Title: "Salsa Nivel Avanzado",
   ritmo3Subtitle: "Velocidad, Shines y Estilo",
   ritmo3Desc: "Técnica de alto nivel para bailar con precisión a velocidades rápidas, giros múltiples limpios y expresión escénica.",
   ritmo3Points: "Figuras complejas y sincronización fina\nGiros múltiples y equilibrio\nEstilo personal y presencia en pista",
 
   ritmo4Icon: "🥁",
   ritmo4Tag: "Lun y Vie • 8 PM",
-  ritmo4Title: "Cumbia Intermedio",
+  ritmo4Title: "Cumbia • Todos los Niveles",
   ritmo4Subtitle: "Sabor, Cadencia y Vueltas",
   ritmo4Desc: "Aprende la cadencia latina, estilo sonidero y figuras tradicionales para disfrutar en cualquier fiesta o evento social.",
   ritmo4Points: "Vueltas continuas y cambios de frente\nCadencia y movimiento de cadera\nFiguras de nudo y juego de brazos"
@@ -918,49 +918,16 @@ function applySiteConfigToDOM(config = null) {
           ? cfg.testimonials 
           : DEFAULT_SITE_CONFIG.testimonials;
 
-        container.innerHTML = items.map((item, idx) => {
-          const starsCount = Math.min(5, Math.max(1, parseInt(item.stars, 10) || 5));
-          const starsHtml = "★".repeat(starsCount);
-          const nameStr = sanitizeHtml(item.name || "Alumno");
-          const roleStr = sanitizeHtml(item.role || "Ritmo Salsero");
-          const textStr = sanitizeHtml(item.text || "");
-          const photoUrl = (item.photo || "").trim();
-
-          const initials = nameStr.split(" ").map(w => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase() || "RS";
-
-          const avatarHtml = photoUrl
-            ? `<div class="relative w-11 h-11 flex-shrink-0">
-                 <img src="${sanitizeHtml(photoUrl)}" alt="${nameStr}" 
-                   class="w-11 h-11 rounded-full object-cover border-2 border-amber-400/50 shadow" 
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                 <div class="hidden w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold items-center justify-center text-sm shadow">
-                   ${initials}
-                 </div>
-               </div>`
-            : `<div class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold flex items-center justify-center text-sm shadow flex-shrink-0">
-                 ${initials}
-               </div>`;
-
-          return `
-            <div class="bg-[#0A0F1F]/90 p-6 sm:p-7 rounded-2xl border ${idx === 1 ? 'border-amber-400/40 shadow-xl' : 'border-white/[0.08] shadow-lg'} hover:border-amber-400/60 transition-all duration-300 flex flex-col justify-between group">
-              <div class="space-y-4">
-                <div class="flex items-center gap-1 text-amber-400 text-sm tracking-wider">
-                  ${starsHtml}
-                </div>
-                <p class="text-slate-200 text-xs sm:text-sm leading-relaxed italic">
-                  “${textStr}”
-                </p>
-              </div>
-              <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center gap-3">
-                ${avatarHtml}
-                <div class="min-w-0">
-                  <p class="text-white font-semibold text-xs sm:text-sm truncate">${nameStr}</p>
-                  <p class="text-slate-400 text-[11px] truncate">${roleStr}</p>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
+        window._allTestimonialsCache = items;
+        if (!window._testimonialsState) {
+          const isMobileView = typeof window !== "undefined" && window.innerWidth < 768;
+          window._testimonialsState = {
+            filter: "all",
+            pageSize: isMobileView ? 3 : 6,
+            visibleCount: isMobileView ? 3 : 6
+          };
+        }
+        renderTestimonialsGallery();
       }
     } else {
       testimonialsSection.classList.add("hidden");
@@ -1483,7 +1450,15 @@ function renderRitmosSection(cfg) {
     if (tagEl && cfg[`ritmo${i}Tag`]) tagEl.textContent = cfg[`ritmo${i}Tag`];
 
     const titleCardEl = document.getElementById(`ritmo-${i}-title`);
-    if (titleCardEl && cfg[`ritmo${i}Title`]) titleCardEl.textContent = cfg[`ritmo${i}Title`];
+    if (titleCardEl && cfg[`ritmo${i}Title`]) {
+      let tVal = String(cfg[`ritmo${i}Title`]).trim();
+      const tLow = tVal.toLowerCase();
+      if (tLow === "salsa principiantes" || tLow === "salsa básico" || tLow === "salsa basico") tVal = "Salsa Nivel Básico";
+      else if (tLow === "salsa intermedios") tVal = "Salsa Nivel Intermedio";
+      else if (tLow === "salsa avanzados") tVal = "Salsa Nivel Avanzado";
+      else if (tLow === "cumbia intermedio") tVal = "Cumbia • Todos los Niveles";
+      titleCardEl.textContent = tVal;
+    }
 
     const subtitleCardEl = document.getElementById(`ritmo-${i}-subtitle`);
     if (subtitleCardEl && cfg[`ritmo${i}Subtitle`]) subtitleCardEl.textContent = cfg[`ritmo${i}Subtitle`];
@@ -1585,6 +1560,192 @@ function initCloudSiteConfigSync() {
     }
   });
 }
+
+/**
+ * Galería escalable de Experiencias Reales:
+ * - Resumen dinámico de calificación promedio y total
+ * - Filtros automáticos por clase cuando hay 4+ reseñas
+ * - Paginación progresiva ("Ver más experiencias" / "Mostrar menos")
+ * - Botón "Leer más" automático para comentarios largos
+ */
+function renderTestimonialsGallery() {
+  const container = document.getElementById("testimonials-grid-container");
+  const summaryBar = document.getElementById("testimonials-summary-bar");
+  const paginationBar = document.getElementById("testimonials-pagination-bar");
+  if (!container) return;
+
+  const allItems = Array.isArray(window._allTestimonialsCache) ? window._allTestimonialsCache : [];
+  const state = window._testimonialsState || { filter: "all", pageSize: 6, visibleCount: 6 };
+
+  // 1. Calcular promedio de estrellas global
+  const totalCount = allItems.length;
+  const avgScore = totalCount > 0
+    ? (allItems.reduce((acc, it) => acc + Math.min(5, Math.max(1, parseInt(it.stars, 10) || 5)), 0) / totalCount).toFixed(1)
+    : "5.0";
+
+  // 2. Filtrar según clase seleccionada
+  const activeFilter = state.filter || "all";
+  const filteredItems = activeFilter === "all"
+    ? allItems
+    : allItems.filter(it => {
+        const r = (it.role || "").toLowerCase();
+        if (activeFilter === "salsa-cubana") return r.includes("cubana");
+        if (activeFilter === "salsa-linea") return r.includes("línea") || r.includes("linea");
+        if (activeFilter === "cumbia") return r.includes("cumbia") && !r.includes("salsa");
+        if (activeFilter === "salsa-cumbia") return r.includes("salsa") && r.includes("cumbia");
+        return true;
+      });
+
+  // 3. Renderizar barra de resumen + filtros (filtros visibles automáticamente si hay 4+ reseñas)
+  if (summaryBar) {
+    const filterButtons = [
+      { key: "all", label: "Todas (" + totalCount + ")" },
+      { key: "salsa-cubana", label: "Salsa Cubana" },
+      { key: "salsa-linea", label: "Salsa en Línea" },
+      { key: "cumbia", label: "Cumbia" },
+      { key: "salsa-cumbia", label: "Salsa & Cumbia" }
+    ];
+
+    const filtersHtml = totalCount >= 4
+      ? `<div class="flex items-center justify-center flex-wrap gap-2">
+          ${filterButtons.map(f => {
+            const isAct = activeFilter === f.key;
+            const cls = isAct
+              ? "px-3.5 py-1.5 rounded-full text-xs font-extrabold theme-accent-bg shadow-sm cursor-pointer transition-all"
+              : "px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] hover:bg-white/[0.1] text-slate-300 hover:text-white border border-white/[0.1] cursor-pointer transition-all";
+            return `<button type="button" onclick="setTestimonialsFilter('${f.key}')" class="${cls}">${f.label}</button>`;
+          }).join("")}
+        </div>`
+      : "";
+
+    summaryBar.innerHTML = `
+      <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.04] border border-amber-400/25 shadow-sm">
+        <span class="text-amber-400 text-sm tracking-wider">★★★★★</span>
+        <span class="text-white font-extrabold text-sm">${avgScore}</span>
+        <span class="text-slate-500">•</span>
+        <span class="text-xs text-slate-300 font-medium">${totalCount} ${totalCount === 1 ? "experiencia real" : "experiencias reales"}</span>
+      </div>
+      ${filtersHtml}
+    `;
+  }
+
+  // 4. Renderizar reseñas visibles
+  if (filteredItems.length === 0) {
+    container.innerHTML = `
+      <div class="col-span-full text-center py-8 px-4 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
+        <p class="text-sm text-slate-300 font-medium">Aún no hay reseñas en esta categoría.</p>
+        <button type="button" onclick="setTestimonialsFilter('all')" class="mt-2 text-xs text-amber-300 hover:underline font-bold cursor-pointer">Ver todas las experiencias</button>
+      </div>
+    `;
+    if (paginationBar) paginationBar.innerHTML = "";
+    return;
+  }
+
+  const visibleItems = filteredItems.slice(0, state.visibleCount);
+
+  container.innerHTML = visibleItems.map((item, idx) => {
+    const starsCount = Math.min(5, Math.max(1, parseInt(item.stars, 10) || 5));
+    const starsHtml = "★".repeat(starsCount) + (starsCount < 5 ? `<span class="text-slate-600">${"★".repeat(5 - starsCount)}</span>` : "");
+    const nameStr = sanitizeHtml(item.name || "Alumno");
+    const roleStr = sanitizeHtml(item.role || "Ritmo Salsero");
+    const rawText = String(item.text || "").trim();
+    const isLong = rawText.length > 200;
+    const shortText = isLong ? sanitizeHtml(rawText.slice(0, 195).trim()) + "…" : sanitizeHtml(rawText);
+    const fullText = sanitizeHtml(rawText);
+    const photoUrl = (item.photo || "").trim();
+    const initials = nameStr.split(" ").map(w => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase() || "RS";
+
+    const avatarHtml = photoUrl
+      ? `<div class="relative w-11 h-11 flex-shrink-0">
+           <img src="${sanitizeHtml(photoUrl)}" alt="${nameStr}" loading="lazy"
+             class="w-11 h-11 rounded-full object-cover border-2 border-amber-400/50 shadow" 
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+           <div class="hidden w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold items-center justify-center text-sm shadow">
+             ${initials}
+           </div>
+         </div>`
+      : `<div class="w-11 h-11 rounded-full bg-gradient-to-tr from-amber-500 to-amber-300 text-slate-950 font-bold flex items-center justify-center text-sm shadow flex-shrink-0">
+           ${initials}
+         </div>`;
+
+    const cardTextHtml = isLong
+      ? `<p class="text-slate-200 text-xs sm:text-sm leading-relaxed italic">
+           <span id="t-short-${idx}">“${shortText}”</span>
+           <span id="t-full-${idx}" class="hidden">“${fullText}”</span>
+         </p>
+         <button type="button" onclick="toggleTestimonialReadMore(${idx}, this)" class="text-[11px] font-bold text-amber-300 hover:text-amber-200 hover:underline cursor-pointer mt-1">Leer más</button>`
+      : `<p class="text-slate-200 text-xs sm:text-sm leading-relaxed italic">“${fullText}”</p>`;
+
+    return `
+      <div class="bg-[#0A0F1F]/90 p-6 sm:p-7 rounded-2xl border ${idx === 1 ? 'border-amber-400/40 shadow-xl' : 'border-white/[0.08] shadow-lg'} hover:border-amber-400/60 transition-all duration-300 flex flex-col justify-between group">
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-0.5 text-amber-400 text-sm tracking-wider">${starsHtml}</div>
+          </div>
+          ${cardTextHtml}
+        </div>
+        <div class="mt-6 pt-4 border-t border-white/[0.08] flex items-center gap-3">
+          ${avatarHtml}
+          <div class="min-w-0">
+            <p class="text-white font-semibold text-xs sm:text-sm truncate">${nameStr}</p>
+            <p class="text-slate-400 text-[11px] truncate">${roleStr}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // 5. Renderizar paginación progresiva si hay más reseñas
+  if (paginationBar) {
+    const remaining = filteredItems.length - visibleItems.length;
+    if (remaining > 0) {
+      paginationBar.innerHTML = `
+        <button type="button" onclick="loadMoreTestimonials()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.14] hover:border-amber-400/50 text-white text-xs sm:text-sm font-bold transition-all cursor-pointer active:scale-95">
+          <span>Ver más experiencias</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-extrabold">+${remaining}</span>
+        </button>
+      `;
+    } else if (filteredItems.length > state.pageSize) {
+      paginationBar.innerHTML = `
+        <button type="button" onclick="resetTestimonialsLimit()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.1] text-slate-300 hover:text-white text-xs font-semibold transition-all cursor-pointer">
+          <span>Mostrar menos</span>
+        </button>
+      `;
+    } else {
+      paginationBar.innerHTML = "";
+    }
+  }
+}
+window.renderTestimonialsGallery = renderTestimonialsGallery;
+
+window.setTestimonialsFilter = function (filterKey) {
+  if (!window._testimonialsState) return;
+  window._testimonialsState.filter = filterKey || "all";
+  window._testimonialsState.visibleCount = window._testimonialsState.pageSize;
+  renderTestimonialsGallery();
+};
+
+window.loadMoreTestimonials = function () {
+  if (!window._testimonialsState) return;
+  window._testimonialsState.visibleCount += window._testimonialsState.pageSize;
+  renderTestimonialsGallery();
+};
+
+window.resetTestimonialsLimit = function () {
+  if (!window._testimonialsState) return;
+  window._testimonialsState.visibleCount = window._testimonialsState.pageSize;
+  renderTestimonialsGallery();
+};
+
+window.toggleTestimonialReadMore = function (idx, btn) {
+  const shortEl = document.getElementById("t-short-" + idx);
+  const fullEl = document.getElementById("t-full-" + idx);
+  if (!shortEl || !fullEl) return;
+  const showingFull = !fullEl.classList.contains("hidden");
+  shortEl.classList.toggle("hidden", !showingFull);
+  fullEl.classList.toggle("hidden", showingFull);
+  if (btn) btn.textContent = showingFull ? "Leer más" : "Leer menos";
+};
 
 // Inicializar en DOMContentLoaded
 if (typeof document !== "undefined") {

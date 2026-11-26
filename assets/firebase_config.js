@@ -271,6 +271,71 @@
         console.warn("[Ritmo Firebase] Error al descargar schedule:", e);
       }
       return null;
+    },
+
+    // Enviar reseña de alumno (entra en estado 'pending', 1 por número de teléfono)
+    submitReview: async function (reviewPayload) {
+      var db = initFirestore();
+      if (!db) throw new Error("Conexión con la nube no disponible. Intenta de nuevo.");
+      var phoneId = String(reviewPayload.phone || "").replace(/\D/g, "");
+      if (phoneId.length < 10 || phoneId.length > 15) {
+        throw new Error("Ingresa un número de WhatsApp válido de 10 dígitos.");
+      }
+      var docData = {
+        name: String(reviewPayload.name || "").trim(),
+        role: String(reviewPayload.role || "").trim(),
+        text: String(reviewPayload.text || "").trim(),
+        stars: parseInt(reviewPayload.stars, 10) || 5,
+        photo: String(reviewPayload.photo || ""),
+        phone: phoneId,
+        status: "pending",
+        createdAt: Date.now()
+      };
+      await db.collection("review_submissions").doc(phoneId).set(docData);
+      return true;
+    },
+
+    // Escuchar reseñas pendientes en tiempo real (solo admin autenticado)
+    listenPendingReviews: function (callback) {
+      var db = initFirestore();
+      if (!db) return null;
+      try {
+        return db.collection("review_submissions")
+          .where("status", "==", "pending")
+          .onSnapshot(function (snap) {
+            var items = [];
+            snap.forEach(function (doc) {
+              var d = doc.data() || {};
+              d._id = doc.id;
+              items.push(d);
+            });
+            items.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+            if (typeof callback === "function") callback(items);
+          }, function (err) {
+            console.warn("[Ritmo Firebase] Error en listener de reseñas pendientes:", err.message);
+          });
+      } catch (e) {
+        console.warn("[Ritmo Firebase] No se pudo iniciar listener de reseñas:", e);
+        return null;
+      }
+    },
+
+    // Marcar reseña como aprobada en Firestore (solo admin autenticado)
+    markReviewApproved: async function (phoneId) {
+      var db = initFirestore();
+      if (!db) throw new Error("Firestore no inicializado");
+      await db.collection("review_submissions").doc(phoneId).update({
+        status: "approved"
+      });
+      return true;
+    },
+
+    // Eliminar/rechazar reseña pendiente en Firestore (solo admin autenticado)
+    deleteReviewSubmission: async function (phoneId) {
+      var db = initFirestore();
+      if (!db) throw new Error("Firestore no inicializado");
+      await db.collection("review_submissions").doc(phoneId).delete();
+      return true;
     }
   };
 
